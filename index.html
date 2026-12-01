@@ -930,8 +930,8 @@ video{max-width:100%}
 }
 .booking-dialog:focus-within input,
 .booking-dialog:focus-within select{animation-play-state:paused}
-#payBtn{position:relative;overflow:hidden;animation:arcadeReady 4.8s ease-in-out 3.9s infinite}
-#payBtn span{display:inline-block;animation:arrowNudge 1.15s ease-in-out infinite}
+#bookingSubmit{position:relative;overflow:hidden;animation:arcadeReady 4.8s ease-in-out 3.9s infinite}
+#bookingSubmit span{display:inline-block;animation:arrowNudge 1.15s ease-in-out infinite}
 .btn span{display:inline-block;animation:arrowNudge 1.55s ease-in-out infinite}
 .btn:active{transform:scale(.975)}
 .tour-play{animation:playIdle 2.2s ease-in-out infinite}
@@ -957,7 +957,7 @@ video{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   .booking-overlay.open .booking-dialog,.booking-overlay.open .booking-dialog h2,
-  .booking-dialog input,.booking-dialog select,#payBtn,.btn span,.tour-play,.feature-icon{
+  .booking-dialog input,.booking-dialog select,#bookingSubmit,.btn span,.tour-play,.feature-icon{
     animation:none!important;
   }
 }
@@ -1481,6 +1481,7 @@ section{overflow-x:clip}
 
 .booking-time-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .booking-time-grid label{margin:7px 0!important}
+.booking-date-error{margin:0;color:#ff9ea9;font-size:12px;line-height:1.4}
 .booking-time-note{margin:4px 0 8px;color:#8f949a;font-size:7.5px;line-height:1.45}
 
 .mobile-booking-sticky{display:none}
@@ -1715,10 +1716,10 @@ section{overflow-x:clip}
 
 <section class="booking" id="marcar">
   <div class="booking-head shell reveal">
-    <div><p class="kicker">MARCAR HORÁRIO · 03</p><h2 class="title">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>★★★★★ 5,0</b><span>21 avaliações no Google ↗</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>SEM RESERVA:</b> podes aparecer e pagar em dinheiro, MB WAY ou transferência Revolut, sujeito a vaga. <b>COM RESERVA:</b> 50% de sinal ou 100% do serviço. Marcações de tarde: cancelamento/reagendamento até 6h antes; marcações de manhã: aviso até às 20h00 do dia anterior.</p></div>
+    <div><p class="kicker">MARCAR HORÁRIO · 03</p><h2 class="title">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>★★★★★ 5,0</b><span>21 avaliações no Google ↗</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
     <div class="payment-rule">
       <div><span class="pi">▣</span><span>PEDIDO POR WHATSAPP<br><b>CONFIRMAÇÃO DE DISPONIBILIDADE</b></span></div><i></i>
-      <div><span class="pi">▰</span><span>NA BARBEARIA<br><b>DINHEIRO · MB WAY · REVOLUT</b></span></div>
+      <div><span class="pi">▰</span><span>NA BARBEARIA<br><b>PAGAS NO DIA DA MARCAÇÃO</b></span></div>
     </div>
   </div>
   <div class="any-barber-choice shell reveal">
@@ -1781,7 +1782,7 @@ section{overflow-x:clip}
       <a class="faq-link-card" href="/perguntas/#marcacoes-pagamentos" aria-label="Ver respostas sobre marcações e pagamentos">
         <span>02</span>
         <strong>MARCAÇÕES E PAGAMENTOS</strong>
-        <p>Sinal, MB WAY, transferência bancária, dinheiro, cancelamentos e reagendamentos.</p>
+        <p>Pagamento na barbearia, cancelamentos e reagendamentos.</p>
       </a>
       <a class="faq-link-card" href="/perguntas/#nome-pentehouse" aria-label="Ver resposta sobre Pentehouse e Pente House">
         <span>03</span>
@@ -1837,8 +1838,8 @@ section{overflow-x:clip}
     <button class="close" data-close="booking" type="button" aria-label="Fechar reserva">×</button>
     <p class="kicker">MARCAR HORÁRIO</p><h2 id="bookingTitle">RESERVA O TEU CORTE</h2>
     <p>Barbeiro: <b id="selectedBarber">Escolher</b><br><a id="selectedPhone" class="selected-phone" href="#" hidden></a></p>
-    <div class="signal"><span style="font-size:26px">▰</span><div><b>PAGAMENTO DA RESERVA</b><span>Depois de confirmarmos a vaga: 50% de sinal ou 100% do serviço.</span></div></div>
-    <div class="booking-policy-box"><b>Cancelamento e reagendamento</b><br>Marcações de tarde: até 6 horas antes. Marcações de manhã: até às 20h00 do dia anterior. Depois desse prazo, ou em caso de falta, o sinal de 50% não é devolvido. Sem reserva, o atendimento depende da vaga disponível.</div>
+    <div class="signal"><span aria-hidden="true" style="font-size:26px">▰</span><div><b>PAGAMENTO NA BARBEARIA</b><span>Pagas na barbearia no dia da marcação.</span></div></div>
+    <div class="booking-policy-box"><b>Cancelamento e reagendamento</b><br>Marcações de tarde: até 6 horas antes. Marcações de manhã: até às 20h00 do dia anterior. Sem reserva, o atendimento depende da vaga disponível.</div>
     <label>Barbeiro
       <select id="bookingBarber" required>
         <option value="">Escolher barbeiro</option>
@@ -1863,22 +1864,15 @@ section{overflow-x:clip}
         <option value="Contornos — 5 €">Contornos — 5 €</option>
       </select>
     </label>
-    <label>Pagamento
-      <select id="bookingPayment" required>
-        <option value="deposit">50% de sinal</option>
-        <option value="full">100% do serviço</option>
-      </select>
-    </label>
-    <p class="booking-time-note" id="paymentChoiceHelp">Escolhe o serviço para veres os valores.</p>
     <div class="booking-time-grid">
-      <label>Data preferida<input id="bookingDate" type="date" autocomplete="off"></label>
+      <label>Data preferida<input id="bookingDate" name="preferred-date" type="date" autocomplete="off" aria-describedby="bookingDateError"></label>
       <label>Hora preferida<select id="bookingTime"><option value="">Sem preferência de hora</option></select></label>
     </div>
+    <p class="booking-date-error" id="bookingDateError" aria-live="polite"></p>
     <p class="booking-time-note">Indica a data e a hora que preferes. Depois de receber a mensagem no WhatsApp, a Pentehouse confirma se existe disponibilidade.</p>
     <p class="booking-time-note">Os dados que preenches são usados para preparar o pedido de marcação no teu dispositivo. Só serão partilhados com a Pente House através do WhatsApp se enviares a mensagem nessa aplicação. Não incluas dados sensíveis. <a href="/privacidade/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Como tratamos os teus dados</a>.</p>
     <label class="terms-check"><input id="bookingTerms" type="checkbox" required><span>Li e aceito as condições de reserva e cancelamento.</span></label>
-    <button class="btn red" id="payBtn" type="button">PEDIR RESERVA NO WHATSAPP <span>›</span></button>
-    <small id="paymentNote">Só pagas depois da confirmação da vaga por WhatsApp. Reserva por MB WAY ou transferência bancária. No local: dinheiro ou MB WAY.</small>
+    <button class="btn red" id="bookingSubmit" type="button">PEDIR RESERVA NO WHATSAPP <span>›</span></button>
   </section>
 </div>
 
@@ -2116,12 +2110,11 @@ const bookingDialog=document.getElementById("bookingDialog"),
   bookingName=document.getElementById("bookingName"),
   bookingPhone=document.getElementById("bookingPhone"),
   bookingService=document.getElementById("bookingService"),
-  bookingPayment=document.getElementById("bookingPayment"),
-  paymentChoiceHelp=document.getElementById("paymentChoiceHelp"),
   bookingDate=document.getElementById("bookingDate"),
+  bookingDateError=document.getElementById("bookingDateError"),
   bookingTime=document.getElementById("bookingTime"),
   bookingTerms=document.getElementById("bookingTerms"),
-  payBtn=document.getElementById("payBtn");
+  bookingSubmit=document.getElementById("bookingSubmit");
 
 const barberContacts={
   "Qualquer barbeiro":"+351 916 605 673",
@@ -2143,7 +2136,10 @@ function syncSelectedBarber(name){
   }
 }
 
-bookingBarber.addEventListener("change",()=>{bookingDate.setCustomValidity("");syncSelectedBarber(bookingBarber.value);populateBookingTimes();});
+bookingBarber.addEventListener("change",()=>{
+  syncSelectedBarber(bookingBarber.value);
+  populateBookingTimes();
+});
 
 function lisbonDateISO(offsetDays=0){
   const now=new Date(Date.now()+offsetDays*86400000);
@@ -2155,15 +2151,23 @@ function setBookingDateBounds(){
   bookingDate.min=lisbonDateISO(0);
   bookingDate.max=lisbonDateISO(180);
 }
-function grenhaTuesdayOff(){
-  return bookingBarber.value==="Grenha" && !!bookingDate.value && new Date(bookingDate.value+"T12:00:00").getDay()===2;
+function bookingDateConflict(){
+  if(!bookingDate.value)return "";
+  if(bookingDate.validity.rangeUnderflow||bookingDate.validity.rangeOverflow)return "Escolhe uma data até 180 dias a contar de hoje.";
+  const day=new Date(bookingDate.value+"T12:00:00").getDay();
+  if(day===0)return "A barbearia está fechada ao domingo. Escolhe outra data.";
+  if(day===2&&bookingBarber.value==="Grenha")return "O Grenha está de folga à terça-feira. Escolhe outra data ou outro barbeiro.";
+  return "";
 }
 function populateBookingTimes(){
+  bookingDate.setCustomValidity("");
+  bookingDate.removeAttribute("aria-invalid");
+  bookingDate.classList.remove("field-error");
+  bookingDateError.textContent="";
   const current=bookingTime.value;
   bookingTime.innerHTML='<option value="">Sem preferência de hora</option>';
-  if(!bookingDate.value)return;
+  if(!bookingDate.value||!bookingDate.validity.valid||bookingDateConflict())return;
   const day=new Date(bookingDate.value+"T12:00:00").getDay();
-  if(day===0||grenhaTuesdayOff())return;
   const close=day===6?18:20;
   for(let h=10;h<close;h++){
     for(const m of [0,30]){
@@ -2173,53 +2177,21 @@ function populateBookingTimes(){
   }
   if([...bookingTime.options].some(o=>o.value===current))bookingTime.value=current;
 }
-setBookingDateBounds();
-bookingDate.addEventListener("change",()=>{bookingDate.setCustomValidity("");populateBookingTimes();});
+bookingDate.addEventListener("change",populateBookingTimes);
 
 const serviceChoices=[...document.querySelectorAll(".service-choice")];
 const selectedServiceLine=document.getElementById("selectedServiceLine");
 const flowSteps=[...document.querySelectorAll("[data-flow-step]")];
 let selectedServiceValue="";
 
-function servicePriceFromLabel(label){
-  const match=(label||"").match(/(\d+(?:,\d{1,2})?)\s*€/);
-  return match?Number(match[1].replace(",",".")):0;
-}
-function formatPaymentAmount(value){
-  return new Intl.NumberFormat("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:2}).format(value)+" €";
-}
-function updatePaymentChoice(){
-  const total=servicePriceFromLabel(bookingService.value||selectedServiceValue);
-  const depositOption=bookingPayment.querySelector('option[value="deposit"]');
-  const fullOption=bookingPayment.querySelector('option[value="full"]');
-  if(!total){
-    depositOption.textContent="50% de sinal";
-    fullOption.textContent="100% do serviço";
-    paymentChoiceHelp.textContent="Escolhe o serviço para veres os valores.";
-    return;
-  }
-  const deposit=total/2;
-  depositOption.textContent="50% de sinal — "+formatPaymentAmount(deposit);
-  fullOption.textContent="100% do serviço — "+formatPaymentAmount(total);
-  paymentChoiceHelp.textContent=bookingPayment.value==="full"
-    ?"A pagar: "+formatPaymentAmount(total)
-    :"Sinal: "+formatPaymentAmount(deposit)+" · Restante no atendimento: "+formatPaymentAmount(total-deposit);
-}
-
-function openBookingDialog(name,{date="",time=""}={}){
+function openBookingDialog(name){
+  const opener=document.activeElement;
   const safeName=barberContacts[name]?name:"Qualquer barbeiro";
   bookingBarber.value=safeName;
   bookingService.value=selectedServiceValue;
-  updatePaymentChoice();
   syncSelectedBarber(safeName);
-  if(date){
-    bookingDate.value=date;
-    populateBookingTimes();
-    bookingTime.value=time||"";
-  }else if(!bookingDate.value){
-    bookingDate.value=lisbonDateISO(0);
-    populateBookingTimes();
-  }
+  setBookingDateBounds();
+  populateBookingTimes();
   setFlowStage("reserve");
   bookingDialog.classList.add("open");
   bookingDialog.setAttribute("aria-hidden","false");
@@ -2227,9 +2199,13 @@ function openBookingDialog(name,{date="",time=""}={}){
   const bookingPanel=bookingDialog.querySelector(".booking-dialog");
   if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     gsap.fromTo(bookingPanel,{scale:.965,y:14},{scale:1,y:0,duration:.34,ease:"back.out(1.35)"});
-    gsap.fromTo(bookingPanel.querySelectorAll(".signal,label,#payBtn"),{x:-10,opacity:0},{x:0,opacity:1,duration:.3,stagger:.045,ease:"power2.out"});
+    gsap.fromTo(bookingPanel.querySelectorAll(".signal,label,#bookingSubmit"),{x:-10,opacity:0},{x:0,opacity:1,duration:.3,stagger:.045,ease:"power2.out"});
   }
-  setTimeout(()=>bookingBarber.focus({preventScroll:true}),80);
+  setTimeout(()=>{
+    if(bookingDialog.classList.contains("open")&&document.activeElement===opener){
+      bookingBarber.focus({preventScroll:true});
+    }
+  },80);
 }
 function setFlowStage(stage){
   const order=["service","barber","reserve"];
@@ -2245,7 +2221,6 @@ function selectService(value,scrollToBarber=true){
   if(!value)return;
   selectedServiceValue=value;
   bookingService.value=value;
-  updatePaymentChoice();
   serviceChoices.forEach(card=>{
     const active=card.dataset.service===value;
     card.classList.toggle("selected",active);
@@ -2270,9 +2245,7 @@ serviceChoices.forEach(card=>{
 
 bookingService.addEventListener("change",()=>{
   if(bookingService.value)selectService(bookingService.value,false);
-  else updatePaymentChoice();
 });
-bookingPayment.addEventListener("change",updatePaymentChoice);
 
 document.querySelectorAll(".start-booking").forEach(btn=>btn.addEventListener("click",()=>{
   const firstService=document.querySelector(".service-choice");
@@ -2307,39 +2280,31 @@ function markBookingError(el){
   el.focus();
 }
 
-[bookingBarber,bookingName,bookingPhone,bookingService,bookingPayment,bookingDate,bookingTime,bookingTerms].forEach(el=>{
+[bookingBarber,bookingName,bookingPhone,bookingService,bookingDate,bookingTime,bookingTerms].forEach(el=>{
   el.addEventListener("input",()=>el.classList.remove("field-error"));
   el.addEventListener("change",()=>el.classList.remove("field-error"));
 });
 
-payBtn.addEventListener("click",()=>{
+bookingSubmit.addEventListener("click",()=>{
   const barber=bookingBarber.value;
   const name=bookingName.value.trim();
   const phone=bookingPhone.value.trim();
   const service=bookingService.value;
-  const paymentMode=bookingPayment.value;
   const preferredDate=bookingDate.value;
   const preferredTime=bookingTime.value;
 
   if(!barber){markBookingError(bookingBarber);return}
-  if(grenhaTuesdayOff()){
-    bookingDate.setCustomValidity("O Grenha está de folga à terça-feira. Escolhe outra data ou outro barbeiro.");
-    bookingDate.reportValidity();
+  bookingDate.setCustomValidity(bookingDateConflict());
+  if(!bookingDate.validity.valid){
+    bookingDate.setAttribute("aria-invalid","true");
+    bookingDateError.textContent=bookingDate.validationMessage;
     markBookingError(bookingDate);
     return;
   }
-  bookingDate.setCustomValidity("");
   if(!name){markBookingError(bookingName);return}
   if(!phone){markBookingError(bookingPhone);return}
   if(!service){markBookingError(bookingService);return}
-  if(!paymentMode){markBookingError(bookingPayment);return}
   if(!bookingTerms.checked){markBookingError(bookingTerms);return}
-
-  const totalPrice=servicePriceFromLabel(service);
-  const paymentAmount=paymentMode==="full"?totalPrice:totalPrice/2;
-  const paymentPreference=paymentMode==="full"
-    ?"Quero pagar os "+formatPaymentAmount(paymentAmount)+" agora."
-    :"Quero pagar o sinal de 50% ("+formatPaymentAmount(paymentAmount)+") agora.";
 
   const barberPhone=(barberContacts[barber]||"").replace(/\D/g,"");
   if(!barberPhone)return;
@@ -2352,20 +2317,19 @@ payBtn.addEventListener("click",()=>{
     "Serviço: "+service,
     ...(preferredDate?["Data preferida: "+preferredDate]:[]),
     ...(preferredTime?["Hora preferida: "+preferredTime]:[]),
-    "Pagamento escolhido: "+(paymentMode==="full"?"valor total":"50% de sinal"),
     "",
-    paymentPreference,
-    "Quando receberem esta mensagem, confirmem por favor se existe disponibilidade para a data e hora que indiquei. Se houver vaga, indiquem-me os dados para pagar por MB WAY ou transferência bancária.",
-    "Li e aceito a política indicada no site: nas marcações de tarde, cancelamento/reagendamento até 6h antes; nas marcações de manhã, aviso até às 20h00 do dia anterior. Depois desse prazo ou em caso de falta, o sinal não é devolvido."
+    "Confirmem, por favor, se existe disponibilidade para este pedido.",
+    "Pago na barbearia.",
+    "Li e aceito as condições da marcação. Nas marcações de tarde, aviso até 6 horas antes para cancelar ou reagendar. Nas marcações de manhã, aviso até às 20h00 do dia anterior."
   ].join("\n");
 
   const url="https://wa.me/"+barberPhone+"?text="+encodeURIComponent(message);
-  payBtn.disabled=true;
-  const previousLabel=payBtn.innerHTML;
-  payBtn.innerHTML='A ABRIR WHATSAPP <span>›</span>';
+  bookingSubmit.disabled=true;
+  const previousLabel=bookingSubmit.innerHTML;
+  bookingSubmit.innerHTML='A ABRIR WHATSAPP <span>›</span>';
   setTimeout(()=>{
-    payBtn.disabled=false;
-    payBtn.innerHTML=previousLabel;
+    bookingSubmit.disabled=false;
+    bookingSubmit.innerHTML=previousLabel;
   },1800);
   window.location.href=url;
 });

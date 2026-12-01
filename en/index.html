@@ -930,8 +930,8 @@ video{max-width:100%}
 }
 .booking-dialog:focus-within input,
 .booking-dialog:focus-within select{animation-play-state:paused}
-#payBtn{position:relative;overflow:hidden;animation:arcadeReady 4.8s ease-in-out 3.9s infinite}
-#payBtn span{display:inline-block;animation:arrowNudge 1.15s ease-in-out infinite}
+#bookingSubmit{position:relative;overflow:hidden;animation:arcadeReady 4.8s ease-in-out 3.9s infinite}
+#bookingSubmit span{display:inline-block;animation:arrowNudge 1.15s ease-in-out infinite}
 .btn span{display:inline-block;animation:arrowNudge 1.55s ease-in-out infinite}
 .btn:active{transform:scale(.975)}
 .tour-play{animation:playIdle 2.2s ease-in-out infinite}
@@ -957,7 +957,7 @@ video{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   .booking-overlay.open .booking-dialog,.booking-overlay.open .booking-dialog h2,
-  .booking-dialog input,.booking-dialog select,#payBtn,.btn span,.tour-play,.feature-icon{
+  .booking-dialog input,.booking-dialog select,#bookingSubmit,.btn span,.tour-play,.feature-icon{
     animation:none!important;
   }
 }
@@ -1481,6 +1481,7 @@ section{overflow-x:clip}
 
 .booking-time-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .booking-time-grid label{margin:7px 0!important}
+.booking-date-error{margin:0;color:#ff9ea9;font-size:12px;line-height:1.4}
 .booking-time-note{margin:4px 0 8px;color:#8f949a;font-size:7.5px;line-height:1.45}
 
 .mobile-booking-sticky{display:none}
@@ -1533,9 +1534,9 @@ section{overflow-x:clip}
     {"@type":"Question","name":"Where is Pente House?","acceptedAnswer":{"@type":"Answer","text":"Pente House is at Rua da Constituição 656, Loja 20, 4200-194 Porto, in the Marquês area and a short walk from Marquês Metro."}},
     {"@type":"Question","name":"Can I walk in without a booking?","acceptedAnswer":{"@type":"Answer","text":"Yes. Walk-ins are welcome, subject to barber availability when you arrive."}},
     {"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Choose a service and barber, add your preferred date and time, then send the request by WhatsApp. The booking is confirmed only after Pente House replies with availability."}},
-    {"@type":"Question","name":"How can I pay?","acceptedAnswer":{"@type":"Answer","text":"For a booking, you can pay by MB WAY, bank transfer or Revolut transfer after availability is confirmed. At the shop, cash, MB WAY and Revolut transfer are accepted."}},
+    {"@type":"Question","name":"How can I pay?","acceptedAnswer":{"@type":"Answer","text":"You pay at the shop by cash, MB WAY, bank transfer or Revolut transfer."}},
     {"@type":"Question","name":"Can I pay with Revolut?","acceptedAnswer":{"@type":"Answer","text":"Yes. Revolut transfer is accepted. Apple Pay or contactless card payment is not advertised unless the shop separately confirms that it is available."}},
-    {"@type":"Question","name":"What is the cancellation policy?","acceptedAnswer":{"@type":"Answer","text":"For afternoon bookings, cancel or reschedule up to 6 hours before. For morning bookings, notify the shop by 20:00 on the previous day. After that deadline, or in case of a no-show, the deposit is not refundable."}}
+    {"@type":"Question","name":"What is the cancellation policy?","acceptedAnswer":{"@type":"Answer","text":"For afternoon bookings, cancel or reschedule up to 6 hours before. For morning bookings, notify the shop by 20:00 on the previous day."}}
   ]
 }
 </script>
@@ -1723,10 +1724,10 @@ section{overflow-x:clip}
 
 <section class="booking" id="marcar">
   <div class="booking-head shell reveal">
-    <div><p class="kicker">BOOK · 03</p><h2 class="title">CHOOSE YOUR BARBER</h2><p class="booking-direct">Choose your service and barber. Your request is sent by WhatsApp, and Pentehouse confirms availability after receiving it.</p><p class="selected-service-line" id="selectedServiceLine">CHOOSE A SERVICE FIRST</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="See Pente House reviews on Google"><b>★★★★★ 5,0</b><span>21 Google reviews ↗</span></a><span>MARQUÊS · SINCE 2018</span></div><p class="booking-policy-inline"><b>WALK-IN:</b> you can come by and pay cash, MB WAY or Revolut transfer, subject to availability. <b>WITH BOOKING:</b> 50% deposit or 100% of the service. Afternoon bookings: cancel/reschedule up to 6h before; morning bookings: let us know by 20:00 the previous day.</p></div>
+    <div><p class="kicker">BOOK · 03</p><h2 class="title">CHOOSE YOUR BARBER</h2><p class="booking-direct">Choose your service and barber. Your request is sent by WhatsApp, and Pentehouse confirms availability after receiving it.</p><p class="selected-service-line" id="selectedServiceLine">CHOOSE A SERVICE FIRST</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="See Pente House reviews on Google"><b>★★★★★ 5,0</b><span>21 Google reviews ↗</span></a><span>MARQUÊS · SINCE 2018</span></div><p class="booking-policy-inline"><b>WITH A BOOKING:</b> you pay at the shop. <b>WALK-IN:</b> service depends on availability. Afternoon bookings: cancel or reschedule up to 6 hours before. Morning bookings: let us know by 20:00 the previous day.</p></div>
     <div class="payment-rule">
       <div><span class="pi">▣</span><span>REQUEST BY WHATSAPP<br><b>AVAILABILITY CONFIRMATION</b></span></div><i></i>
-      <div><span class="pi">▰</span><span>AT THE SHOP<br><b>CASH · MB WAY · REVOLUT</b></span></div>
+      <div><span class="pi">▰</span><span>AT THE SHOP<br><b>PAY AT YOUR APPOINTMENT</b></span></div>
     </div>
   </div>
   <div class="any-barber-choice shell reveal">
@@ -1795,7 +1796,7 @@ section{overflow-x:clip}
       </details>
       <details>
         <summary>How can I pay?</summary>
-        <p>For a booking, you can pay by MB WAY, bank transfer or Revolut transfer after availability is confirmed. At the shop, cash, MB WAY and Revolut transfer are accepted.</p>
+        <p>You pay at the shop by cash, MB WAY, bank transfer or Revolut transfer.</p>
       </details>
       <details>
         <summary>Can I pay with Revolut?</summary>
@@ -1803,7 +1804,7 @@ section{overflow-x:clip}
       </details>
       <details>
         <summary>What is the cancellation policy?</summary>
-        <p>For afternoon bookings, cancel or reschedule up to 6 hours before. For morning bookings, notify the shop by 20:00 on the previous day. After that deadline, or in case of a no-show, the deposit is not refundable.</p>
+        <p>For afternoon bookings, cancel or reschedule up to 6 hours before. For morning bookings, notify the shop by 20:00 on the previous day.</p>
       </details>
     </div>
     <div class="faq-page-cta reveal">
@@ -1852,8 +1853,8 @@ section{overflow-x:clip}
     <button class="close" data-close="booking" type="button" aria-label="Close booking">×</button>
     <p class="kicker">BOOK A TIME</p><h2 id="bookingTitle">BOOK YOUR CUT</h2>
     <p>Barber: <b id="selectedBarber">Choose</b><br><a id="selectedPhone" class="selected-phone" href="#" hidden></a></p>
-    <div class="signal"><span style="font-size:26px">▰</span><div><b>BOOKING PAYMENT</b><span>After we confirm availability: 50% deposit or 100% of the service.</span></div></div>
-    <div class="booking-policy-box"><b>Cancellation and rescheduling</b><br>Afternoon bookings: cancel or reschedule up to 6 hours before. Morning bookings: let us know by 20:00 the previous day. After that deadline, or in case of no-show, the 50% deposit is not refundable. Walk-ins depend on availability.</div>
+    <div class="signal"><span aria-hidden="true" style="font-size:26px">▰</span><div><b>PAYMENT AT THE SHOP</b><span>You pay when you come in for your appointment.</span></div></div>
+    <div class="booking-policy-box"><b>Cancellation and rescheduling</b><br>Afternoon bookings: cancel or reschedule up to 6 hours before. Morning bookings: let us know by 20:00 the previous day. Walk-ins depend on availability.</div>
     <label>Barber
       <select id="bookingBarber" required>
         <option value="">Choose a barber</option>
@@ -1878,21 +1879,14 @@ section{overflow-x:clip}
         <option value="Line-up — 5 €">Line-up — 5 €</option>
       </select>
     </label>
-    <label>Payment
-      <select id="bookingPayment" required>
-        <option value="deposit">50% deposit</option>
-        <option value="full">100% of service</option>
-      </select>
-    </label>
-    <p class="booking-time-note" id="paymentChoiceHelp">Choose a service to see the amounts.</p>
     <div class="booking-time-grid">
-      <label>Preferred date<input id="bookingDate" type="date" autocomplete="off"></label>
+      <label>Preferred date<input id="bookingDate" name="preferred-date" type="date" autocomplete="off" aria-describedby="bookingDateError"></label>
       <label>Preferred time<select id="bookingTime"><option value="">No preferred time</option></select></label>
     </div>
+    <p class="booking-date-error" id="bookingDateError" aria-live="polite"></p>
     <p class="booking-time-note">Choose your preferred date and time. After receiving your WhatsApp message, Pentehouse confirms availability.</p>
     <label class="terms-check"><input id="bookingTerms" type="checkbox" required><span>I have read and accept the booking and cancellation conditions.</span></label>
-    <button class="btn red" id="payBtn" type="button">SEND BOOKING REQUEST ON WHATSAPP <span>›</span></button>
-    <small id="paymentNote">You only pay after availability is confirmed on WhatsApp. Booking: MB WAY, bank transfer or Revolut transfer. At the shop: cash, MB WAY or Revolut transfer.</small>
+    <button class="btn red" id="bookingSubmit" type="button">SEND BOOKING REQUEST ON WHATSAPP <span>›</span></button>
   </section>
 </div>
 
@@ -2130,12 +2124,11 @@ const bookingDialog=document.getElementById("bookingDialog"),
   bookingName=document.getElementById("bookingName"),
   bookingPhone=document.getElementById("bookingPhone"),
   bookingService=document.getElementById("bookingService"),
-  bookingPayment=document.getElementById("bookingPayment"),
-  paymentChoiceHelp=document.getElementById("paymentChoiceHelp"),
   bookingDate=document.getElementById("bookingDate"),
+  bookingDateError=document.getElementById("bookingDateError"),
   bookingTime=document.getElementById("bookingTime"),
   bookingTerms=document.getElementById("bookingTerms"),
-  payBtn=document.getElementById("payBtn");
+  bookingSubmit=document.getElementById("bookingSubmit");
 
 const barberContacts={
   "Any available barber":"+351 916 605 673",
@@ -2157,7 +2150,10 @@ function syncSelectedBarber(name){
   }
 }
 
-bookingBarber.addEventListener("change",()=>syncSelectedBarber(bookingBarber.value));
+bookingBarber.addEventListener("change",()=>{
+  syncSelectedBarber(bookingBarber.value);
+  populateBookingTimes();
+});
 
 function lisbonDateISO(offsetDays=0){
   const now=new Date(Date.now()+offsetDays*86400000);
@@ -2169,12 +2165,23 @@ function setBookingDateBounds(){
   bookingDate.min=lisbonDateISO(0);
   bookingDate.max=lisbonDateISO(180);
 }
+function bookingDateConflict(){
+  if(!bookingDate.value)return "";
+  if(bookingDate.validity.rangeUnderflow||bookingDate.validity.rangeOverflow)return "Choose a date between today and 180 days from today.";
+  const day=new Date(bookingDate.value+"T12:00:00").getDay();
+  if(day===0)return "The shop is closed on Sundays. Choose a different date.";
+  if(day===2&&bookingBarber.value==="Grenha")return "Grenha is off on Tuesdays. Choose a different date or barber.";
+  return "";
+}
 function populateBookingTimes(){
+  bookingDate.setCustomValidity("");
+  bookingDate.removeAttribute("aria-invalid");
+  bookingDate.classList.remove("field-error");
+  bookingDateError.textContent="";
   const current=bookingTime.value;
   bookingTime.innerHTML='<option value="">No preferred time</option>';
-  if(!bookingDate.value)return;
+  if(!bookingDate.value||!bookingDate.validity.valid||bookingDateConflict())return;
   const day=new Date(bookingDate.value+"T12:00:00").getDay();
-  if(day===0)return;
   const close=day===6?18:20;
   for(let h=10;h<close;h++){
     for(const m of [0,30]){
@@ -2184,7 +2191,6 @@ function populateBookingTimes(){
   }
   if([...bookingTime.options].some(o=>o.value===current))bookingTime.value=current;
 }
-setBookingDateBounds();
 bookingDate.addEventListener("change",populateBookingTimes);
 
 const serviceChoices=[...document.querySelectorAll(".service-choice")];
@@ -2192,45 +2198,14 @@ const selectedServiceLine=document.getElementById("selectedServiceLine");
 const flowSteps=[...document.querySelectorAll("[data-flow-step]")];
 let selectedServiceValue="";
 
-function servicePriceFromLabel(label){
-  const match=(label||"").match(/(\d+(?:,\d{1,2})?)\s*€/);
-  return match?Number(match[1].replace(",",".")):0;
-}
-function formatPaymentAmount(value){
-  return new Intl.NumberFormat("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2}).format(value)+" €";
-}
-function updatePaymentChoice(){
-  const total=servicePriceFromLabel(bookingService.value||selectedServiceValue);
-  const depositOption=bookingPayment.querySelector('option[value="deposit"]');
-  const fullOption=bookingPayment.querySelector('option[value="full"]');
-  if(!total){
-    depositOption.textContent="50% deposit";
-    fullOption.textContent="100% of service";
-    paymentChoiceHelp.textContent="Choose a service to see the amounts.";
-    return;
-  }
-  const deposit=total/2;
-  depositOption.textContent="50% deposit — "+formatPaymentAmount(deposit);
-  fullOption.textContent="100% of service — "+formatPaymentAmount(total);
-  paymentChoiceHelp.textContent=bookingPayment.value==="full"
-    ?"To pay: "+formatPaymentAmount(total)
-    :"Deposit: "+formatPaymentAmount(deposit)+" · Remaining at the appointment: "+formatPaymentAmount(total-deposit);
-}
-
-function openBookingDialog(name,{date="",time=""}={}){
+function openBookingDialog(name){
+  const opener=document.activeElement;
   const safeName=barberContacts[name]?name:"Any available barber";
   bookingBarber.value=safeName;
   bookingService.value=selectedServiceValue;
-  updatePaymentChoice();
   syncSelectedBarber(safeName);
-  if(date){
-    bookingDate.value=date;
-    populateBookingTimes();
-    bookingTime.value=time||"";
-  }else if(!bookingDate.value){
-    bookingDate.value=lisbonDateISO(0);
-    populateBookingTimes();
-  }
+  setBookingDateBounds();
+  populateBookingTimes();
   setFlowStage("reserve");
   bookingDialog.classList.add("open");
   bookingDialog.setAttribute("aria-hidden","false");
@@ -2238,9 +2213,13 @@ function openBookingDialog(name,{date="",time=""}={}){
   const bookingPanel=bookingDialog.querySelector(".booking-dialog");
   if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     gsap.fromTo(bookingPanel,{scale:.965,y:14},{scale:1,y:0,duration:.34,ease:"back.out(1.35)"});
-    gsap.fromTo(bookingPanel.querySelectorAll(".signal,label,#payBtn"),{x:-10,opacity:0},{x:0,opacity:1,duration:.3,stagger:.045,ease:"power2.out"});
+    gsap.fromTo(bookingPanel.querySelectorAll(".signal,label,#bookingSubmit"),{x:-10,opacity:0},{x:0,opacity:1,duration:.3,stagger:.045,ease:"power2.out"});
   }
-  setTimeout(()=>bookingBarber.focus({preventScroll:true}),80);
+  setTimeout(()=>{
+    if(bookingDialog.classList.contains("open")&&document.activeElement===opener){
+      bookingBarber.focus({preventScroll:true});
+    }
+  },80);
 }
 function setFlowStage(stage){
   const order=["service","barber","reserve"];
@@ -2256,7 +2235,6 @@ function selectService(value,scrollToBarber=true){
   if(!value)return;
   selectedServiceValue=value;
   bookingService.value=value;
-  updatePaymentChoice();
   serviceChoices.forEach(card=>{
     const active=card.dataset.service===value;
     card.classList.toggle("selected",active);
@@ -2281,9 +2259,7 @@ serviceChoices.forEach(card=>{
 
 bookingService.addEventListener("change",()=>{
   if(bookingService.value)selectService(bookingService.value,false);
-  else updatePaymentChoice();
 });
-bookingPayment.addEventListener("change",updatePaymentChoice);
 
 document.querySelectorAll(".start-booking").forEach(btn=>btn.addEventListener("click",()=>{
   const firstService=document.querySelector(".service-choice");
@@ -2318,32 +2294,31 @@ function markBookingError(el){
   el.focus();
 }
 
-[bookingBarber,bookingName,bookingPhone,bookingService,bookingPayment,bookingDate,bookingTime,bookingTerms].forEach(el=>{
+[bookingBarber,bookingName,bookingPhone,bookingService,bookingDate,bookingTime,bookingTerms].forEach(el=>{
   el.addEventListener("input",()=>el.classList.remove("field-error"));
   el.addEventListener("change",()=>el.classList.remove("field-error"));
 });
 
-payBtn.addEventListener("click",()=>{
+bookingSubmit.addEventListener("click",()=>{
   const barber=bookingBarber.value;
   const name=bookingName.value.trim();
   const phone=bookingPhone.value.trim();
   const service=bookingService.value;
-  const paymentMode=bookingPayment.value;
   const preferredDate=bookingDate.value;
   const preferredTime=bookingTime.value;
 
   if(!barber){markBookingError(bookingBarber);return}
+  bookingDate.setCustomValidity(bookingDateConflict());
+  if(!bookingDate.validity.valid){
+    bookingDate.setAttribute("aria-invalid","true");
+    bookingDateError.textContent=bookingDate.validationMessage;
+    markBookingError(bookingDate);
+    return;
+  }
   if(!name){markBookingError(bookingName);return}
   if(!phone){markBookingError(bookingPhone);return}
   if(!service){markBookingError(bookingService);return}
-  if(!paymentMode){markBookingError(bookingPayment);return}
   if(!bookingTerms.checked){markBookingError(bookingTerms);return}
-
-  const totalPrice=servicePriceFromLabel(service);
-  const paymentAmount=paymentMode==="full"?totalPrice:totalPrice/2;
-  const paymentPreference=paymentMode==="full"
-    ?"I want to pay "+formatPaymentAmount(paymentAmount)+" now."
-    :"I want to pay the 50% deposit ("+formatPaymentAmount(paymentAmount)+") now.";
 
   const barberPhone=(barberContacts[barber]||"").replace(/\D/g,"");
   if(!barberPhone)return;
@@ -2356,20 +2331,19 @@ payBtn.addEventListener("click",()=>{
     "Service: "+service,
     ...(preferredDate?["Preferred date: "+preferredDate]:[]),
     ...(preferredTime?["Preferred time: "+preferredTime]:[]),
-    "Payment choice: "+(paymentMode==="full"?"full amount":"50% deposit"),
     "",
-    paymentPreference,
-    "Please confirm whether the date and time I requested are available. If there is availability, please send me the details to pay by MB WAY, bank transfer or Revolut transfer.",
-    "I have read and accept the policy shown on the website: afternoon bookings can be cancelled/rescheduled up to 6h before; for morning bookings I must notify you by 20:00 the previous day. After that deadline or in case of no-show, the deposit is not refundable."
+    "Please confirm availability for this request.",
+    "I will pay at the shop.",
+    "I have read and accept the booking conditions. Afternoon bookings can be cancelled or rescheduled up to 6 hours before. For morning bookings, I must notify you by 20:00 on the previous day."
   ].join("\n");
 
   const url="https://wa.me/"+barberPhone+"?text="+encodeURIComponent(message);
-  payBtn.disabled=true;
-  const previousLabel=payBtn.innerHTML;
-  payBtn.innerHTML='OPENING WHATSAPP <span>›</span>';
+  bookingSubmit.disabled=true;
+  const previousLabel=bookingSubmit.innerHTML;
+  bookingSubmit.innerHTML='OPENING WHATSAPP <span>›</span>';
   setTimeout(()=>{
-    payBtn.disabled=false;
-    payBtn.innerHTML=previousLabel;
+    bookingSubmit.disabled=false;
+    bookingSubmit.innerHTML=previousLabel;
   },1800);
   window.location.href=url;
 });

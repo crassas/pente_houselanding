@@ -39,8 +39,12 @@ jobs:
           grep -q "Seg–Sex 10–20" index.html
           grep -q "MAIS PEDIDO" index.html
           grep -q "PEDIR RESERVA NO WHATSAPP" index.html
-          grep -q "100% do serviço" index.html
-          grep -q "Quero pagar os " index.html
+          grep -Fq "Pago na barbearia." index.html
+          grep -Fq "I will pay at the shop." en/index.html
+          if git grep -niE '50% (de sinal|deposit)|100% (do serviço|of (the )?service)|bookingPayment|paymentChoiceHelp|sinal não é devolvido|deposit is not refundable' -- '*.html' 'public/llms.txt'; then
+            echo "Booking requests must not require payment before the appointment."
+            exit 1
+          fi
           grep -q "pentehouse-interior.webp" index.html
           grep -q "pentehouse-interior-720.webp" index.html
           grep -q 'aria-expanded="false"' index.html
@@ -72,15 +76,17 @@ jobs:
         run: |
           node <<'NODE'
           const fs = require('fs');
-          const html = fs.readFileSync('index.html','utf8');
-          const scripts = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)]
-            .filter(match => !/application\/ld\+json/i.test(match[1]) && !/\bsrc\s*=/i.test(match[1]))
-            .map(match => match[2])
-            .filter(code => code.trim());
-          if (!scripts.length) throw new Error('No inline script found.');
-          scripts.forEach((code, index) => {
-            const file = `/tmp/pente-inline-${index}.js`;
-            fs.writeFileSync(file, code);
-            require('child_process').execFileSync(process.execPath, ['--check', file], {stdio:'inherit'});
-          });
+          for (const page of ['index.html', 'en/index.html']) {
+            const html = fs.readFileSync(page, 'utf8');
+            const scripts = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)]
+              .filter(match => !/application\/ld\+json/i.test(match[1]) && !/\bsrc\s*=/i.test(match[1]))
+              .map(match => match[2])
+              .filter(code => code.trim());
+            if (!scripts.length) throw new Error(`No inline script found in ${page}.`);
+            scripts.forEach((code, index) => {
+              const file = `/tmp/pente-inline-${page.replaceAll('/', '-')}-${index}.js`;
+              fs.writeFileSync(file, code);
+              require('child_process').execFileSync(process.execPath, ['--check', file], {stdio:'inherit'});
+            });
+          }
           NODE
