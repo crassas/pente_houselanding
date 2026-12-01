@@ -33,7 +33,7 @@
 
 ## Pages
 - Home and booking: https://pentehouse.pt/
-- FAQ (address, hours, booking, deposit, cancellations): https://pentehouse.pt/perguntas/
+- FAQ (address, hours, booking, payment at the shop, cancellations): https://pentehouse.pt/perguntas/
 - English: https://pentehouse.pt/en/
 - Visiting, living or studying in Porto (English): https://pentehouse.pt/visiting-porto/
 - Barber on Rua da Constituição: https://pentehouse.pt/barbearia-rua-constituicao/
