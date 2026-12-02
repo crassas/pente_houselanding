@@ -1,0 +1,25 @@
+.natal-espelho {position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.natal-espelho i {position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe5b1;
+  transform:translate(-50%,-50%);box-shadow:0 0 3px 1px #ffc366a8,0 0 8px 3px #fbb05250}
+#sobre .natal-encaixe {position:relative;height:78px;margin:0 0 9px;width:75px}
+.natal-enfeites {position:absolute;pointer-events:none;left:-13px;top:0;width:98px;height:118px;
+  scale:.63;transform-origin:top left;opacity:0;transform:translateY(-13px);
+  transition:opacity 520ms ease,transform 650ms cubic-bezier(.2,.7,.25,1);filter:drop-shadow(0 3px 4px #0a0504a0)}
+.natal-visivel .natal-enfeites {opacity:1;transform:none}
+.natal-enfeites i {position:absolute;display:block}
+.natal-laco {z-index:2;left:2px;top:-30px;width:95px;height:127px;background:url("/images/natal-laco.jpg") center/100% 100%;
+  clip-path:polygon(24% 27%,36% 28%,46% 32%,56% 35%,63% 31%,81% 29%,92% 27%,93% 39%,89% 53%,75% 51%,68% 54%,76% 63%,88% 81%,93% 88%,74% 84%,64% 94%,54% 76%,42% 97%,35% 88%,30% 86%,15% 89%,26% 71%,38% 55%,43% 51%,28% 52%,24% 43%);
+  filter:saturate(.81) brightness(.89)}
+.natal-cordao {top:37px;width:1px;background:#9c794d;left:37px;height:48px}
+.natal-cordao.prata {left:68px;height:69px}
+.natal-bola {border-radius:50%;background-image:url("/images/natal-bolas.jpg");background-repeat:no-repeat;filter:brightness(.91) saturate(.85)}
+.natal-bola.ouro {width:34px;height:34px;left:20px;top:80px;background-size:230px 153.33px;background-position:-105px -65px}
+.natal-bola.prata {width:25px;height:25px;left:56px;top:101px;background-size:240px 160px;background-position:-194.5px -5px}
+@media(max-width:600px){
+  #sobre .natal-encaixe {height:71px}
+  .natal-enfeites {scale:.57}
+  .natal-espelho i {width:3px;height:3px;box-shadow:0 0 3px 1px #ffbd69ad,0 0 6px 2px #fbb05255}
+}
+@media(prefers-reduced-motion:reduce){
+  .natal-enfeites {opacity:1;transform:none;transition:none}
+}
