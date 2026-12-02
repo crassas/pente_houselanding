@@ -41,13 +41,21 @@
   to {transform:translateY(0);opacity:.76}
 }
 
-.neve-botao::before {
-  content:"";position:absolute;top:0;left:8%;width:61%;height:10px;pointer-events:none;
-  background:radial-gradient(ellipse at 29% 15%,#fff 0%,transparent 42%),linear-gradient(#f5fbff 21%,#deecf8 65%,#a7c0d8 100%);
-  clip-path:polygon(0 53%,5% 34%,12% 27%,20% 5%,29% 13%,35% 4%,43% 16%,51% 9%,59% 21%,66% 15%,74% 25%,86% 20%,95% 36%,100% 58%,97% 74%,91% 71%,86% 80%,79% 67%,66% 73%,56% 61%,46% 88%,41% 100%,36% 72%,29% 82%,17% 69%,9% 76%,3% 68%);
+.btn.neve-botao {overflow:visible}
+.neve-botao::after {display:none}
+.neve-acumulada {
+  position:absolute;display:block;left:15px;top:-15px;width:144px;height:24px;
+  pointer-events:none;filter:drop-shadow(0 2px 1.2px #101a24ba);
 }
-#allPhotos::before {left:32%;width:60%;transform:scaleX(-1)}
-.faq-page-cta .neve-botao::before {width:52%;height:9px}
+.neve-acumulada::before {
+  content:"";position:absolute;inset:0;
+  /* Snow texture · W.carter, Wikimedia Commons, CC0. */
+  background:linear-gradient(180deg,#fbfdffc5 24%,#d1e4f475 57%,#748faab3 100%),
+    url("/images/neve-parapeito.jpg") left 53% / 230px auto;
+  clip-path:path("M 0 16 C 3 12 7 11 13 10 C 20 9 23 5 31 5 C 40 4 41 9 50 9 C 59 10 60 7 64 6 C 72 3 75 4 80 7 C 85 10 90 8 96 10 C 103 12 107 9 114 10 C 120 10 123 14 130 14 C 136 14 141 15 144 18 C 138 19 131 18 123 19 C 113 20 108 18 101 19 C 94 20 90 18 84 19 C 80 20 82 22 76 23 C 70 24 68 20 62 20 C 53 21 54 18 47 19 C 41 20 38 22 31 22 C 25 21 24 18 18 19 C 11 20 3 19 0 16 Z");
+}
+#allPhotos .neve-acumulada {left:auto;right:13px;transform:scaleX(-.8);transform-origin:right top}
+.faq-page-cta .neve-acumulada {left:20px;transform:scaleX(-1)}
 
 @media(max-width:900px){
   .hero-natal {position:absolute;right:4%;top:12px;width:86px;margin-top:0;scale:.76;transform-origin:top right}
