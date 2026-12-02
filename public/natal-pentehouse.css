@@ -23,3 +23,35 @@
 @media(prefers-reduced-motion:reduce){
   .natal-enfeites {opacity:1;transform:none;transition:none}
 }
+.hero-natal {
+  position:relative;align-self:start;justify-self:end;
+  width:112px;height:91px;margin-top:27px;pointer-events:none;
+}
+.hero-natal i {
+  position:absolute;display:block;width:3px;height:3px;border-radius:50%;
+  background:#e8f4fd;opacity:.76;
+  box-shadow:15px 19px 0 -0.5px #f4fbff,32px 10px 0 -1px #e3f2ff,54px 27px 0 -0.4px #dcefff;
+  animation:natal-assentar 1.7s ease-out both;
+}
+.hero-natal i:nth-child(1){left:7px;top:3px}
+.hero-natal i:nth-child(2){left:38px;top:24px;animation-delay:.2s}
+.hero-natal i:nth-child(3){left:14px;top:51px;animation-delay:.36s}
+@keyframes natal-assentar {
+  from {transform:translateY(-13px);opacity:0}
+  to {transform:translateY(0);opacity:.76}
+}
+
+.neve-botao::before {
+  content:"";position:absolute;top:0;left:8%;width:61%;height:10px;pointer-events:none;
+  background:radial-gradient(ellipse at 29% 15%,#fff 0%,transparent 42%),linear-gradient(#f5fbff 21%,#deecf8 65%,#a7c0d8 100%);
+  clip-path:polygon(0 53%,5% 34%,12% 27%,20% 5%,29% 13%,35% 4%,43% 16%,51% 9%,59% 21%,66% 15%,74% 25%,86% 20%,95% 36%,100% 58%,97% 74%,91% 71%,86% 80%,79% 67%,66% 73%,56% 61%,46% 88%,41% 100%,36% 72%,29% 82%,17% 69%,9% 76%,3% 68%);
+}
+#allPhotos::before {left:32%;width:60%;transform:scaleX(-1)}
+.faq-page-cta .neve-botao::before {width:52%;height:9px}
+
+@media(max-width:900px){
+  .hero-natal {position:absolute;right:4%;top:12px;width:86px;margin-top:0;scale:.76;transform-origin:top right}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-natal i {animation:none}
+}
