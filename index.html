@@ -426,8 +426,8 @@ body{padding-top:67px}
 .prices-head .title{font-size:48px}
 .prices-head p{margin:0;color:#c7cacf;font-size:9px;line-height:1.55}
 .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.price-item{position:relative;min-height:86px;padding:14px 14px;border:1px solid rgba(255,255,255,.11);border-radius:9px;background:linear-gradient(145deg,#14171a,#0d0f11);display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;overflow:hidden;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
-.price-item:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.34);background:linear-gradient(145deg,#181c20,#101316);box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.price-item{position:relative;min-height:86px;padding:14px 14px;border:1px solid rgba(255,255,255,.11);border-radius:9px;background:var(--choice-surface);display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;overflow:hidden;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.price-item:hover{transform:var(--choice-lift);border-color:var(--choice-hover-border);background:var(--choice-hover);box-shadow:var(--choice-hover-shadow)}
 .price-item.service-choice{cursor:pointer;touch-action:manipulation}
 .price-item.service-choice .price-copy:after{
   content:"TOCAR PARA ESCOLHER";
@@ -447,12 +447,12 @@ body{padding-top:67px}
   content:"ESCOLHIDO";
   color:rgba(126,157,218,.95)
 }
-.price-item.service-choice:active{transform:translateY(1px) scale(.985)}
+.price-item.service-choice:active{transform:var(--choice-press)}
 .price-item.service-choice:focus-visible{outline:2px solid var(--steel-hi);outline-offset:3px}
 .price-item.service-choice.selected{
-  border-color:rgba(224,53,69,.9);
-  background:radial-gradient(circle at 88% 0,rgba(224,53,69,.20),transparent 44%),linear-gradient(145deg,#181b1e,#0d0f11);
-  box-shadow:0 0 0 1px rgba(224,53,69,.24),0 14px 32px rgba(0,0,0,.32),inset 3px 0 0 #d93445
+  border-color:var(--choice-selected-border);
+  background:var(--choice-selected);
+  box-shadow:var(--choice-selected-shadow)
 }
 .price-item.service-choice.selected:after{
   content:"✓ SELECIONADO";position:absolute;left:11px;bottom:6px;
@@ -466,7 +466,7 @@ body{padding-top:67px}
 }
 .booking-flow span b{font:900 12px/1 "Barlow Condensed",sans-serif;color:inherit}
 .booking-flow i{width:22px;height:1px;background:rgba(255,255,255,.13)}
-.booking-flow span.active{color:#fff;border-color:var(--steel-mid);box-shadow:inset 3px 0 0 #d93445}
+.booking-flow span.active{color:#fff;border-color:var(--steel-mid);box-shadow:var(--flow-active-accent)}
 .booking-flow span.done{color:#d8dadd;border-color:rgba(215,218,221,.25)}
 .selected-service-line{
   display:inline-flex;align-items:center;min-height:25px;margin:8px 0 0;padding:0 9px;
@@ -1533,6 +1533,7 @@ section{overflow-x:clip}
 }
 </style>
 <link rel="stylesheet" href="/natal-pentehouse.css">
+<link rel="stylesheet" href="/marcacao.css">
 </head>
 <body>
 <div class="intro" id="intro">
@@ -1552,7 +1553,7 @@ section{overflow-x:clip}
     </div>
     <button class="menu" id="menu" aria-label="Abrir menu" aria-controls="mobileNav" aria-expanded="false">☰</button>
   </header>
-  <nav class="mobile-nav" id="mobileNav"><a href="#inicio">INÍCIO</a><a href="#sobre">SOBRE</a><a href="#precos">PREÇOS</a><a href="/galeria/">GALERIA</a><a href="/perguntas/">PERGUNTAS</a><a href="#contactos">CONTACTOS</a><a href="#precos">RESERVAR</a><a href="/en/" lang="en">ENGLISH · EN</a><a href="tel:+351916605673">LIGAR · 916 605 673</a></nav>
+  <nav class="mobile-nav" id="mobileNav" inert><a href="#inicio">INÍCIO</a><a href="#sobre">SOBRE</a><a href="#precos">PREÇOS</a><a href="/galeria/">GALERIA</a><a href="/perguntas/">PERGUNTAS</a><a href="#contactos">CONTACTOS</a><a href="#precos">RESERVAR</a><a href="/en/" lang="en">ENGLISH · EN</a><a href="tel:+351916605673">LIGAR · 916 605 673</a></nav>
 <section class="hero" id="inicio">
   <img class="hero-photo" src="/images/pentehouse-interior.webp" srcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" sizes="100vw" alt="Interior da Pente House" fetchpriority="high" decoding="async">
   <div class="hero-overlay"></div><div class="hero-tint"></div>
@@ -1717,7 +1718,7 @@ section{overflow-x:clip}
 
 <section class="booking" id="marcar">
   <div class="booking-head shell reveal">
-    <div><p class="kicker">MARCAR HORÁRIO · 03</p><h2 class="title">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>★★★★★ 5,0</b><span>21 avaliações no Google ↗</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
+    <div><p class="kicker">MARCAR HORÁRIO · 03</p><h2 class="title" tabindex="-1">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>★★★★★ 5,0</b><span>21 avaliações no Google ↗</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
     <div class="payment-rule">
       <div><span class="pi">▣</span><span>PEDIDO POR WHATSAPP<br><b>CONFIRMAÇÃO DE DISPONIBILIDADE</b></span></div><i></i>
       <div><span class="pi">▰</span><span>NA BARBEARIA<br><b>PAGAS NO DIA DA MARCAÇÃO</b></span></div>
@@ -1835,15 +1836,15 @@ section{overflow-x:clip}
   </video>
 </dialog>
 
-<div class="booking-overlay" id="bookingDialog" aria-hidden="true">
-  <section class="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+<dialog class="booking-overlay" id="bookingDialog" aria-labelledby="bookingTitle">
+  <form class="booking-dialog" novalidate>
     <button class="close" data-close="booking" type="button" aria-label="Fechar reserva">×</button>
     <p class="kicker">MARCAR HORÁRIO</p><h2 id="bookingTitle">RESERVA O TEU CORTE</h2>
     <p>Barbeiro: <b id="selectedBarber">Escolher</b><br><a id="selectedPhone" class="selected-phone" href="#" hidden></a></p>
     <div class="signal"><span aria-hidden="true" style="font-size:26px">▰</span><div><b>PAGAMENTO NA BARBEARIA</b><span>Pagas na barbearia no dia da marcação.</span></div></div>
     <div class="booking-policy-box"><b>Cancelamento e reagendamento</b><br>Marcações de tarde: até 6 horas antes. Marcações de manhã: até às 20h00 do dia anterior. Sem reserva, o atendimento depende da vaga disponível.</div>
     <label>Barbeiro
-      <select id="bookingBarber" required>
+      <select id="bookingBarber" name="barber" required>
         <option value="">Escolher barbeiro</option>
         <option value="Qualquer barbeiro">Qualquer barbeiro disponível</option>
         <option value="Rascal">Rascal</option>
@@ -1851,10 +1852,10 @@ section{overflow-x:clip}
         <option value="Bruno Waya">Bruno Waya</option>
       </select>
     </label>
-    <label>Nome<input id="bookingName" type="text" placeholder="O teu nome" autocomplete="name" required></label>
-    <label>Telemóvel<input id="bookingPhone" type="tel" placeholder="9xx xxx xxx" autocomplete="tel" inputmode="tel" required></label>
+    <label>Nome<input id="bookingName" name="name" type="text" placeholder="O teu nome" autocomplete="name" required></label>
+    <label>Telemóvel<input id="bookingPhone" name="tel" type="tel" placeholder="9xx xxx xxx" autocomplete="tel" inputmode="tel" required></label>
     <label>Serviço
-      <select id="bookingService" required>
+      <select id="bookingService" name="service" required>
         <option value="">Selecionar serviço</option>
         <option value="Cabelo — 13,50 €">Cabelo — 13,50 €</option>
         <option value="Cabelo + Barba — 16 €">Cabelo + Barba — 16 €</option>
@@ -1866,17 +1867,27 @@ section{overflow-x:clip}
         <option value="Contornos — 5 €">Contornos — 5 €</option>
       </select>
     </label>
-    <div class="booking-time-grid">
-      <label>Data preferida<input id="bookingDate" name="preferred-date" type="date" autocomplete="off" aria-describedby="bookingDateError"></label>
-      <label>Hora preferida<select id="bookingTime"><option value="">Sem preferência de hora</option></select></label>
-    </div>
-    <p class="booking-date-error" id="bookingDateError" aria-live="polite"></p>
-    <p class="booking-time-note">Indica a data e a hora que preferes. Depois de receber a mensagem no WhatsApp, a Pentehouse confirma se existe disponibilidade.</p>
-    <p class="booking-time-note">Os dados que preenches são usados para preparar o pedido de marcação no teu dispositivo. Só serão partilhados com a Pente House através do WhatsApp se enviares a mensagem nessa aplicação. Não incluas dados sensíveis. <a href="/privacidade/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Como tratamos os teus dados</a>.</p>
-    <label class="terms-check"><input id="bookingTerms" type="checkbox" required><span>Li e aceito as condições de reserva e cancelamento.</span></label>
-    <button class="btn red" id="bookingSubmit" type="button">PEDIR RESERVA NO WHATSAPP <span>›</span></button>
-  </section>
-</div>
+    <fieldset class="booking-schedule">
+      <legend>Quando te dá mais jeito?</legend>
+      <p class="booking-schedule-note">O dia e a hora são opcionais. Confirmamos a vaga pelo WhatsApp.</p>
+      <div class="booking-days" role="group" aria-label="Próximos cinco dias"></div>
+      <div class="booking-date-row">
+        <label>Escolher data<input id="bookingDate" name="preferred-date" type="date" autocomplete="off" aria-describedby="bookingDateError"></label>
+        <button class="booking-clear" type="button" disabled>Limpar data</button>
+      </div>
+      <p class="booking-date-error" id="bookingDateError" aria-live="polite"></p>
+      <label class="booking-time-native">Hora preferida<select id="bookingTime" name="preferred-time"><option value="">Sem preferência de hora</option></select></label>
+      <div class="booking-periods" role="group" aria-label="Período do dia" hidden>
+        <button type="button" value="morning"></button><button type="button" value="afternoon"></button>
+      </div>
+      <div class="booking-hours" role="radiogroup" hidden></div>
+      <p class="booking-schedule-status" aria-live="polite"></p>
+    </fieldset>
+    <label class="terms-check"><input id="bookingTerms" name="booking-terms" type="checkbox" required><span>Li e aceito as condições de reserva e cancelamento.</span></label>
+    <p class="booking-time-note" id="bookingPrivacy">Ao abrir o WhatsApp, os dados que preencheste são enviados ao WhatsApp para preparar a mensagem. A Pentehouse só a recebe depois de a enviares na aplicação. <a href="/privacidade/" target="_blank" rel="noopener noreferrer">Como tratamos os teus dados</a>.</p>
+    <button class="btn red" id="bookingSubmit" type="submit" aria-describedby="bookingPrivacy">PEDIR RESERVA NO WHATSAPP <span>›</span></button>
+  </form>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -1885,7 +1896,9 @@ const galleryImages=["/images/gallery-01.webp","/images/gallery-02.webp","/image
 
 const intro=document.getElementById("intro");
 let entered=false;
-const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motionAvailable=Boolean(window.gsap&&window.ScrollTrigger);
+const reduceMotion=!motionAvailable||window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduceMotion)document.documentElement.classList.add("no-scroll-motion");
 const mobileEntry=window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
 document.documentElement.classList.add("lock");
 if(!reduceMotion){
@@ -1925,6 +1938,7 @@ if(reduceMotion){
 const menu=document.getElementById("menu"),mobileNav=document.getElementById("mobileNav");
 function setMobileMenu(open){
   mobileNav.classList.toggle("open",open);
+  mobileNav.inert=!open;
   menu.setAttribute("aria-expanded",String(open));
   menu.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");
 }
@@ -1933,7 +1947,12 @@ mobileNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMob
 document.addEventListener("click",e=>{
   if(mobileNav.classList.contains("open")&&!mobileNav.contains(e.target)&&e.target!==menu)setMobileMenu(false);
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape")setMobileMenu(false)});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!mobileNav.inert){
+    setMobileMenu(false);
+    menu.focus();
+  }
+});
 
 const videoLibrary=[
   {code:"Da_PDJnqJ7p",label:"Fade",source:"Pente House"},
@@ -2168,7 +2187,14 @@ function populateBookingTimes(){
   bookingDateError.textContent="";
   const current=bookingTime.value;
   bookingTime.innerHTML='<option value="">Sem preferência de hora</option>';
-  if(!bookingDate.value||!bookingDate.validity.valid||bookingDateConflict())return;
+  const conflict=bookingDateConflict();
+  bookingDate.setCustomValidity(conflict);
+  if(conflict){
+    bookingDate.setAttribute("aria-invalid","true");
+    bookingDate.classList.add("field-error");
+    bookingDateError.textContent=conflict;
+  }
+  if(!bookingDate.value||!bookingDate.validity.valid)return;
   const day=new Date(bookingDate.value+"T12:00:00").getDay();
   const close=day===6?18:20;
   for(let h=10;h<close;h++){
@@ -2186,8 +2212,10 @@ const selectedServiceLine=document.getElementById("selectedServiceLine");
 const flowSteps=[...document.querySelectorAll("[data-flow-step]")];
 let selectedServiceValue="";
 
-function openBookingDialog(name){
-  const opener=document.activeElement;
+let bookingOpener=null;
+function openBookingDialog(name,opener){
+  if(bookingDialog.open)return;
+  bookingOpener=opener;
   const safeName=barberContacts[name]?name:"Qualquer barbeiro";
   bookingBarber.value=safeName;
   bookingService.value=selectedServiceValue;
@@ -2196,18 +2224,14 @@ function openBookingDialog(name){
   populateBookingTimes();
   setFlowStage("reserve");
   bookingDialog.classList.add("open");
-  bookingDialog.setAttribute("aria-hidden","false");
+  bookingDialog.showModal();
+  bookingBarber.focus({preventScroll:true});
   document.documentElement.classList.add("booking-open");
   const bookingPanel=bookingDialog.querySelector(".booking-dialog");
-  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  if(!reduceMotion){
     gsap.fromTo(bookingPanel,{scale:.965,y:14},{scale:1,y:0,duration:.34,ease:"back.out(1.35)"});
     gsap.fromTo(bookingPanel.querySelectorAll(".signal,label,#bookingSubmit"),{x:-10,opacity:0},{x:0,opacity:1,duration:.3,stagger:.045,ease:"power2.out"});
   }
-  setTimeout(()=>{
-    if(bookingDialog.classList.contains("open")&&document.activeElement===opener){
-      bookingBarber.focus({preventScroll:true});
-    }
-  },80);
 }
 function setFlowStage(stage){
   const order=["service","barber","reserve"];
@@ -2219,7 +2243,7 @@ function setFlowStage(stage){
   });
 }
 
-function selectService(value,scrollToBarber=true){
+function selectService(value,scrollToBarber=true,moveFocus=false){
   if(!value)return;
   selectedServiceValue=value;
   bookingService.value=value;
@@ -2234,14 +2258,16 @@ function selectService(value,scrollToBarber=true){
   if(scrollToBarber){
     const chosen=serviceChoices.find(card=>card.dataset.service===value);
     if(chosen&&!reduceMotion)gsap.fromTo(chosen,{scale:.97},{scale:1,duration:.38,ease:"back.out(1.8)"});
-    setTimeout(()=>document.getElementById("marcar").scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"}),170);
+    const next=document.querySelector("#marcar h2");
+    if(moveFocus)next.focus({preventScroll:true});
+    document.getElementById("marcar").scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});
   }
 }
 
 serviceChoices.forEach(card=>{
-  card.addEventListener("click",()=>selectService(card.dataset.service));
+  card.addEventListener("click",event=>selectService(card.dataset.service,true,event.detail===0));
   card.addEventListener("keydown",e=>{
-    if(e.key==="Enter"||e.key===" "){e.preventDefault();selectService(card.dataset.service)}
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();selectService(card.dataset.service,true,true)}
   });
 });
 
@@ -2271,23 +2297,37 @@ document.querySelectorAll(".book").forEach(btn=>btn.addEventListener("click",()=
     return;
   }
   const name=btn.dataset.barber||"";
-  openBookingDialog(name);
+  openBookingDialog(name,btn);
 }));
 
-function markBookingError(el){
-  el.classList.add("field-error");
-  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    gsap.fromTo(el,{x:-5},{x:0,duration:.32,ease:"elastic.out(1,.35)"});
+const bookingErrors=new Map([[bookingDate,bookingDateError]]);
+[bookingBarber,bookingName,bookingPhone,bookingService,bookingTerms].forEach(field=>{
+  const error=document.createElement("p");
+  error.id=field.id+"Error";
+  error.className="booking-date-error";
+  error.setAttribute("aria-live","polite");
+  field.closest("label").after(error);
+  field.setAttribute("aria-describedby",error.id);
+  bookingErrors.set(field,error);
+  function clear(){
+    field.removeAttribute("aria-invalid");
+    field.classList.remove("field-error");
+    error.textContent="";
   }
-  el.focus();
-}
-
-[bookingBarber,bookingName,bookingPhone,bookingService,bookingDate,bookingTime,bookingTerms].forEach(el=>{
-  el.addEventListener("input",()=>el.classList.remove("field-error"));
-  el.addEventListener("change",()=>el.classList.remove("field-error"));
+  field.addEventListener("input",clear);
+  field.addEventListener("change",clear);
 });
 
-bookingSubmit.addEventListener("click",()=>{
+function markBookingError(field,message){
+  field.setAttribute("aria-invalid","true");
+  field.classList.add("field-error");
+  bookingErrors.get(field).textContent=message;
+  field.focus();
+}
+
+bookingDialog.querySelector("form").addEventListener("submit",event=>{
+  event.preventDefault();
+  if(bookingSubmit.disabled)return;
   const barber=bookingBarber.value;
   const name=bookingName.value.trim();
   const phone=bookingPhone.value.trim();
@@ -2295,18 +2335,17 @@ bookingSubmit.addEventListener("click",()=>{
   const preferredDate=bookingDate.value;
   const preferredTime=bookingTime.value;
 
-  if(!barber){markBookingError(bookingBarber);return}
+  if(!barber){markBookingError(bookingBarber,"Escolhe um barbeiro.");return}
+  if(!name){markBookingError(bookingName,"Escreve o teu nome.");return}
+  if(!/^\+?[\d\s().-]+$/.test(phone)||!/^\d{7,15}$/.test(phone.replace(/\D/g,""))){
+    markBookingError(bookingPhone,"Indica um número com 7 a 15 algarismos. Podes incluir o indicativo do país.");return;
+  }
+  if(!service){markBookingError(bookingService,"Escolhe um serviço.");return}
   bookingDate.setCustomValidity(bookingDateConflict());
   if(!bookingDate.validity.valid){
-    bookingDate.setAttribute("aria-invalid","true");
-    bookingDateError.textContent=bookingDate.validationMessage;
-    markBookingError(bookingDate);
-    return;
+    markBookingError(bookingDate,bookingDate.validationMessage);return;
   }
-  if(!name){markBookingError(bookingName);return}
-  if(!phone){markBookingError(bookingPhone);return}
-  if(!service){markBookingError(bookingService);return}
-  if(!bookingTerms.checked){markBookingError(bookingTerms);return}
+  if(!bookingTerms.checked){markBookingError(bookingTerms,"Aceita as condições da marcação para continuar.");return}
 
   const barberPhone=(barberContacts[barber]||"").replace(/\D/g,"");
   if(!barberPhone)return;
@@ -2337,13 +2376,25 @@ bookingSubmit.addEventListener("click",()=>{
 });
 
 function closeBooking(){
+  if(!bookingDialog.open)return;
   bookingDialog.classList.remove("open");
-  bookingDialog.setAttribute("aria-hidden","true");
+  bookingDialog.close();
   document.documentElement.classList.remove("booking-open");
+  bookingOpener?.focus({preventScroll:true});
+  bookingOpener=null;
 }
 document.querySelector('[data-close="booking"]').addEventListener("click",closeBooking);
 bookingDialog.addEventListener("click",e=>{if(e.target===bookingDialog)closeBooking()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&bookingDialog.classList.contains("open"))closeBooking()});
+bookingDialog.addEventListener("cancel",e=>{e.preventDefault();closeBooking()});
+bookingDialog.addEventListener("keydown",event=>{
+  if(event.key!=="Tab")return;
+  const first=bookingDialog.querySelector('[data-close="booking"]');
+  const last=bookingSubmit.disabled?document.querySelector("#bookingPrivacy a"):bookingSubmit;
+  const leaving=event.shiftKey?first:last;
+  if(document.activeElement!==leaving)return;
+  event.preventDefault();
+  (event.shiftKey?last:first).focus();
+});
 
 
 function lisbonBusinessState(){
@@ -2525,11 +2576,13 @@ if(!reduceMotion){
   }
 }
 
-gsap.registerPlugin(ScrollTrigger);
-document.querySelectorAll(".reveal").forEach(el=>gsap.to(el,{
-  opacity:1,y:0,duration:.68,ease:"power2.out",
-  scrollTrigger:{trigger:el,start:"top 90%",once:true}
-}));
+if(!reduceMotion){
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll(".reveal").forEach(el=>gsap.to(el,{
+    opacity:1,y:0,duration:.68,ease:"power2.out",
+    scrollTrigger:{trigger:el,start:"top 90%",once:true}
+  }));
+}
 
 if(!reduceMotion){
   const motionGroups=[
@@ -2605,5 +2658,6 @@ track.addEventListener("touchend",()=>setTimeout(startGalleryAuto,1800),{passive
 document.addEventListener("visibilitychange",()=>document.hidden?stopGalleryAuto():startGalleryAuto);
 </script>
 <script type="module" src="/natal-pentehouse.js"></script>
+<script type="module" src="/horario-marcacao.js"></script>
 </body>
 </html>

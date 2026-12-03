@@ -1,0 +1,113 @@
+:root {
+  --choice-surface:linear-gradient(145deg,#14171a,#0d0f11);
+  --choice-hover:linear-gradient(145deg,#181c20,#101316);
+  --choice-hover-border:rgba(255,255,255,.34);
+  --choice-hover-shadow:0 14px 30px rgba(0,0,0,.28);
+  --choice-selected:radial-gradient(circle at 88% 0,rgba(224,53,69,.20),transparent 44%),linear-gradient(145deg,#181b1e,#0d0f11);
+  --choice-selected-border:rgba(224,53,69,.9);
+  --choice-selected-shadow:0 0 0 1px rgba(224,53,69,.24),0 14px 32px rgba(0,0,0,.32),inset 3px 0 0 #d93445;
+  --choice-lift:translateY(-3px);
+  --choice-press:translateY(1px) scale(.985);
+  --flow-active-accent:inset 3px 0 0 #d93445;
+}
+
+#precos,#marcar {scroll-margin-top:84px}
+.no-scroll-motion .reveal {opacity:1;transform:none}
+
+dialog.booking-overlay {
+  width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:inherit;
+  box-sizing:border-box;
+}
+dialog.booking-overlay:not([open]) {display:none}
+dialog.booking-overlay::backdrop {background:transparent}
+.booking-dialog {color-scheme:dark;scroll-padding-block:20px}
+.booking-overlay.open .booking-dialog,.booking-overlay.open .booking-dialog h2,
+.booking-dialog label:nth-of-type(n) input,.booking-dialog label:nth-of-type(n) select,#bookingSubmit,#bookingSubmit span {animation:none}
+.booking-dialog h2 {padding-right:36px;font-size:clamp(34px,6vw,48px)}
+.booking-dialog .signal span,.booking-dialog .booking-policy-box,.booking-time-note,
+.booking-dialog .terms-check span {font-size:13px;line-height:1.45}
+.booking-dialog .booking-time-note {color:#bfc8d0}
+.booking-time-note a {color:inherit;text-decoration:underline;text-underline-offset:2px}
+.booking-dialog label {font-size:13px;letter-spacing:normal}
+.booking-dialog input:not([type=checkbox]),.booking-dialog select {font-size:16px;border-color:#687785}
+.booking-dialog input::placeholder {color:#a7b3bd;opacity:1}
+.booking-dialog .terms-check input {width:18px;height:18px}
+.booking-dialog #bookingSubmit {font-size:13px;margin-bottom:4px}
+.booking-dialog :focus-visible,.booking h2:focus-visible {outline:2px solid #d8eaff;outline-offset:3px}
+.booking-date-error {font-size:13px;margin:0 0 5px}
+.booking-date-error:empty {margin:0}
+.instant-contact-link,.mobile-booking-sticky>a[href="#precos"] {background-color:#ba2536}
+
+.booking-schedule {
+  min-width:0;margin:20px 0 16px;padding:12px;border:1px solid var(--steel-low);border-radius:14px;
+  background:var(--bg2);
+}
+.booking-schedule legend {
+  padding:0 6px;color:var(--text);font:900 24px/1 "Barlow Condensed",sans-serif;
+}
+.booking-schedule-note,.booking-schedule-status {
+  margin:0;color:var(--muted);font-size:13px;line-height:1.5;
+}
+.booking-schedule-status {margin-top:10px}
+.booking-schedule .booking-time-native[hidden],
+.booking-periods[hidden],.booking-hours[hidden] {display:none}
+.booking-days,.booking-hours {display:grid;gap:6px;margin-top:12px}
+.booking-days {grid-template-columns:repeat(5,minmax(0,1fr))}
+.booking-hours {grid-template-columns:repeat(4,minmax(0,1fr))}
+.booking-days:empty {display:none}
+.booking-schedule button,.booking-hours label span {
+  min-width:0;min-height:44px;border:1px solid var(--steel-low);border-radius:9px;
+  background:var(--choice-surface);color:var(--text);font:700 13px/1.2 system-ui,sans-serif;
+  touch-action:manipulation;
+}
+.booking-schedule button:not(:disabled) {cursor:pointer}
+.booking-days button {
+  display:grid;place-content:center;gap:2px;min-height:68px;padding:3px 1px;
+}
+.booking-days button span {font-size:11px}
+.booking-days button strong {font:900 22px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.booking-schedule button:disabled {background:var(--bg2);border-color:var(--line);color:var(--muted)}
+.booking-schedule button[aria-pressed=true],.booking-hours input:checked+span {
+  background:var(--choice-selected);border-color:var(--choice-selected-border);
+  box-shadow:var(--choice-selected-shadow);
+}
+.booking-periods button[aria-pressed=true] {
+  background:#0d1013;border-color:var(--steel-mid);box-shadow:var(--flow-active-accent);
+}
+@media(hover:hover) {
+  .booking-schedule button:not(:disabled):not([aria-pressed=true]):hover,
+  .booking-hours input:not(:checked)+span:hover {
+    background:var(--choice-hover);border-color:var(--choice-hover-border);box-shadow:var(--choice-hover-shadow);
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .booking-schedule button,.booking-hours label span {transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  @media(hover:hover) {
+    .booking-schedule button:not(:disabled):hover,.booking-hours label:hover span {transform:var(--choice-lift)}
+  }
+  .booking-schedule button:not(:disabled):active,.booking-hours label:active span {transform:var(--choice-press)}
+}
+.booking-date-row {display:flex;align-items:end;gap:8px;margin:12px 0}
+.booking-dialog .booking-date-row label {flex:1;min-width:0;margin:0}
+.booking-date-row input {min-width:0;width:100%}
+.booking-date-row .booking-clear {display:none;padding:0 10px}
+.booking-schedule-enhanced .booking-clear {display:block}
+.booking-periods {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.booking-periods button {padding:5px}
+.booking-dialog .booking-hours label {
+  position:relative;display:block;margin:0;min-width:0;cursor:pointer;
+}
+.booking-hours label:first-child {grid-column:span 2}
+.booking-dialog .booking-hours input {
+  position:absolute;opacity:0;width:1px;height:1px;margin:0;padding:0;
+}
+.booking-hours label span {
+  display:grid;place-items:center;padding:3px;text-align:center;font-variant-numeric:tabular-nums;
+}
+.booking-schedule :focus-visible,.booking-hours input:focus-visible+span {
+  outline:2px solid var(--steel-hi);outline-offset:3px;
+}
+@media(max-width:350px) {
+  .booking-schedule {padding:9px}
+  .booking-days,.booking-hours {gap:4px}
+}
