@@ -43,10 +43,6 @@
   line-height: .92;
   text-wrap: balance;
 }
-:is(.pentehouse-faq, .pentehouse-gallery) .hero .lead {
-  margin-top: 16px;
-  font-size: 15px;
-}
 :is(.pentehouse-faq, .pentehouse-gallery) .hero .actions {
   margin-top: 22px;
 }
@@ -68,9 +64,6 @@
 .pentehouse-faq .faq-subhead h2 {
   margin: 0;
   font: 900 34px/.95 "Barlow Condensed", sans-serif;
-}
-.pentehouse-faq .faq-subhead > p:last-child {
-  font-size: 14px;
 }
 .pentehouse-faq .faq-grid details {
   padding: 8px 16px;
@@ -94,8 +87,11 @@
 .pentehouse-gallery .section {
   scroll-margin-top: 20px;
 }
-.pentehouse-gallery .section-head > p {
-  font-size: 14px;
+.pentehouse-gallery .section-head {
+  display: block;
+}
+.pentehouse-gallery .cta .btn {
+  margin-top: 20px;
 }
 .pentehouse-gallery .video-stage:has(.video-empty) {
   min-height: 150px;
