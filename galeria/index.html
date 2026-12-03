@@ -45,24 +45,30 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
 #grenhaList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;overflow:visible}
 #grenhaList .video-item{min-width:0;text-align:center}
 </style>
+<link rel="stylesheet" href="/ritmo-pentehouse.css">
 </head>
-<body>
+<body class="pentehouse-gallery">
+<a class="skip-content" href="#conteudo">Saltar para o conteúdo</a>
 <header class="topbar shell">
   <a class="wordmark" href="/"><b>PENTE HOUSE</b><span>BARBEARIA · MARQUÊS · PORTO</span></a>
   <nav class="nav" aria-label="Navegação principal">
     <a href="/">INÍCIO</a>
     <a href="/#precos">PREÇOS</a>
-    <a class="active" href="/galeria/">GALERIA</a>
+    <a class="active" aria-current="page" href="/galeria/">GALERIA</a>
     <a href="/perguntas/">PERGUNTAS</a>
   </nav>
 </header>
-<main>
+<main id="conteudo" tabindex="-1">
 <section class="hero">
   <div class="shell">
     <p class="kicker">TRABALHOS REAIS · PENTE HOUSE</p>
     <h1>O NOSSO TRABALHO</h1>
-    <p class="lead">A página principal mostra apenas uma amostra. Descobre <strong>24 fotografias</strong> e <strong>20 vídeos reais</strong> de cortes, barbas e momentos na Pente House.</p>
-    <div class="actions"><a class="btn light" href="/#precos">MARCAR HORÁRIO ›</a><a class="btn" href="/">VOLTAR À PÁGINA PRINCIPAL</a></div>
+    <p class="lead">Cortes, barbas e momentos na Pente House, em <strong>24 fotografias</strong> e <strong>20 vídeos</strong>.</p>
+    <nav class="actions" aria-label="Nesta galeria">
+      <a class="btn light" href="#fotos">Ver fotografias ↓</a>
+      <a class="btn" href="#videos">Ver vídeos ↓</a>
+      <a class="btn" href="/#precos">Marcar horário ›</a>
+    </nav>
   </div>
 </section>
 
