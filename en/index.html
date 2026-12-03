@@ -1882,12 +1882,22 @@ section{overflow-x:clip}
         <option value="Line-up — 5 €">Line-up — 5 €</option>
       </select>
     </label>
-    <div class="booking-time-grid">
-      <label>Preferred date<input id="bookingDate" name="preferred-date" type="date" autocomplete="off" aria-describedby="bookingDateError"></label>
-      <label>Preferred time<select id="bookingTime" name="preferred-time"><option value="">No preferred time</option></select></label>
-    </div>
-    <p class="booking-date-error" id="bookingDateError" aria-live="polite"></p>
-    <p class="booking-time-note">Choose your preferred date and time. After receiving your WhatsApp message, Pentehouse confirms availability.</p>
+    <fieldset class="booking-schedule">
+      <legend>When works for you?</legend>
+      <p class="booking-schedule-note">Day and time are optional. We confirm availability by WhatsApp.</p>
+      <div class="booking-days" role="group" aria-label="Next five days"></div>
+      <div class="booking-date-row">
+        <label>Choose a date<input id="bookingDate" name="preferred-date" type="date" autocomplete="off" aria-describedby="bookingDateError"></label>
+        <button class="booking-clear" type="button" disabled>Clear date</button>
+      </div>
+      <p class="booking-date-error" id="bookingDateError" aria-live="polite"></p>
+      <label class="booking-time-native">Preferred time<select id="bookingTime" name="preferred-time"><option value="">No preferred time</option></select></label>
+      <div class="booking-periods" role="group" aria-label="Period of day" hidden>
+        <button type="button" value="morning"></button><button type="button" value="afternoon"></button>
+      </div>
+      <div class="booking-hours" role="radiogroup" hidden></div>
+      <p class="booking-schedule-status" aria-live="polite"></p>
+    </fieldset>
     <label class="terms-check"><input id="bookingTerms" name="booking-terms" type="checkbox" required><span>I have read and accept the booking and cancellation conditions.</span></label>
     <p class="booking-time-note" id="bookingPrivacy">Opening WhatsApp passes the details you enter to WhatsApp to prepare the message. Pentehouse only receives it after you send it in WhatsApp. <a href="/privacidade/" target="_blank" rel="noopener noreferrer">Privacy information</a>.</p>
     <button class="btn red" id="bookingSubmit" type="submit" aria-describedby="bookingPrivacy">SEND BOOKING REQUEST ON WHATSAPP <span>›</span></button>
@@ -2659,5 +2669,6 @@ document.addEventListener("visibilitychange",()=>document.hidden?stopGalleryAuto
 </script>
 <script>try{localStorage.setItem("pentehouse-language","en")}catch(e){}</script>
 <script type="module" src="/natal-pentehouse.js"></script>
+<script type="module" src="/horario-marcacao.js"></script>
 </body>
 </html>
