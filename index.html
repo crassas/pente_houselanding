@@ -426,8 +426,8 @@ body{padding-top:67px}
 .prices-head .title{font-size:48px}
 .prices-head p{margin:0;color:#c7cacf;font-size:9px;line-height:1.55}
 .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.price-item{position:relative;min-height:86px;padding:14px 14px;border:1px solid rgba(255,255,255,.11);border-radius:9px;background:linear-gradient(145deg,#14171a,#0d0f11);display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;overflow:hidden;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
-.price-item:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.34);background:linear-gradient(145deg,#181c20,#101316);box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.price-item{position:relative;min-height:86px;padding:14px 14px;border:1px solid rgba(255,255,255,.11);border-radius:9px;background:var(--choice-surface);display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;overflow:hidden;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.price-item:hover{transform:var(--choice-lift);border-color:var(--choice-hover-border);background:var(--choice-hover);box-shadow:var(--choice-hover-shadow)}
 .price-item.service-choice{cursor:pointer;touch-action:manipulation}
 .price-item.service-choice .price-copy:after{
   content:"TOCAR PARA ESCOLHER";
@@ -447,12 +447,12 @@ body{padding-top:67px}
   content:"ESCOLHIDO";
   color:rgba(126,157,218,.95)
 }
-.price-item.service-choice:active{transform:translateY(1px) scale(.985)}
+.price-item.service-choice:active{transform:var(--choice-press)}
 .price-item.service-choice:focus-visible{outline:2px solid var(--steel-hi);outline-offset:3px}
 .price-item.service-choice.selected{
-  border-color:rgba(224,53,69,.9);
-  background:radial-gradient(circle at 88% 0,rgba(224,53,69,.20),transparent 44%),linear-gradient(145deg,#181b1e,#0d0f11);
-  box-shadow:0 0 0 1px rgba(224,53,69,.24),0 14px 32px rgba(0,0,0,.32),inset 3px 0 0 #d93445
+  border-color:var(--choice-selected-border);
+  background:var(--choice-selected);
+  box-shadow:var(--choice-selected-shadow)
 }
 .price-item.service-choice.selected:after{
   content:"✓ SELECIONADO";position:absolute;left:11px;bottom:6px;
@@ -466,7 +466,7 @@ body{padding-top:67px}
 }
 .booking-flow span b{font:900 12px/1 "Barlow Condensed",sans-serif;color:inherit}
 .booking-flow i{width:22px;height:1px;background:rgba(255,255,255,.13)}
-.booking-flow span.active{color:#fff;border-color:var(--steel-mid);box-shadow:inset 3px 0 0 #d93445}
+.booking-flow span.active{color:#fff;border-color:var(--steel-mid);box-shadow:var(--flow-active-accent)}
 .booking-flow span.done{color:#d8dadd;border-color:rgba(215,218,221,.25)}
 .selected-service-line{
   display:inline-flex;align-items:center;min-height:25px;margin:8px 0 0;padding:0 9px;
