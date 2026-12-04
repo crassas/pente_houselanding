@@ -544,7 +544,11 @@ html.booking-open,html.booking-open body{overflow:hidden}
 .booking-dialog small{display:block;margin-top:10px;color:#92969b;line-height:1.45}
 .booking-dialog .field-error{border-color:#e03545!important;box-shadow:0 0 0 1px rgba(224,53,69,.35),-4px 0 0 #e03545!important}
 .booking-dialog .booking-status{min-height:18px;margin-top:9px;color:#f0b8bd;font-size:9px;letter-spacing:.04em}
-.reveal{opacity:0;transform:translateY(20px)}
+.reveal{opacity:1;transform:none}
+.ph-scroll-enter{animation:ph-scroll-in .56s cubic-bezier(.2,.65,.3,1) both}
+@keyframes ph-scroll-in{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ph-scroll-enter:focus-within{animation:none}
+@media(prefers-reduced-motion:reduce){.ph-scroll-enter{animation:none!important}}
 
 @media(max-width:900px){
   :root{--shell:calc(100vw - 34px)}

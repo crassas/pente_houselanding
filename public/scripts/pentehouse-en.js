@@ -217,11 +217,12 @@ galleryDialog.addEventListener("click",e=>{if(e.target===galleryDialog)galleryDi
 
 
 const videoDialog=document.getElementById("videoDialog"),tourFull=document.getElementById("tourFull"),tourPreviewVideo=document.getElementById("aboutVideoPreview");
-function openTourVideo(){if(tourPreviewVideo)tourPreviewVideo.pause();videoDialog.showModal();tourFull.currentTime=0;tourFull.play().catch(()=>{})}
-function closeTourVideo(){tourFull.pause();videoDialog.close();if(tourPreviewVideo)tourPreviewVideo.play().catch(()=>{})}
+function openTourVideo(){if(tourPreviewVideo)tourPreviewVideo.pause();videoDialog.showModal();window.PentehouseProgressive.hydrate(tourFull);tourFull.currentTime=0;tourFull.play().catch(()=>{})}
+function closeTourVideo(){tourFull.pause();videoDialog.close();window.PentehouseProgressive.refresh()}
 document.getElementById("aboutVideoPreview").addEventListener("click",openTourVideo);
 document.querySelector('[data-close="video"]').addEventListener("click",closeTourVideo);
 videoDialog.addEventListener("click",e=>{if(e.target===videoDialog)closeTourVideo()});
+videoDialog.addEventListener("close",()=>{tourFull.pause();window.PentehouseProgressive.refresh()});
 
 const bookingDialog=document.getElementById("bookingDialog"),
   selected=document.getElementById("selectedBarber"),
@@ -639,10 +640,7 @@ if(!reduceMotion){
 }
 
 gsap.registerPlugin(ScrollTrigger);
-document.querySelectorAll(".reveal").forEach(el=>gsap.to(el,{
-  opacity:1,y:0,duration:.68,ease:"power2.out",
-  scrollTrigger:{trigger:el,start:"top 90%",once:true}
-}));
+// First-entry scroll reveals are handled by progressive-media.js.
 
 if(!reduceMotion){
   const motionGroups=[
@@ -660,21 +658,6 @@ if(!reduceMotion){
     },g===1?2100:2600+(g*350));
   });
 
-  [
-    [".price-item",{y:24,scale:.97}],
-    [".gallery-card",{y:20,scale:.975}],
-    [".local-card",{y:18,scale:.985}],
-    [".local-pill",{y:10,scale:.96}],
-    [".barber",{y:20,scale:.98}]
-  ].forEach(([selector,from])=>{
-    const items=gsap.utils.toArray(selector);
-    if(!items.length)return;
-    gsap.fromTo(items,{...from,opacity:0},{
-      y:0,scale:1,opacity:1,duration:.62,stagger:.07,ease:"power2.out",
-      scrollTrigger:{trigger:items[0],start:"top 88%",once:true}
-    });
-  });
-
   gsap.to(".hero-photo",{
     scale:1.05,yPercent:2.5,ease:"none",
     scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.8}
@@ -688,7 +671,7 @@ if(!reduceMotion){
   }
 }
 
-let galleryAutoTimer=null;
+let galleryAutoTimer=null, galleryVisible=false;
 function galleryStep(){
   const firstCard=track.querySelector(".gallery-card");
   if(!firstCard)return;
@@ -704,13 +687,16 @@ function galleryStep(){
   }
 }
 function startGalleryAuto(){
-  if(reduceMotion||galleryAutoTimer)return;
+  if(reduceMotion||!galleryVisible||document.hidden||galleryAutoTimer)return;
   galleryAutoTimer=setInterval(galleryStep,3900);
 }
 function stopGalleryAuto(){
   if(galleryAutoTimer){clearInterval(galleryAutoTimer);galleryAutoTimer=null}
 }
-startGalleryAuto();
+window.PentehouseProgressive.watchVisibility(track,inView=>{
+  galleryVisible=inView;
+  if(inView)startGalleryAuto();else stopGalleryAuto();
+},{threshold:.2});
 track.addEventListener("pointerenter",stopGalleryAuto);
 track.addEventListener("pointerleave",startGalleryAuto);
 track.addEventListener("touchstart",stopGalleryAuto,{passive:true});
