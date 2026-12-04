@@ -1,0 +1,1 @@
+try{localStorage.setItem("pentehouse-language","en")}catch(e){}
