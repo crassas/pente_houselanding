@@ -1,0 +1,10 @@
+
+/* Keep the animated hero background inside its section on wide screens. */
+@media (min-width:761px){
+  .hero{overflow:hidden;overflow:clip}
+  .about-photo{border-color:rgba(255,255,255,.14)}
+}
+@media (min-width:1101px){
+  .hero{height:auto}
+  .hero-main{height:auto;min-height:337px;padding-block:24px}
+}
