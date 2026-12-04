@@ -212,3 +212,42 @@
     opacity: .7;
   }
 }
+
+/* A reflection behind each group, with existing media and controls in front. */
+.pentehouse-home :is(#sobre, #precos, #galeria, #marcar, #contactos, #faq),
+.pentehouse-gallery .section,
+.pentehouse-guide .section,
+.pentehouse-faq .faq {
+  position: relative;
+  isolation: isolate;
+}
+.pentehouse-home :is(#sobre, #precos, #galeria, #marcar, #contactos, #faq)::before,
+.pentehouse-gallery .section::before,
+.pentehouse-guide .section::before,
+.pentehouse-faq .faq::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at var(--reflection-origin, 28%) 10%, rgba(52, 140, 212, .10), transparent 62%);
+}
+.pentehouse-home :is(#sobre, #galeria, #contactos),
+.pentehouse-gallery #videos,
+.pentehouse-guide .section:nth-of-type(even) {
+  --reflection-origin: 78%;
+}
+.pentehouse-home :is(.about-photo, .any-barber-choice),
+.pentehouse-gallery :is(.photo-grid figure, .video-stage),
+.pentehouse-guide .route-photo {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .34);
+}
+.pentehouse-home :is(.price-item:not(.popular, .selected), .barber, .google-proof, .faq-link-card),
+.pentehouse-faq .faq-grid details,
+.pentehouse-guide :is(.route-copy, .fact, .local-link) {
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .22);
+}
+.pentehouse-home .price-item:not(.popular, .selected):hover,
+.pentehouse-faq .faq-grid details[open] {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .34);
+}
