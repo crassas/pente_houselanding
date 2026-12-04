@@ -1554,6 +1554,12 @@ section{overflow-x:clip}
 <section class="hero" id="inicio">
   <img class="hero-photo" src="/images/pentehouse-interior.webp" srcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" sizes="100vw" alt="Interior of Pente House barbershop" fetchpriority="high" decoding="async">
   <div class="hero-overlay"></div><div class="hero-tint"></div>
+  <div class="hero-cuts" id="heroCuts" aria-hidden="true">
+    <img src="/images/hero-corte-06.webp" alt="" width="480" height="576" decoding="async">
+    <img src="/images/hero-corte-11.webp" alt="" width="480" height="576" decoding="async">
+    <img src="/images/hero-corte-17.webp" alt="" width="480" height="576" decoding="async">
+  </div>
+  <button class="hero-cuts-toggle" type="button" aria-controls="heroCuts" data-play="Play animation" data-pause="Pause animation" hidden>Pause animation</button>
   <div class="hero-main shell">
     <div class="hero-copy">
       <div class="arcade-title is-message" aria-hidden="true"><span class="arcade-line">ATTITUDE</span><span class="arcade-line"></span></div>
@@ -2599,6 +2605,7 @@ track.addEventListener("touchend",()=>setTimeout(startGalleryAuto,1800),{passive
 document.addEventListener("visibilitychange",()=>document.hidden?stopGalleryAuto():startGalleryAuto);
 </script>
 <script>try{localStorage.setItem("pentehouse-language","en")}catch(e){}</script>
+<script type="module" src="/hero-cortes.js"></script>
 <script type="module" src="/natal-pentehouse.js"></script>
 </body>
 </html>
