@@ -192,3 +192,23 @@
   border-radius: 999px;
   font-size: 10px;
 }
+
+/* The room stays behind the reflected light and the primary action. */
+.pentehouse-home .hero-tint {
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(52, 140, 212, .24), transparent 46%),
+    radial-gradient(ellipse at 10% 47%, rgba(156, 21, 38, .13), transparent 34%);
+}
+.pentehouse-home .hero-copy {
+  position: relative;
+  z-index: 1;
+}
+.pentehouse-home .hero-copy > .btn.light {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .45);
+}
+@media (max-width: 700px) {
+  .pentehouse-home .hero-tint {
+    opacity: .7;
+  }
+}
