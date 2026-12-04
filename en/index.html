@@ -138,7 +138,7 @@
 }
 </script>
 
-<link rel="preload" as="image" href="/images/pentehouse-interior-720.webp" imagesrcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="/images/pentehouse-interior-720.webp" imagesrcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1000w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -1552,14 +1552,8 @@ section{overflow-x:clip}
   </header>
   <nav class="mobile-nav" id="mobileNav"><a href="#inicio">HOME</a><a href="#sobre">ABOUT</a><a href="#precos">PRICES</a><a href="#galeria">GALLERY</a><a href="#faq">QUESTIONS</a><a href="#contactos">CONTACT</a><a href="#marcar">BOOK</a><a href="/" lang="pt-PT">PORTUGUÊS · PT</a><a href="tel:+351916605673">CALL · 916 605 673</a></nav>
 <section class="hero" id="inicio">
-  <img class="hero-photo" src="/images/pentehouse-interior.webp" srcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" sizes="100vw" alt="Interior of Pente House barbershop" fetchpriority="high" decoding="async">
+  <img class="hero-photo" src="/images/pentehouse-interior.webp" srcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1000w" sizes="100vw" alt="Interior of Pente House barbershop" fetchpriority="high" decoding="async">
   <div class="hero-overlay"></div><div class="hero-tint"></div>
-  <div class="hero-cuts" id="heroCuts" aria-hidden="true">
-    <img src="/images/hero-corte-06.webp" alt="" width="480" height="576" decoding="async">
-    <img src="/images/hero-corte-11.webp" alt="" width="480" height="576" decoding="async">
-    <img src="/images/hero-corte-17.webp" alt="" width="480" height="576" decoding="async">
-  </div>
-  <button class="hero-cuts-toggle" type="button" aria-controls="heroCuts" data-play="Play animation" data-pause="Pause animation" hidden>Pause animation</button>
   <div class="hero-main shell">
     <div class="hero-copy">
       <div class="arcade-title is-message" aria-hidden="true"><span class="arcade-line">ATTITUDE</span><span class="arcade-line"></span></div>
@@ -1573,9 +1567,15 @@ section{overflow-x:clip}
         <a class="hero-rating" href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="See Pente House reviews on Google"><b>★★★★★ 5,0</b><span>21 Google reviews</span></a>
       </div>
     </div>
-    <div></div>
+    <div class="hero-cut-screen">
+      <div class="hero-cuts" id="heroCuts" aria-hidden="true">
+        <img src="/images/gallery-06.webp" alt="" width="640" height="800" decoding="async">
+        <img src="/images/gallery-11.webp" alt="" width="640" height="800" decoding="async">
+        <img src="/images/gallery-17.webp" alt="" width="1045" height="1045" decoding="async">
+      </div>
+      <button class="hero-cuts-toggle" type="button" aria-controls="heroCuts" data-play="Play animation" data-pause="Pause animation" hidden>Pause animation</button>
+    </div>
     <div class="hero-natal" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="hero-script">Discipline<br>is also<br>style</p>
   </div>
   <div class="hero-features shell" id="servicos">
     <div class="feature"><span class="feature-icon">✂</span><div><b>BARBERSHOP</b><span>PROFESSIONAL</span></div></div>
