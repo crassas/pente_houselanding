@@ -1,0 +1,37 @@
+name: Pentehouse production observation (read only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/production-observation.mjs'
+      - '.github/workflows/production-observation.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false playwright @axe-core/playwright
+      - run: npx playwright install --with-deps chromium firefox
+      - run: node scripts/production-observation.mjs
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false lighthouse
+      - name: Lighthouse lab mobile and desktop
+        shell: bash
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          npx lighthouse https://pentehouse.pt/ --only-categories=performance --output=json --output-path=/tmp/ph-mobile.json --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+          npx lighthouse https://pentehouse.pt/ --preset=desktop --only-categories=performance --output=json --output-path=/tmp/ph-desktop.json --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+          node --input-type=module -e 'import fs from "node:fs"; for(const device of ["mobile","desktop"]){const r=JSON.parse(fs.readFileSync("/tmp/ph-"+device+".json","utf8"));const a=r.audits;console.log("LAB "+JSON.stringify({device,score:r.categories.performance.score,LCP:a["largest-contentful-paint"].numericValue,CLS:a["cumulative-layout-shift"].numericValue,TBT:a["total-blocking-time"].numericValue,FCP:a["first-contentful-paint"].numericValue,finalUrl:r.finalDisplayedUrl,warnings:r.runWarnings}));}'
