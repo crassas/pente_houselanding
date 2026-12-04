@@ -28,6 +28,9 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Progressive media checks
+        run: node scripts/progressive-media-test.mjs
+
       - name: Content sanity
         shell: bash
         run: |
