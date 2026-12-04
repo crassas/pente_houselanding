@@ -147,19 +147,111 @@
 <link rel="stylesheet" href="/styles/pentehouse.css">
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "@id":"https://pentehouse.pt/en/#faq-schema",
-  "url":"https://pentehouse.pt/en/#faq",
-  "inLanguage":"en",
-  "about":{"@id":"https://pentehouse.pt/#pente-house"},
-  "mainEntity":[
-    {"@type":"Question","name":"Where is Pente House?","acceptedAnswer":{"@type":"Answer","text":"Pente House is at Rua da Constituição 656, Loja 20, 4200-194 Porto, in the Marquês area and a short walk from Marquês Metro."}},
-    {"@type":"Question","name":"Can I walk in without a booking?","acceptedAnswer":{"@type":"Answer","text":"Yes. Walk-ins are welcome, subject to barber availability when you arrive."}},
-    {"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Choose a service and barber, add your preferred date and time, then send the request by WhatsApp. The booking is confirmed only after Pente House replies with availability."}},
-    {"@type":"Question","name":"How can I pay?","acceptedAnswer":{"@type":"Answer","text":"You pay at the shop by cash, MB WAY, bank transfer or Revolut transfer."}},
-    {"@type":"Question","name":"Can I pay with Revolut?","acceptedAnswer":{"@type":"Answer","text":"Yes. Revolut transfer is accepted. Apple Pay or contactless card payment is not advertised unless the shop separately confirms that it is available."}},
-    {"@type":"Question","name":"What is the cancellation policy?","acceptedAnswer":{"@type":"Answer","text":"For afternoon bookings, cancel or reschedule up to 6 hours before. For morning bookings, notify the shop by 20:00 on the previous day."}}
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://pentehouse.pt/en/#faq-schema",
+  "url": "https://pentehouse.pt/en/#faq",
+  "inLanguage": "en",
+  "about": {
+    "@id": "https://pentehouse.pt/#pente-house"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where is Pente House?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pente House is at Rua da Constituição 656, Loja 20, 4200-194 Porto, in the Marquês area and a short walk from Marquês Metro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I walk in without a booking?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Walk-ins are welcome, subject to barber availability when you arrive."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I book?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose a service and barber, add your preferred date and time, then send the request by WhatsApp. The booking is confirmed only after Pente House replies with availability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You pay at the shop by cash, MB WAY, bank transfer or Revolut transfer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pay with Revolut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Revolut transfer is accepted. Apple Pay or contactless card payment is not advertised unless the shop separately confirms that it is available."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the cancellation policy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For afternoon bookings, cancel or reschedule up to 6 hours before. For morning bookings, notify the shop by 20:00 on the previous day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Pentehouse cut Afro hair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pentehouse offers Afro haircuts near Marquês and Costa Cabral in Porto. Ask the team on WhatsApp to confirm your specific style and price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a fade haircut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pentehouse offers fades (degradê). You can see an example in the work videos on this page and request a booking via WhatsApp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is a kids' haircut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A kids' haircut costs €11 at Pentehouse near Marquês, Porto. Choose the kids' haircut service and send your request via WhatsApp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is a haircut and beard trim?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A haircut costs €13.50, a beard trim €6, and the haircut and beard combo €16. You pay at the shop."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a barbershop near Costa Cabral?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pentehouse is near Costa Cabral, at Rua da Constituição 656, Loja 20, 4200-194 Porto, a short walk from Marquês Metro. Use the directions on this website."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I see reviews and real haircut examples?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "See the Pentehouse Google profile for current ratings and reviews, and the website's gallery and haircut videos for examples of its work."
+      }
+    }
   ]
 }
 </script>
@@ -403,9 +495,15 @@
   <div class="shell">
     <div class="local-faq-head reveal">
       <div><p class="kicker">QUICK QUESTIONS</p><h2 class="title">NEED TO KNOW SOMETHING?</h2></div>
-      <p>Quick answers about location, booking, payments and Pente House.</p>
+      <p>Quick answers about Afro haircuts, fades, kids’ haircuts, prices, location, booking and payments.</p>
     </div>
     <div class="faq-grid reveal" aria-label="Frequently asked questions">
+        <details id="afro-hair"><summary>Does Pentehouse cut Afro hair?</summary><p>Yes. Pentehouse offers Afro haircuts near Marquês and Costa Cabral in Porto. Ask the team on WhatsApp to confirm your specific style and price.</p></details>
+        <details id="fade"><summary>Can I get a fade haircut?</summary><p>Yes. Pentehouse offers fades (degradê). You can see an example in the work videos on this page and request a booking via WhatsApp.</p></details>
+        <details id="kids-haircut"><summary>How much is a kids' haircut?</summary><p>A kids' haircut costs €11 at Pentehouse near Marquês, Porto. Choose the kids' haircut service and send your request via WhatsApp.</p></details>
+        <details id="haircut-beard"><summary>How much is a haircut and beard trim?</summary><p>A haircut costs €13.50, a beard trim €6, and the haircut and beard combo €16. You pay at the shop.</p></details>
+        <details id="costa-cabral"><summary>Is there a barbershop near Costa Cabral?</summary><p>Pentehouse is near Costa Cabral, at Rua da Constituição 656, Loja 20, 4200-194 Porto, a short walk from Marquês Metro. Use the directions on this website.</p></details>
+        <details id="reviews"><summary>Where can I see reviews and real haircut examples?</summary><p>See the Pentehouse Google profile for current ratings and reviews, and the website's gallery and haircut videos for examples of its work.</p></details>
       <details open>
         <summary>Where is Pente House?</summary>
         <p>Rua da Constituição 656, Loja 20, 4200-194 Porto, in the Marquês area and a short walk from Marquês Metro.</p>
