@@ -251,3 +251,17 @@
 .pentehouse-faq .faq-grid details[open] {
   box-shadow: 0 8px 18px rgba(0, 0, 0, .34);
 }
+
+.pentehouse-home :is(#marcar, #precos) {
+  scroll-margin-top: 85px;
+}
+.pentehouse-home #selectedBarberLine[hidden] {
+  display: none;
+}
+.pentehouse-home .book[aria-pressed="true"] {
+  outline: 2px solid #e03545;
+  outline-offset: 3px;
+}
+.pentehouse-guide .section-head:not(:has(> p)) {
+  grid-template-columns: minmax(0, 1fr);
+}

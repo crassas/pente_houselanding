@@ -333,8 +333,8 @@ img{max-width:100%}
 body{padding-top:67px}
 .top-actions{justify-self:end;display:flex;align-items:center;gap:8px}
 .top-actions .btn{height:40px;min-width:0;padding:0 16px}
-.top-wa{background:#171c21;border-color:rgba(255,255,255,.32)}
-.top-wa:hover,.top-wa:focus-visible{border-color:#e03545}
+
+
 .wordmark{display:flex;flex-direction:column}
 .wordmark b{font:800 27px/.88 "Barlow Condensed",sans-serif;letter-spacing:.04em}
 .wordmark span{margin-top:4px;font-size:6.8px;letter-spacing:.34em;color:#d3d5d8}
@@ -1507,8 +1507,8 @@ section{overflow-x:clip}
 @media(max-width:760px){
   .mobile-booking-sticky>span{display:none}
   .mobile-booking-sticky>a{min-width:0;flex:1 1 0;padding:0 9px;font-size:10px;text-align:center}
-  .mobile-booking-sticky>.instant-whatsapp-sticky{background:#171c21;color:#fff;border:1px solid rgba(255,255,255,.32)}
-  .mobile-booking-sticky>.instant-whatsapp-sticky:hover,.mobile-booking-sticky>.instant-whatsapp-sticky:focus-visible{border-color:#e03545}
+
+
   .mobile-booking-sticky>.instant-call-sticky{background:#171c21;color:#fff;border:1px solid rgba(255,255,255,.32)}
 }
 
@@ -1538,12 +1538,11 @@ section{overflow-x:clip}
     </nav>
     <div class="top-actions">
       <a class="btn top-call" href="tel:+351916605673">☎ LIGAR</a>
-      <a class="btn top-wa" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">WHATSAPP</a>
-      <a class="btn top-cta" href="#precos">▣ RESERVAR CORTE</a>
+      <a class="btn top-cta" href="#marcar">▣ RESERVAR CORTE</a>
     </div>
     <button class="menu" id="menu" aria-label="Abrir menu" aria-controls="mobileNav" aria-expanded="false">☰</button>
   </header>
-  <nav class="mobile-nav" id="mobileNav"><a href="#inicio">INÍCIO</a><a href="#sobre">SOBRE</a><a href="#precos">PREÇOS</a><a href="/galeria/">PORTFÓLIO</a><a href="/perguntas/">PERGUNTAS</a><a href="#contactos">CONTACTOS</a><a href="#precos">RESERVAR</a><a href="/en/" lang="en">ENGLISH · EN</a><a href="tel:+351916605673">LIGAR · 916 605 673</a></nav>
+  <nav class="mobile-nav" id="mobileNav"><a href="#inicio">INÍCIO</a><a href="#sobre">SOBRE</a><a href="#precos">PREÇOS</a><a href="/galeria/">PORTFÓLIO</a><a href="/perguntas/">PERGUNTAS</a><a href="#contactos">CONTACTOS</a><a href="#marcar">RESERVAR</a><a href="/en/" lang="en">ENGLISH · EN</a><a href="tel:+351916605673">LIGAR · 916 605 673</a></nav>
 <section class="hero" id="inicio">
   <img class="hero-photo" src="/images/pentehouse-interior.webp" srcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" sizes="100vw" alt="Interior da Pente House" fetchpriority="high" decoding="async">
   <div class="hero-overlay"></div><div class="hero-tint"></div>
@@ -1554,7 +1553,7 @@ section{overflow-x:clip}
       <p class="body">Barbearia no Porto junto ao Marquês. Corte, barba e estética masculina numa casa liderada por <b>Rascal</b>.</p>
       <p class="stay">STAY CLEAN.</p>
       <span class="arcade-status" aria-label="Pente House no Marquês, Porto"><i aria-hidden="true"></i> MARQUÊS · PORTO · EST. 2018</span>
-      <a class="btn light" style="margin-top:12px" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">MARCAR PELO WHATSAPP</a>
+      <a class="btn light" style="margin-top:12px" href="#marcar">ESCOLHER BARBEIRO</a>
       <div class="hero-conversion-bar" aria-label="Horário e avaliações da Pente House">
         <span class="hero-hours"><b>HORÁRIO</b> · Seg–Sex 10–20 · Sáb 10–18 · Dom fechado</span>
         <a class="hero-rating" href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>★★★★★ 5,0</b><span>21 avaliações no Google</span></a>
@@ -1569,6 +1568,52 @@ section{overflow-x:clip}
     <div class="feature"><span class="feature-icon">♙</span><div><b>ESTÉTICA</b><span>MASCULINA</span></div></div>
     <div class="feature"><span class="feature-icon">◇</span><div><b>QUALIDADE</b><span>SEMPRE</span></div></div>
     <a class="feature" href="https://www.google.com/maps/dir/?api=1&destination=Rua+da+Constitui%C3%A7%C3%A3o+656%2C+Loja+20%2C+4200-194+Porto%2C+Portugal&destination_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Direções para a Pente House, Rua da Constituição 656, Loja 20, Porto"><span class="feature-icon">⌖</span><div><b>MARQUÊS</b><span>3 MIN A PÉ</span></div></a>
+  </div>
+</section>
+
+<section class="booking" id="marcar">
+  <div class="booking-head shell reveal">
+    <div><h2 class="title" tabindex="-1">ESCOLHE O TEU BARBEIRO</h2><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>★★★★★ 5,0</b><span>21 avaliações no Google</span></a><span>MARQUÊS · DESDE 2018</span></div></div>
+    <div class="payment-rule">
+      <div><span class="pi">▣</span><span>PEDIDO POR WHATSAPP<br><b>CONFIRMAÇÃO DE DISPONIBILIDADE</b></span></div><i></i>
+      <div><span class="pi">▰</span><span>NA BARBEARIA<br><b>PAGAS NO DIA DA MARCAÇÃO</b></span></div>
+    </div>
+  </div>
+  <div class="any-barber-choice shell reveal">
+    <div><strong>SEM PREFERÊNCIA</strong></div>
+    <button type="button" class="btn light book" data-barber="Qualquer barbeiro">ESCOLHER QUALQUER BARBEIRO</button>
+  </div>
+  <div class="barbers shell reveal">
+    <article class="barber"><img class="profile-photo" src="/images/rascal-profile.webp" alt="Rascal"><div><h3>RASCAL</h3><p>CEO · BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Rascal (abre num novo separador)">Instagram · @rascal_na</a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">ESCOLHER RASCAL</button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/grenha-profile.webp" alt="Grenha"><div><h3>GRENHA</h3><p>BARBEIRO PENTE HOUSE · FOLGA À TERÇA-FEIRA<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Grenha (abre num novo separador)">Instagram · @filip3grenha</a><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">ESCOLHER GRENHA</button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya"><div><h3>BRUNO WAYA</h3><p>BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Bruno Waya (abre num novo separador)">Instagram · @wayawaya_99</a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">ESCOLHER BRUNO</button></div></article>
+  </div>
+  <div class="review-bridge shell reveal">
+    <a href="https://search.google.com/local/writereview?placeid=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">DEIXAR REVIEW NO GOOGLE</a>
+  </div>
+</section>
+
+<section class="prices" id="precos">
+  <div class="shell">
+    <div class="prices-head reveal">
+      <h2 class="title" tabindex="-1">ESCOLHE O TEU CORTE</h2>
+      <p class="selected-service-line" id="selectedBarberLine" aria-live="polite" hidden></p>
+    </div>
+    <div class="booking-flow reveal" aria-label="Etapas da marcação">
+      <span class="active" data-flow-step="barber"><b>01</b> BARBEIRO</span><i></i>
+      <span data-flow-step="service"><b>02</b> SERVIÇO</span><i></i>
+      <span data-flow-step="reserve"><b>03</b> PEDIDO</span>
+    </div>
+    <div class="price-grid reveal" aria-label="Escolher serviço na Pente House">
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Cabelo — 13,50 €" data-service-id="cabelo" aria-label="Selecionar Cabelo por 13,50 euros"><span class="price-icon" aria-hidden="true">✂</span><span class="price-copy"><strong>Cabelo</strong><small>corte e acabamento</small></span><b>13,50 €</b></div>
+      <div class="price-item popular service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Cabelo + Barba — 16 €" data-service-id="cabelo-e-barba" aria-label="Selecionar Cabelo mais Barba por 16 euros"><span class="price-badge">MAIS PEDIDO</span><span class="price-icon" aria-hidden="true">✂+</span><span class="price-copy"><strong>Cabelo + Barba</strong><small>combo completo</small></span><b>16 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Corte de criança — 11 €" data-service-id="corte-crianca" aria-label="Selecionar Corte de criança por 11 euros"><span class="price-icon" aria-hidden="true">★</span><span class="price-copy"><strong>Corte de criança</strong><small>serviço infantil</small></span><b>11 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Barba — 6 €" data-service-id="barba" aria-label="Selecionar Barba por 6 euros"><span class="price-icon" aria-hidden="true">B</span><span class="price-copy"><strong>Barba</strong><small>barba e acabamento</small></span><b>6 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Pera e bigode — 3 €" data-service-id="pera-e-bigode" aria-label="Selecionar Pera e bigode por 3 euros"><span class="price-icon" aria-hidden="true">P</span><span class="price-copy"><strong>Pera e bigode</strong><small>definição e acabamento</small></span><b>3 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Sobrancelhas — 2,50 €" data-service-id="sobrancelhas" aria-label="Selecionar Sobrancelhas por 2,50 euros"><span class="price-icon" aria-hidden="true">S</span><span class="price-copy"><strong>Sobrancelhas</strong><small>acabamento</small></span><b>2,50 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Relaxamento capilar — 6 €" data-service-id="relaxamento-capilar" aria-label="Selecionar Relaxamento capilar por 6 euros"><span class="price-icon" aria-hidden="true">R</span><span class="price-copy"><strong>Relaxamento capilar</strong><small>serviço capilar</small></span><b>6 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Contornos — 5 €" data-service-id="contornos" aria-label="Selecionar Contornos por 5 euros"><span class="price-icon" aria-hidden="true">C</span><span class="price-copy"><strong>Contornos</strong><small>linha e acabamento</small></span><b>5 €</b></div>
+    </div>
   </div>
 </section>
 
@@ -1591,32 +1636,7 @@ section{overflow-x:clip}
       <div class="feature"><span class="feature-icon">♧</span><div><b>ATENDIMENTO</b><span>PERSONALIZADO</span></div></div>
       <div class="feature"><span class="feature-icon">◇</span><div><b>PRODUTOS</b><span>DE QUALIDADE</span></div></div>
       <div class="feature"><span class="feature-icon">⌖</span><div><b>NO CORAÇÃO</b><span>DO PORTO</span></div></div>
-      <span class="about-note">Mais<br>que um corte<br>é atitude</span>
-    </div>
-  </div>
-</section>
 
-
-<section class="prices" id="precos">
-  <div class="shell">
-    <div class="prices-head reveal">
-      <div><p class="kicker">SERVIÇOS · 01</p><h2 class="title">ESCOLHE O TEU CORTE</h2></div>
-      <p>Toca no serviço que queres. A seguir escolhes o barbeiro e fazes o pedido de marcação.</p>
-    </div>
-    <div class="booking-flow reveal" aria-label="Etapas da marcação">
-      <span class="active" data-flow-step="service"><b>01</b> SERVIÇO</span><i></i>
-      <span data-flow-step="barber"><b>02</b> BARBEIRO</span><i></i>
-      <span data-flow-step="reserve"><b>03</b> RESERVA</span>
-    </div>
-    <div class="price-grid reveal" aria-label="Escolher serviço na Pente House">
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Cabelo — 13,50 €" data-service-id="cabelo" aria-label="Selecionar Cabelo por 13,50 euros"><span class="price-icon" aria-hidden="true">✂</span><span class="price-copy"><strong>Cabelo</strong><small>corte e acabamento</small></span><b>13,50 €</b></div>
-      <div class="price-item popular service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Cabelo + Barba — 16 €" data-service-id="cabelo-e-barba" aria-label="Selecionar Cabelo mais Barba por 16 euros"><span class="price-badge">MAIS PEDIDO</span><span class="price-icon" aria-hidden="true">✂+</span><span class="price-copy"><strong>Cabelo + Barba</strong><small>combo completo</small></span><b>16 €</b></div>
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Corte de criança — 11 €" data-service-id="corte-crianca" aria-label="Selecionar Corte de criança por 11 euros"><span class="price-icon" aria-hidden="true">★</span><span class="price-copy"><strong>Corte de criança</strong><small>serviço infantil</small></span><b>11 €</b></div>
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Barba — 6 €" data-service-id="barba" aria-label="Selecionar Barba por 6 euros"><span class="price-icon" aria-hidden="true">B</span><span class="price-copy"><strong>Barba</strong><small>barba e acabamento</small></span><b>6 €</b></div>
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Pera e bigode — 3 €" data-service-id="pera-e-bigode" aria-label="Selecionar Pera e bigode por 3 euros"><span class="price-icon" aria-hidden="true">P</span><span class="price-copy"><strong>Pera e bigode</strong><small>definição e acabamento</small></span><b>3 €</b></div>
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Sobrancelhas — 2,50 €" data-service-id="sobrancelhas" aria-label="Selecionar Sobrancelhas por 2,50 euros"><span class="price-icon" aria-hidden="true">S</span><span class="price-copy"><strong>Sobrancelhas</strong><small>acabamento</small></span><b>2,50 €</b></div>
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Relaxamento capilar — 6 €" data-service-id="relaxamento-capilar" aria-label="Selecionar Relaxamento capilar por 6 euros"><span class="price-icon" aria-hidden="true">R</span><span class="price-copy"><strong>Relaxamento capilar</strong><small>serviço capilar</small></span><b>6 €</b></div>
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Contornos — 5 €" data-service-id="contornos" aria-label="Selecionar Contornos por 5 euros"><span class="price-icon" aria-hidden="true">C</span><span class="price-copy"><strong>Contornos</strong><small>linha e acabamento</small></span><b>5 €</b></div>
     </div>
   </div>
 </section>
@@ -1701,28 +1721,7 @@ section{overflow-x:clip}
   </div>
 </dialog>
 
-<section class="booking" id="marcar">
-  <div class="booking-head shell reveal">
-    <div><p class="kicker">MARCAR HORÁRIO · 03</p><h2 class="title">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>★★★★★ 5,0</b><span>21 avaliações no Google</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
-    <div class="payment-rule">
-      <div><span class="pi">▣</span><span>PEDIDO POR WHATSAPP<br><b>CONFIRMAÇÃO DE DISPONIBILIDADE</b></span></div><i></i>
-      <div><span class="pi">▰</span><span>NA BARBEARIA<br><b>PAGAS NO DIA DA MARCAÇÃO</b></span></div>
-    </div>
-  </div>
-  <div class="any-barber-choice shell reveal">
-    <div><p class="kicker">SEM PREFERÊNCIA?</p><strong>QUALQUER BARBEIRO</strong><span>Envia o pedido por WhatsApp e confirmamos quem tem disponibilidade.</span></div>
-    <button type="button" class="btn light book" data-barber="Qualquer barbeiro">PEDIR DISPONIBILIDADE</button>
-  </div>
-  <div class="barbers shell reveal">
-    <article class="barber"><img class="profile-photo" src="/images/rascal-profile.webp" alt="Rascal"><div><h3>RASCAL</h3><p>CEO · BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Rascal (abre num novo separador)">Instagram · @rascal_na</a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">ESCOLHER RASCAL</button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/grenha-profile.webp" alt="Grenha"><div><h3>GRENHA</h3><p>BARBEIRO PENTE HOUSE · FOLGA À TERÇA-FEIRA<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Grenha (abre num novo separador)">Instagram · @filip3grenha</a><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">ESCOLHER GRENHA</button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya"><div><h3>BRUNO WAYA</h3><p>BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Bruno Waya (abre num novo separador)">Instagram · @wayawaya_99</a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">ESCOLHER BRUNO</button></div></article>
-  </div>
-  <div class="review-bridge shell reveal">
-    <span><b>DEPOIS DO TEU CORTE</b> · Se gostaste, agradecemos uma pequena review no Google. Ajuda quem procura uma barbearia no Marquês a confirmar que chegou à Pente House.</span>
-    <a href="https://search.google.com/local/writereview?placeid=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">DEIXAR REVIEW NO GOOGLE</a>
-  </div>
-</section>
+
 
 <section class="local-info" id="contactos">
   <div class="local-intro shell reveal">
@@ -1800,9 +1799,8 @@ section{overflow-x:clip}
 
 <div class="mobile-booking-sticky" aria-label="Reservar corte na Pente House">
   <span><b>PENTE HOUSE</b><small>Seg–Sex 10–20 · Sáb 10–18</small></span>
-  <a class="instant-whatsapp-sticky" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">VAGAS? WHATSAPP</a>
   <a class="instant-call-sticky" href="tel:+351916605673">LIGAR</a>
-  <a href="#precos">RESERVAR CORTE</a>
+  <a href="#marcar">RESERVAR CORTE</a>
 </div>
 
 <dialog class="gallery-dialog" id="galleryDialog">
@@ -1821,7 +1819,7 @@ section{overflow-x:clip}
 <div class="booking-overlay" id="bookingDialog" aria-hidden="true">
   <section class="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
     <button class="close" data-close="booking" type="button" aria-label="Fechar reserva">×</button>
-    <p class="kicker">MARCAR HORÁRIO</p><h2 id="bookingTitle">RESERVA O TEU CORTE</h2>
+    <p class="kicker">MARCAR HORÁRIO</p><h2 id="bookingTitle">PEDIR MARCAÇÃO</h2>
     <p>Barbeiro: <b id="selectedBarber">Escolher</b><br><a id="selectedPhone" class="selected-phone" href="#" hidden></a></p>
     <div class="signal"><span aria-hidden="true" style="font-size:26px">▰</span><div><b>PAGAMENTO NA BARBEARIA</b><span>Pagas na barbearia no dia da marcação.</span></div></div>
     <div class="booking-policy-box"><b>Cancelamento e reagendamento</b><br>Marcações de tarde: até 6 horas antes. Marcações de manhã: até às 20h00 do dia anterior. Sem reserva, o atendimento depende da vaga disponível.</div>
@@ -2165,12 +2163,15 @@ function populateBookingTimes(){
 bookingDate.addEventListener("change",populateBookingTimes);
 
 const serviceChoices=[...document.querySelectorAll(".service-choice")];
-const selectedServiceLine=document.getElementById("selectedServiceLine");
+const selectedBarberLine=document.getElementById("selectedBarberLine");
+const barberChoices=[...document.querySelectorAll(".book")];
+let selectedBarberName="";
+let bookingOpener=null;
 const flowSteps=[...document.querySelectorAll("[data-flow-step]")];
 let selectedServiceValue="";
 
 function openBookingDialog(name){
-  const opener=document.activeElement;
+  bookingOpener=document.activeElement;
   const safeName=barberContacts[name]?name:"Qualquer barbeiro";
   bookingBarber.value=safeName;
   bookingService.value=selectedServiceValue;
@@ -2187,13 +2188,13 @@ function openBookingDialog(name){
     gsap.fromTo(bookingPanel.querySelectorAll(".signal,label,#bookingSubmit"),{x:-10,opacity:0},{x:0,opacity:1,duration:.3,stagger:.045,ease:"power2.out"});
   }
   setTimeout(()=>{
-    if(bookingDialog.classList.contains("open")&&document.activeElement===opener){
+    if(bookingDialog.classList.contains("open")&&document.activeElement===bookingOpener){
       bookingBarber.focus({preventScroll:true});
     }
   },80);
 }
 function setFlowStage(stage){
-  const order=["service","barber","reserve"];
+  const order=["barber","service","reserve"];
   const activeIndex=order.indexOf(stage);
   flowSteps.forEach(step=>{
     const idx=order.indexOf(step.dataset.flowStep);
@@ -2202,7 +2203,13 @@ function setFlowStage(stage){
   });
 }
 
-function selectService(value,scrollToBarber=true){
+function focusBookingStep(id){
+  const section=document.getElementById(id);
+  section.querySelector("h2").focus({preventScroll:true});
+  section.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});
+}
+
+function selectService(value,advance=true){
   if(!value)return;
   selectedServiceValue=value;
   bookingService.value=value;
@@ -2211,20 +2218,18 @@ function selectService(value,scrollToBarber=true){
     card.classList.toggle("selected",active);
     card.setAttribute("aria-pressed",String(active));
   });
-  selectedServiceLine.textContent="✓ "+value.toUpperCase();
-  selectedServiceLine.classList.add("ready");
-  setFlowStage("barber");
-  if(scrollToBarber){
-    const chosen=serviceChoices.find(card=>card.dataset.service===value);
-    if(chosen&&!reduceMotion)gsap.fromTo(chosen,{scale:.97},{scale:1,duration:.38,ease:"back.out(1.8)"});
-    setTimeout(()=>document.getElementById("marcar").scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"}),170);
-  }
+  if(!advance)return;
+  if(selectedBarberName)openBookingDialog(selectedBarberName);
+  else focusBookingStep("marcar");
 }
 
 serviceChoices.forEach(card=>{
   card.addEventListener("click",()=>selectService(card.dataset.service));
-  card.addEventListener("keydown",e=>{
-    if(e.key==="Enter"||e.key===" "){e.preventDefault();selectService(card.dataset.service)}
+  card.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){
+      event.preventDefault();
+      selectService(card.dataset.service);
+    }
   });
 });
 
@@ -2232,30 +2237,21 @@ bookingService.addEventListener("change",()=>{
   if(bookingService.value)selectService(bookingService.value,false);
 });
 
-document.querySelectorAll(".start-booking").forEach(btn=>btn.addEventListener("click",()=>{
-  const firstService=document.querySelector(".service-choice");
-  (firstService||document.getElementById("precos")).scrollIntoView({
-    behavior:reduceMotion?"auto":"smooth",
-    block:"center",
-    inline:"nearest"
-  });
-  setFlowStage("service");
-  if(firstService&&!reduceMotion){
-    gsap.fromTo(firstService,{scale:.985},{scale:1,duration:.38,ease:"back.out(1.5)"});
-  }
-}));
+document.querySelectorAll(".start-booking").forEach(button=>{
+  button.addEventListener("click",()=>focusBookingStep("marcar"));
+});
 
-document.querySelectorAll(".book").forEach(btn=>btn.addEventListener("click",()=>{
-  if(!selectedServiceValue){
-    document.getElementById("precos").scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});
+barberChoices.forEach(button=>{
+  button.setAttribute("aria-pressed","false");
+  button.addEventListener("click",()=>{
+    selectedBarberName=button.dataset.barber;
+    barberChoices.forEach(choice=>choice.setAttribute("aria-pressed",String(choice===button)));
+    selectedBarberLine.hidden=false;
+    selectedBarberLine.textContent=selectedBarberName;
     setFlowStage("service");
-    const grid=document.querySelector(".price-grid");
-    if(grid&&!reduceMotion)gsap.fromTo(grid,{x:-5},{x:0,duration:.42,ease:"elastic.out(1,.35)"});
-    return;
-  }
-  const name=btn.dataset.barber||"";
-  openBookingDialog(name);
-}));
+    focusBookingStep("precos");
+  });
+});
 
 function markBookingError(el){
   el.classList.add("field-error");
@@ -2323,6 +2319,8 @@ function closeBooking(){
   bookingDialog.classList.remove("open");
   bookingDialog.setAttribute("aria-hidden","true");
   document.documentElement.classList.remove("booking-open");
+  setFlowStage("service");
+  bookingOpener?.focus({preventScroll:true});
 }
 document.querySelector('[data-close="booking"]').addEventListener("click",closeBooking);
 bookingDialog.addEventListener("click",e=>{if(e.target===bookingDialog)closeBooking()});
