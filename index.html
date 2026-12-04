@@ -138,7 +138,7 @@
 }
 </script>
 
-<link rel="preload" as="image" href="/images/pentehouse-interior-720.webp" imagesrcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="/images/pentehouse-interior-720.webp" imagesrcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1000w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -333,8 +333,8 @@ img{max-width:100%}
 body{padding-top:67px}
 .top-actions{justify-self:end;display:flex;align-items:center;gap:8px}
 .top-actions .btn{height:40px;min-width:0;padding:0 16px}
-.top-wa{background:#171c21;border-color:rgba(255,255,255,.32)}
-.top-wa:hover,.top-wa:focus-visible{border-color:#e03545}
+
+
 .wordmark{display:flex;flex-direction:column}
 .wordmark b{font:800 27px/.88 "Barlow Condensed",sans-serif;letter-spacing:.04em}
 .wordmark span{margin-top:4px;font-size:6.8px;letter-spacing:.34em;color:#d3d5d8}
@@ -1504,21 +1504,11 @@ section{overflow-x:clip}
 }
 
 /* Direct WhatsApp availability check — alongside the full booking flow. */
-.instant-contact{display:flex;align-items:center;gap:12px;max-width:510px;margin-top:13px;padding:13px 14px;background:linear-gradient(125deg,rgba(7,10,13,.96),rgba(30,35,40,.95));border:1px solid rgba(235,239,243,.23);border-left:3px solid #e03545;border-radius:7px;box-shadow:0 10px 25px rgba(0,0,0,.23)}
-.instant-contact-text{min-width:0;flex:1 1 auto}
-.instant-contact-text b{display:block;color:#f6f6f7;font:900 17px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.035em}
-.instant-contact-text span{display:block;margin-top:5px;color:#bec3c8;font-size:10px;line-height:1.45}
-.instant-contact-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;max-width:180px;flex:0 0 auto;padding:9px 12px;background:#e03545;color:#fff;border:1px solid rgba(255,255,255,.24);border-radius:5px;font-size:10px;line-height:1.25;font-weight:900;letter-spacing:.045em;text-align:center;text-decoration:none;transition:background-color .2s ease,transform .2s ease}
-.instant-contact-link:hover,.instant-contact-link:focus-visible{background:#b82536;transform:translateY(-1px)}
 @media(max-width:760px){
-  .instant-contact{max-width:100%;align-items:stretch;flex-direction:column;gap:10px;padding:12px}
-  .instant-contact-text b{font-size:19px}
-  .instant-contact-text span{font-size:11px}
-  .instant-contact-link{width:100%;max-width:none;min-height:42px;font-size:11px}
   .mobile-booking-sticky>span{display:none}
   .mobile-booking-sticky>a{min-width:0;flex:1 1 0;padding:0 9px;font-size:10px;text-align:center}
-  .mobile-booking-sticky>.instant-whatsapp-sticky{background:#171c21;color:#fff;border:1px solid rgba(255,255,255,.32)}
-  .mobile-booking-sticky>.instant-whatsapp-sticky:hover,.mobile-booking-sticky>.instant-whatsapp-sticky:focus-visible{border-color:#e03545}
+
+
   .mobile-booking-sticky>.instant-call-sticky{background:#171c21;color:#fff;border:1px solid rgba(255,255,255,.32)}
 }
 
@@ -1533,8 +1523,9 @@ section{overflow-x:clip}
 }
 </style>
 <link rel="stylesheet" href="/natal-pentehouse.css">
+<link rel="stylesheet" href="/ritmo-pentehouse.css">
 </head>
-<body>
+<body class="pentehouse-home">
 <div class="intro" id="intro">
   <div class="intro-word">STAY CLEAN</div>
 </div>
@@ -1543,18 +1534,17 @@ section{overflow-x:clip}
   <header class="topbar shell">
     <a href="#inicio" class="wordmark"><b>PENTE HOUSE</b><span>BARBEARIA · MARQUÊS · PORTO</span></a>
     <nav class="nav">
-      <a class="active" href="#inicio">INÍCIO</a><a href="#sobre">SOBRE</a><a href="#precos">PREÇOS</a><a href="/galeria/">GALERIA</a><a href="/perguntas/">PERGUNTAS</a><a href="/en/" lang="en">EN</a>
+      <a class="active" href="#inicio">INÍCIO</a><a href="#sobre">SOBRE</a><a href="#precos">PREÇOS</a><a href="/galeria/">PORTFÓLIO</a><a href="/perguntas/">PERGUNTAS</a><a href="/en/" lang="en">EN</a>
     </nav>
     <div class="top-actions">
       <a class="btn top-call" href="tel:+351916605673">☎ LIGAR</a>
-      <a class="btn top-wa" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">WHATSAPP</a>
-      <a class="btn top-cta" href="#precos">▣ RESERVAR CORTE</a>
+      <a class="btn top-cta" href="#marcar">▣ RESERVAR CORTE</a>
     </div>
     <button class="menu" id="menu" aria-label="Abrir menu" aria-controls="mobileNav" aria-expanded="false">☰</button>
   </header>
-  <nav class="mobile-nav" id="mobileNav"><a href="#inicio">INÍCIO</a><a href="#sobre">SOBRE</a><a href="#precos">PREÇOS</a><a href="/galeria/">GALERIA</a><a href="/perguntas/">PERGUNTAS</a><a href="#contactos">CONTACTOS</a><a href="#precos">RESERVAR</a><a href="/en/" lang="en">ENGLISH · EN</a><a href="tel:+351916605673">LIGAR · 916 605 673</a></nav>
+  <nav class="mobile-nav" id="mobileNav"><a href="#inicio">INÍCIO</a><a href="#sobre">SOBRE</a><a href="#precos">PREÇOS</a><a href="/galeria/">PORTFÓLIO</a><a href="/perguntas/">PERGUNTAS</a><a href="#contactos">CONTACTOS</a><a href="#marcar">RESERVAR</a><a href="/en/" lang="en">ENGLISH · EN</a><a href="tel:+351916605673">LIGAR · 916 605 673</a></nav>
 <section class="hero" id="inicio">
-  <img class="hero-photo" src="/images/pentehouse-interior.webp" srcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" sizes="100vw" alt="Interior da Pente House" fetchpriority="high" decoding="async">
+  <img class="hero-photo" src="/images/pentehouse-interior.webp" srcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1000w" sizes="100vw" alt="Interior da Pente House" fetchpriority="high" decoding="async">
   <div class="hero-overlay"></div><div class="hero-tint"></div>
   <div class="hero-main shell">
     <div class="hero-copy">
@@ -1563,19 +1553,21 @@ section{overflow-x:clip}
       <p class="body">Barbearia no Porto junto ao Marquês. Corte, barba e estética masculina numa casa liderada por <b>Rascal</b>.</p>
       <p class="stay">STAY CLEAN.</p>
       <span class="arcade-status" aria-label="Pente House no Marquês, Porto"><i aria-hidden="true"></i> MARQUÊS · PORTO · EST. 2018</span>
-      <a class="btn light" href="#precos" style="margin-top:12px">▣ RESERVAR O MEU CORTE <span>›</span></a>
-      <div class="instant-contact" aria-label="Contactar a Pente House pelo WhatsApp">
-        <div class="instant-contact-text"><b>VAGAS PARA CORTE</b><span>Queres cortar o cabelo? Pergunta diretamente à equipa, sem preencher o formulário.</span></div>
-        <a class="instant-contact-link" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">PERGUNTAR POR VAGAS ↗</a>
-      </div>
+      <a class="btn light" style="margin-top:12px" href="#marcar">ESCOLHER BARBEIRO</a>
       <div class="hero-conversion-bar" aria-label="Horário e avaliações da Pente House">
         <span class="hero-hours"><b>HORÁRIO</b> · Seg–Sex 10–20 · Sáb 10–18 · Dom fechado</span>
-        <a class="hero-rating" href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>★★★★★ 5,0</b><span>21 avaliações no Google ↗</span></a>
+        <a class="hero-rating" href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>★★★★★ 5,0</b><span>21 avaliações no Google</span></a>
       </div>
     </div>
-    <div></div>
+    <div class="hero-cut-screen">
+      <div class="hero-cuts" id="heroCuts" aria-hidden="true">
+        <img src="/images/gallery-06.webp" alt="" width="640" height="800" decoding="async">
+        <img src="/images/gallery-11.webp" alt="" width="640" height="800" decoding="async">
+        <img src="/images/gallery-17.webp" alt="" width="1045" height="1045" decoding="async">
+      </div>
+      <button class="hero-cuts-toggle" type="button" aria-controls="heroCuts" data-play="Retomar animação" data-pause="Pausar animação" hidden>Pausar animação</button>
+    </div>
     <div class="hero-natal" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="hero-script">Disciplina<br>também<br>é estilo</p>
   </div>
   <div class="hero-features shell" id="servicos">
     <div class="feature"><span class="feature-icon">✂</span><div><b>BARBEARIA</b><span>PROFISSIONAL</span></div></div>
@@ -1591,7 +1583,7 @@ section{overflow-x:clip}
       <h2 class="title about-title"><span class="about-red">SOBRE</span> <span class="about-white">NÓS</span></h2>
       <p class="body">Na PENTE HOUSE, o trabalho é feito por uma equipa do Porto com identidade própria. <b>Rascal é o CEO e barbeiro da casa</b>, acompanhado por Grenha e Bruno Waya. Estamos na Rua da Constituição 656, Loja 20, junto ao Marquês.</p>
       <p class="stay">STAY CLEAN.</p>
-      <a class="btn neve-botao" href="#galeria">CONHECER MAIS <span>›</span><i class="neve-acumulada" aria-hidden="true"></i></a>
+      <a class="btn neve-botao" href="#galeria">CONHECER MAIS<i class="neve-acumulada" aria-hidden="true"></i></a>
     </div>
     <figure class="about-photo reveal" aria-label="Vídeo de apresentação da Pente House">
       <video class="about-video" id="aboutVideoPreview" muted autoplay loop playsinline preload="metadata" poster="/images/pentehouse-tour-poster.webp">
@@ -1604,22 +1596,43 @@ section{overflow-x:clip}
       <div class="feature"><span class="feature-icon">♧</span><div><b>ATENDIMENTO</b><span>PERSONALIZADO</span></div></div>
       <div class="feature"><span class="feature-icon">◇</span><div><b>PRODUTOS</b><span>DE QUALIDADE</span></div></div>
       <div class="feature"><span class="feature-icon">⌖</span><div><b>NO CORAÇÃO</b><span>DO PORTO</span></div></div>
-      <span class="about-note">Mais<br>que um corte<br>é atitude</span>
+
     </div>
   </div>
 </section>
 
+<section class="booking" id="marcar">
+  <div class="booking-head shell reveal">
+    <div><h2 class="title" tabindex="-1">ESCOLHE O TEU BARBEIRO</h2><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>★★★★★ 5,0</b><span>21 avaliações no Google</span></a><span>MARQUÊS · DESDE 2018</span></div></div>
+    <div class="payment-rule">
+      <div><span class="pi">▣</span><span>PEDIDO POR WHATSAPP<br><b>CONFIRMAÇÃO DE DISPONIBILIDADE</b></span></div><i></i>
+      <div><span class="pi">▰</span><span>NA BARBEARIA<br><b>PAGAS NO DIA DA MARCAÇÃO</b></span></div>
+    </div>
+  </div>
+  <div class="any-barber-choice shell reveal">
+    <div><strong>SEM PREFERÊNCIA</strong></div>
+    <button type="button" class="btn light book" data-barber="Qualquer barbeiro">ESCOLHER QUALQUER BARBEIRO</button>
+  </div>
+  <div class="barbers shell reveal">
+    <article class="barber"><img class="profile-photo" src="/images/rascal-profile.webp" alt="Rascal"><div><h3>RASCAL</h3><p>CEO · BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Rascal (abre num novo separador)">Instagram · @rascal_na</a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">ESCOLHER RASCAL</button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/grenha-profile.webp" alt="Grenha"><div><h3>GRENHA</h3><p>BARBEIRO PENTE HOUSE · FOLGA À TERÇA-FEIRA<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Grenha (abre num novo separador)">Instagram · @filip3grenha</a><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">ESCOLHER GRENHA</button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya"><div><h3>BRUNO WAYA</h3><p>BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Bruno Waya (abre num novo separador)">Instagram · @wayawaya_99</a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">ESCOLHER BRUNO</button></div></article>
+  </div>
+  <div class="review-bridge shell reveal">
+    <a href="https://search.google.com/local/writereview?placeid=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">DEIXAR REVIEW NO GOOGLE</a>
+  </div>
+</section>
 
 <section class="prices" id="precos">
   <div class="shell">
     <div class="prices-head reveal">
-      <div><p class="kicker">SERVIÇOS · 01</p><h2 class="title">ESCOLHE O TEU CORTE</h2></div>
-      <p>Toca no serviço que queres. A seguir escolhes o barbeiro e fazes o pedido de marcação.</p>
+      <h2 class="title" tabindex="-1">ESCOLHE O TEU CORTE</h2>
+      <p class="selected-service-line" id="selectedBarberLine" aria-live="polite" hidden></p>
     </div>
     <div class="booking-flow reveal" aria-label="Etapas da marcação">
-      <span class="active" data-flow-step="service"><b>01</b> SERVIÇO</span><i></i>
-      <span data-flow-step="barber"><b>02</b> BARBEIRO</span><i></i>
-      <span data-flow-step="reserve"><b>03</b> RESERVA</span>
+      <span class="active" data-flow-step="barber"><b>01</b> BARBEIRO</span><i></i>
+      <span data-flow-step="service"><b>02</b> SERVIÇO</span><i></i>
+      <span data-flow-step="reserve"><b>03</b> PEDIDO</span>
     </div>
     <div class="price-grid reveal" aria-label="Escolher serviço na Pente House">
       <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Cabelo — 13,50 €" data-service-id="cabelo" aria-label="Selecionar Cabelo por 13,50 euros"><span class="price-icon" aria-hidden="true">✂</span><span class="price-copy"><strong>Cabelo</strong><small>corte e acabamento</small></span><b>13,50 €</b></div>
@@ -1636,22 +1649,21 @@ section{overflow-x:clip}
 
 <section class="gallery" id="galeria">
   <div class="gallery-head shell reveal">
-    <div><p class="kicker">TRABALHOS · 02</p><h2 class="title">O NOSSO TRABALHO</h2></div>
-    <p class="copy">Queres ver mais? <a class="gallery-instagram" href="https://www.instagram.com/pentehouse_barbearia/" target="_blank" rel="noopener noreferrer" aria-label="Segue a Pente House no Instagram (abre num novo separador)">Segue a Pente House <span aria-hidden="true">↗</span></a></p>
-    <button class="btn neve-botao" id="allPhotos" type="button">VER GALERIA COMPLETA <span>›</span><i class="neve-acumulada" aria-hidden="true"></i></button>
+    <h2 class="title">PORTFÓLIO</h2>
+    <p class="copy"><a class="gallery-instagram" href="https://www.instagram.com/pentehouse_barbearia/" target="_blank" rel="noopener noreferrer" aria-label="Segue a Pente House no Instagram (abre num novo separador)">Instagram</a></p>
+    <button class="btn neve-botao" id="allPhotos" type="button">VER PORTFÓLIO<i class="neve-acumulada" aria-hidden="true"></i></button>
   </div>
   <div class="media-preview shell reveal">
     <div>
       <p class="kicker">PENTE HOUSE</p>
       <h3>AQUI POMOS TUDO NA LINHA</h3>
-      <p>Três destaques da casa. Abre um vídeo e deixa a seleção continuar ao acaso, ou escolhe o que queres ver.</p>
     </div>
     <div class="video-teasers" aria-label="Destaques de vídeo Pente House">
       <button class="video-teaser" type="button" data-video-index="0"><video muted autoplay loop playsinline preload="metadata" aria-hidden="true" poster="/media/reels/Da_PDJnqJ7p.jpg"><source src="/media/reels/Da_PDJnqJ7p.mp4" type="video/mp4"></video><span class="video-play"><span>▶</span></span><small>FADE</small></button>
       <button class="video-teaser" type="button" data-video-index="1"><video muted autoplay loop playsinline preload="metadata" aria-hidden="true" poster="/media/reels/Da_OkRyq9kg.jpg"><source src="/media/reels/Da_OkRyq9kg.mp4" type="video/mp4"></video><span class="video-play"><span>▶</span></span><small>CORTE CLÁSSICO</small></button>
       <button class="video-teaser" type="button" data-video-index="2"><video muted autoplay loop playsinline preload="metadata" aria-hidden="true" poster="/media/reels/DOQ9OXLiKMI.jpg"><source src="/media/reels/DOQ9OXLiKMI.mp4" type="video/mp4"></video><span class="video-play"><span>▶</span></span><small>TAPER</small></button>
     </div>
-    <a class="btn media-page-link" href="/galeria/#videos">VER OS 16 VÍDEOS DA CASA <span>›</span></a>
+    <a class="btn media-page-link" href="/galeria/#videos">VER OS 16 VÍDEOS DA CASA</a>
   </div>
   <div class="grenha-strip shell reveal" id="grenha" aria-label="Grenha">
     <div class="grenha-strip-intro">
@@ -1671,7 +1683,7 @@ section{overflow-x:clip}
   <!-- Waya stays hidden until his uploaded videos are available. -->
   <div class="grenha-strip shell" id="waya" aria-label="Waya" hidden><h3>WAYA</h3><div class="grenha-video-row"></div></div>
   <div class="gallery-wrap shell reveal">
-    <button class="arrow prev" id="prev" aria-label="Fotos anteriores">‹</button>
+    <button class="arrow prev" id="prev" aria-label="Fotos anteriores">Anterior</button>
     <div class="gallery-track" id="track">
       <figure class="gallery-card"><img src="/images/gallery-01.webp" alt="Trabalho Pente House 1" decoding="async"></figure>
       <figure class="gallery-card"><img src="/images/gallery-16.webp" alt="Rascal a cortar o cabelo a Uisma Monstro Lima — Pente House" decoding="async"></figure>
@@ -1680,7 +1692,7 @@ section{overflow-x:clip}
       <figure class="gallery-card"><img src="/images/gallery-10.webp" alt="Trabalho Pente House 10" loading="lazy" decoding="async"></figure>
       <figure class="gallery-card"><img src="/images/gallery-14.webp" alt="Trabalho Pente House 14" loading="lazy" decoding="async"></figure>
     </div>
-    <button class="arrow next" id="next" aria-label="Fotos seguintes">›</button>
+    <button class="arrow next" id="next" aria-label="Fotos seguintes">Seguinte</button>
   </div>
   
 </section>
@@ -1715,28 +1727,7 @@ section{overflow-x:clip}
   </div>
 </dialog>
 
-<section class="booking" id="marcar">
-  <div class="booking-head shell reveal">
-    <div><p class="kicker">MARCAR HORÁRIO · 03</p><h2 class="title">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>★★★★★ 5,0</b><span>21 avaliações no Google ↗</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
-    <div class="payment-rule">
-      <div><span class="pi">▣</span><span>PEDIDO POR WHATSAPP<br><b>CONFIRMAÇÃO DE DISPONIBILIDADE</b></span></div><i></i>
-      <div><span class="pi">▰</span><span>NA BARBEARIA<br><b>PAGAS NO DIA DA MARCAÇÃO</b></span></div>
-    </div>
-  </div>
-  <div class="any-barber-choice shell reveal">
-    <div><p class="kicker">SEM PREFERÊNCIA?</p><strong>QUALQUER BARBEIRO</strong><span>Envia o pedido por WhatsApp e confirmamos quem tem disponibilidade.</span></div>
-    <button type="button" class="btn light book" data-barber="Qualquer barbeiro">PEDIR DISPONIBILIDADE <span>›</span></button>
-  </div>
-  <div class="barbers shell reveal">
-    <article class="barber"><img class="profile-photo" src="/images/rascal-profile.webp" alt="Rascal"><div><h3>RASCAL</h3><p>CEO · BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Rascal (abre num novo separador)">Instagram · @rascal_na <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">ESCOLHER RASCAL <span>›</span></button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/grenha-profile.webp" alt="Grenha"><div><h3>GRENHA</h3><p>BARBEIRO PENTE HOUSE · FOLGA À TERÇA-FEIRA<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Grenha (abre num novo separador)">Instagram · @filip3grenha <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">ESCOLHER GRENHA <span>›</span></button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya"><div><h3>BRUNO WAYA</h3><p>BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Bruno Waya (abre num novo separador)">Instagram · @wayawaya_99 <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">ESCOLHER BRUNO <span>›</span></button></div></article>
-  </div>
-  <div class="review-bridge shell reveal">
-    <span><b>DEPOIS DO TEU CORTE</b> · Se gostaste, agradecemos uma pequena review no Google. Ajuda quem procura uma barbearia no Marquês a confirmar que chegou à Pente House.</span>
-    <a href="https://search.google.com/local/writereview?placeid=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">DEIXAR REVIEW NO GOOGLE ↗</a>
-  </div>
-</section>
+
 
 <section class="local-info" id="contactos">
   <div class="local-intro shell reveal">
@@ -1745,54 +1736,51 @@ section{overflow-x:clip}
       <h2>RUA DA CONSTITUIÇÃO · LOJA 20</h2>
       <p class="body"><strong>Pentehouse</strong>, também escrita <strong>Pente House</strong>, é uma barbearia no <strong>Marquês, Porto</strong>, em atividade desde 2018, na <strong>Rua da Constituição 656, Loja 20</strong>. A casa fica na zona da Praça e do Metro Marquês, com acesso também a partir de Faria Guimarães, Costa Cabral, Lindo Vale e Doze Casas. Cortes de cabelo, barba e estética masculina com Rascal, Grenha e Bruno Waya.</p>
       <div class="local-home-actions">
-        <a class="btn light" href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">VER NO GOOGLE ↗</a>
-        <a class="btn" href="/todos-os-caminhos-pente-house/">COMO CHEGAR <span>›</span></a>
+        <a class="btn light" href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">VER NO GOOGLE</a>
+        <a class="btn" href="/todos-os-caminhos-pente-house/">COMO CHEGAR</a>
       </div>
     </div>
-    <div class="local-points" aria-label="Guias da zona da Pente House">
+    <div class="local-guides">
+      <h3>Guias da zona</h3>
+      <div class="local-points">
       <a class="local-pill" href="/barbeiro-metro-marques/">BARBEIRO · METRO MARQUÊS</a>
       <a class="local-pill" href="/barbearia-rua-constituicao/">BARBEARIA · RUA DA CONSTITUIÇÃO</a>
       <a class="local-pill" href="/todos-os-caminhos-pente-house/">TODOS OS CAMINHOS</a>
       <a class="local-pill" href="/visiting-porto/" lang="en">VISITING PORTO? · EN</a>
       <a class="local-pill" href="/penthouse-ou-pentehouse-porto/">PENTHOUSE PORTO OU PENTEHOUSE?</a>
       <a class="local-pill" href="/perguntas/">PERGUNTAS</a>
+      </div>
     </div>
   </div>
   <div class="google-proof shell reveal" aria-label="Informação rápida Pente House">
     <div>
-      <p class="kicker">MORADA · HORÁRIO · CONTACTO</p>
-      <h3>O ESSENCIAL FICA NA PÁGINA PRINCIPAL</h3>
+      <h3>HORÁRIO E CONTACTO</h3>
       <p><strong>Pente House · Rua da Constituição 656, Loja 20 · 4200-194 Porto.</strong> Zona do Marquês, junto à Praça e ao Metro Marquês. Seg–Sex 10h00–20h00 · Sáb 10h00–18h00 · Domingo encerrado · <a href="tel:+351916605673">+351 916 605 673</a>.</p>
     </div>
-    <a class="btn" href="/todos-os-caminhos-pente-house/">ABRIR GUIA LOCAL <span>›</span></a>
   </div>
 </section>
 
 <section class="local-faq" id="faq">
   <div class="shell">
     <div class="local-faq-head reveal">
-      <div><p class="kicker">PERGUNTAS RÁPIDAS</p><h2 class="title">TENS DÚVIDAS? VÊ AS RESPOSTAS AQUI.</h2></div>
-      <p>Aqui respondemos às perguntas mais comuns sobre morada, marcações, pagamentos e a Pente House.</p>
+      <h2 class="title">PERGUNTAS FREQUENTES</h2>
     </div>
     <div class="faq-grid reveal" aria-label="Resumo das perguntas frequentes">
       <a class="faq-link-card" href="/perguntas/#morada" aria-label="Ver resposta sobre morada e como chegar">
-        <span>01</span>
         <strong>MORADA E COMO CHEGAR</strong>
         <p>Rua da Constituição 656, Loja 20, Praça do Marquês, Metro Marquês e referências locais para chegar à porta certa.</p>
       </a>
       <a class="faq-link-card" href="/perguntas/#marcacoes-pagamentos" aria-label="Ver respostas sobre marcações e pagamentos">
-        <span>02</span>
         <strong>MARCAÇÕES E PAGAMENTOS</strong>
         <p>Pagamento na barbearia, cancelamentos e reagendamentos.</p>
       </a>
       <a class="faq-link-card" href="/perguntas/#nome-pentehouse" aria-label="Ver resposta sobre Pentehouse e Pente House">
-        <span>03</span>
         <strong>PENTEHOUSE OU PENTE HOUSE?</strong>
         <p>Nome da casa e formas diferentes de a procurar.</p>
       </a>
     </div>
     <div class="faq-page-cta reveal">
-      <a class="btn light neve-botao" href="/perguntas/">VER TODAS AS PERGUNTAS <span>›</span><i class="neve-acumulada" aria-hidden="true"></i></a>
+      <a class="btn light neve-botao" href="/perguntas/">VER TODAS AS PERGUNTAS<i class="neve-acumulada" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
@@ -1802,7 +1790,7 @@ section{overflow-x:clip}
 <section class="final" id="final">
   <div class="stripe left"></div><div class="stripe right"></div>
   <div class="final-grid shell reveal">
-    <div class="final-copy"><p class="kicker" style="margin-bottom:9px">STAY CLEAN</p><h2>PRONTO PARA O TEU PRÓXIMO CORTE?</h2><button type="button" class="btn red start-booking">▣ RESERVAR AGORA <span>›</span></button></div>
+    <div class="final-copy"><p class="kicker" style="margin-bottom:9px">STAY CLEAN</p><h2>PRONTO PARA O TEU PRÓXIMO CORTE?</h2><button type="button" class="btn red start-booking">▣ RESERVAR AGORA</button></div>
     <div class="values">ESTILO<br>CONFIANÇA<br>DISCIPLINA<br>SEMPRE</div>
   </div>
   <footer>
@@ -1817,13 +1805,12 @@ section{overflow-x:clip}
 
 <div class="mobile-booking-sticky" aria-label="Reservar corte na Pente House">
   <span><b>PENTE HOUSE</b><small>Seg–Sex 10–20 · Sáb 10–18</small></span>
-  <a class="instant-whatsapp-sticky" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">VAGAS? WHATSAPP</a>
   <a class="instant-call-sticky" href="tel:+351916605673">LIGAR</a>
-  <a href="#precos">RESERVAR CORTE</a>
+  <a href="#marcar">RESERVAR CORTE</a>
 </div>
 
 <dialog class="gallery-dialog" id="galleryDialog">
-  <div class="dialog-head"><div><p class="kicker">GALERIA</p><h2 class="title">O NOSSO TRABALHO</h2></div><button class="close" data-close="gallery">×</button></div>
+  <div class="dialog-head"><h2 class="title">PORTFÓLIO</h2><button class="close" data-close="gallery">×</button></div>
   <div class="grid-all" id="allGrid"></div>
 </dialog>
 
@@ -1838,7 +1825,7 @@ section{overflow-x:clip}
 <div class="booking-overlay" id="bookingDialog" aria-hidden="true">
   <section class="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
     <button class="close" data-close="booking" type="button" aria-label="Fechar reserva">×</button>
-    <p class="kicker">MARCAR HORÁRIO</p><h2 id="bookingTitle">RESERVA O TEU CORTE</h2>
+    <p class="kicker">MARCAR HORÁRIO</p><h2 id="bookingTitle">PEDIR MARCAÇÃO</h2>
     <p>Barbeiro: <b id="selectedBarber">Escolher</b><br><a id="selectedPhone" class="selected-phone" href="#" hidden></a></p>
     <div class="signal"><span aria-hidden="true" style="font-size:26px">▰</span><div><b>PAGAMENTO NA BARBEARIA</b><span>Pagas na barbearia no dia da marcação.</span></div></div>
     <div class="booking-policy-box"><b>Cancelamento e reagendamento</b><br>Marcações de tarde: até 6 horas antes. Marcações de manhã: até às 20h00 do dia anterior. Sem reserva, o atendimento depende da vaga disponível.</div>
@@ -1874,7 +1861,7 @@ section{overflow-x:clip}
     <p class="booking-time-note">Indica a data e a hora que preferes. Depois de receber a mensagem no WhatsApp, a Pentehouse confirma se existe disponibilidade.</p>
     <p class="booking-time-note">Os dados que preenches são usados para preparar o pedido de marcação no teu dispositivo. Só serão partilhados com a Pente House através do WhatsApp se enviares a mensagem nessa aplicação. Não incluas dados sensíveis. <a href="/privacidade/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Como tratamos os teus dados</a>.</p>
     <label class="terms-check"><input id="bookingTerms" type="checkbox" required><span>Li e aceito as condições de reserva e cancelamento.</span></label>
-    <button class="btn red" id="bookingSubmit" type="button">PEDIR RESERVA NO WHATSAPP <span>›</span></button>
+    <button class="btn red" id="bookingSubmit" type="button">PEDIR RESERVA NO WHATSAPP</button>
   </section>
 </div>
 
@@ -1963,7 +1950,7 @@ videoLibrary.forEach((item,index)=>{
   const btn=document.createElement("button");
   btn.type="button";
   btn.className="video-item";
-  btn.innerHTML='<b>'+String(index+1).padStart(2,"0")+'</b><span>'+item.label+'<br>'+item.source+'</span><i>›</i>';
+  btn.innerHTML='<b>'+String(index+1).padStart(2,"0")+'</b><span>'+item.label+'<br>'+item.source+'</span>';
   btn.addEventListener("click",()=>playLibraryVideo(index));
   videoList.appendChild(btn);
 });
@@ -2182,12 +2169,15 @@ function populateBookingTimes(){
 bookingDate.addEventListener("change",populateBookingTimes);
 
 const serviceChoices=[...document.querySelectorAll(".service-choice")];
-const selectedServiceLine=document.getElementById("selectedServiceLine");
+const selectedBarberLine=document.getElementById("selectedBarberLine");
+const barberChoices=[...document.querySelectorAll(".book")];
+let selectedBarberName="";
+let bookingOpener=null;
 const flowSteps=[...document.querySelectorAll("[data-flow-step]")];
 let selectedServiceValue="";
 
 function openBookingDialog(name){
-  const opener=document.activeElement;
+  bookingOpener=document.activeElement;
   const safeName=barberContacts[name]?name:"Qualquer barbeiro";
   bookingBarber.value=safeName;
   bookingService.value=selectedServiceValue;
@@ -2204,13 +2194,13 @@ function openBookingDialog(name){
     gsap.fromTo(bookingPanel.querySelectorAll(".signal,label,#bookingSubmit"),{x:-10,opacity:0},{x:0,opacity:1,duration:.3,stagger:.045,ease:"power2.out"});
   }
   setTimeout(()=>{
-    if(bookingDialog.classList.contains("open")&&document.activeElement===opener){
+    if(bookingDialog.classList.contains("open")&&document.activeElement===bookingOpener){
       bookingBarber.focus({preventScroll:true});
     }
   },80);
 }
 function setFlowStage(stage){
-  const order=["service","barber","reserve"];
+  const order=["barber","service","reserve"];
   const activeIndex=order.indexOf(stage);
   flowSteps.forEach(step=>{
     const idx=order.indexOf(step.dataset.flowStep);
@@ -2219,7 +2209,13 @@ function setFlowStage(stage){
   });
 }
 
-function selectService(value,scrollToBarber=true){
+function focusBookingStep(id){
+  const section=document.getElementById(id);
+  section.querySelector("h2").focus({preventScroll:true});
+  section.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});
+}
+
+function selectService(value,advance=true){
   if(!value)return;
   selectedServiceValue=value;
   bookingService.value=value;
@@ -2228,20 +2224,18 @@ function selectService(value,scrollToBarber=true){
     card.classList.toggle("selected",active);
     card.setAttribute("aria-pressed",String(active));
   });
-  selectedServiceLine.textContent="✓ "+value.toUpperCase();
-  selectedServiceLine.classList.add("ready");
-  setFlowStage("barber");
-  if(scrollToBarber){
-    const chosen=serviceChoices.find(card=>card.dataset.service===value);
-    if(chosen&&!reduceMotion)gsap.fromTo(chosen,{scale:.97},{scale:1,duration:.38,ease:"back.out(1.8)"});
-    setTimeout(()=>document.getElementById("marcar").scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"}),170);
-  }
+  if(!advance)return;
+  if(selectedBarberName)openBookingDialog(selectedBarberName);
+  else focusBookingStep("marcar");
 }
 
 serviceChoices.forEach(card=>{
   card.addEventListener("click",()=>selectService(card.dataset.service));
-  card.addEventListener("keydown",e=>{
-    if(e.key==="Enter"||e.key===" "){e.preventDefault();selectService(card.dataset.service)}
+  card.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){
+      event.preventDefault();
+      selectService(card.dataset.service);
+    }
   });
 });
 
@@ -2249,30 +2243,21 @@ bookingService.addEventListener("change",()=>{
   if(bookingService.value)selectService(bookingService.value,false);
 });
 
-document.querySelectorAll(".start-booking").forEach(btn=>btn.addEventListener("click",()=>{
-  const firstService=document.querySelector(".service-choice");
-  (firstService||document.getElementById("precos")).scrollIntoView({
-    behavior:reduceMotion?"auto":"smooth",
-    block:"center",
-    inline:"nearest"
-  });
-  setFlowStage("service");
-  if(firstService&&!reduceMotion){
-    gsap.fromTo(firstService,{scale:.985},{scale:1,duration:.38,ease:"back.out(1.5)"});
-  }
-}));
+document.querySelectorAll(".start-booking").forEach(button=>{
+  button.addEventListener("click",()=>focusBookingStep("marcar"));
+});
 
-document.querySelectorAll(".book").forEach(btn=>btn.addEventListener("click",()=>{
-  if(!selectedServiceValue){
-    document.getElementById("precos").scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});
+barberChoices.forEach(button=>{
+  button.setAttribute("aria-pressed","false");
+  button.addEventListener("click",()=>{
+    selectedBarberName=button.dataset.barber;
+    barberChoices.forEach(choice=>choice.setAttribute("aria-pressed",String(choice===button)));
+    selectedBarberLine.hidden=false;
+    selectedBarberLine.textContent=selectedBarberName;
     setFlowStage("service");
-    const grid=document.querySelector(".price-grid");
-    if(grid&&!reduceMotion)gsap.fromTo(grid,{x:-5},{x:0,duration:.42,ease:"elastic.out(1,.35)"});
-    return;
-  }
-  const name=btn.dataset.barber||"";
-  openBookingDialog(name);
-}));
+    focusBookingStep("precos");
+  });
+});
 
 function markBookingError(el){
   el.classList.add("field-error");
@@ -2328,7 +2313,7 @@ bookingSubmit.addEventListener("click",()=>{
   const url="https://wa.me/"+barberPhone+"?text="+encodeURIComponent(message);
   bookingSubmit.disabled=true;
   const previousLabel=bookingSubmit.innerHTML;
-  bookingSubmit.innerHTML='A ABRIR WHATSAPP <span>›</span>';
+  bookingSubmit.innerHTML='A ABRIR WHATSAPP';
   setTimeout(()=>{
     bookingSubmit.disabled=false;
     bookingSubmit.innerHTML=previousLabel;
@@ -2340,6 +2325,8 @@ function closeBooking(){
   bookingDialog.classList.remove("open");
   bookingDialog.setAttribute("aria-hidden","true");
   document.documentElement.classList.remove("booking-open");
+  setFlowStage("service");
+  bookingOpener?.focus({preventScroll:true});
 }
 document.querySelector('[data-close="booking"]').addEventListener("click",closeBooking);
 bookingDialog.addEventListener("click",e=>{if(e.target===bookingDialog)closeBooking()});
@@ -2604,6 +2591,7 @@ track.addEventListener("touchstart",stopGalleryAuto,{passive:true});
 track.addEventListener("touchend",()=>setTimeout(startGalleryAuto,1800),{passive:true});
 document.addEventListener("visibilitychange",()=>document.hidden?stopGalleryAuto():startGalleryAuto);
 </script>
+<script type="module" src="/hero-cortes.js"></script>
 <script type="module" src="/natal-pentehouse.js"></script>
 </body>
 </html>

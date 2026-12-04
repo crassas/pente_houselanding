@@ -45,30 +45,34 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
 #grenhaList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;overflow:visible}
 #grenhaList .video-item{min-width:0;text-align:center}
 </style>
+<link rel="stylesheet" href="/ritmo-pentehouse.css">
 </head>
-<body>
+<body class="pentehouse-gallery">
+<a class="skip-content" href="#conteudo">Saltar para o conteúdo</a>
 <header class="topbar shell">
   <a class="wordmark" href="/"><b>PENTE HOUSE</b><span>BARBEARIA · MARQUÊS · PORTO</span></a>
   <nav class="nav" aria-label="Navegação principal">
     <a href="/">INÍCIO</a>
     <a href="/#precos">PREÇOS</a>
-    <a class="active" href="/galeria/">GALERIA</a>
+    <a class="active" aria-current="page" href="/galeria/">PORTFÓLIO</a>
     <a href="/perguntas/">PERGUNTAS</a>
   </nav>
 </header>
-<main>
+<main id="conteudo" tabindex="-1">
 <section class="hero">
   <div class="shell">
-    <p class="kicker">TRABALHOS REAIS · PENTE HOUSE</p>
-    <h1>O NOSSO TRABALHO</h1>
-    <p class="lead">A página principal mostra apenas uma amostra. Descobre <strong>24 fotografias</strong> e <strong>20 vídeos reais</strong> de cortes, barbas e momentos na Pente House.</p>
-    <div class="actions"><a class="btn light" href="/#precos">MARCAR HORÁRIO ›</a><a class="btn" href="/">VOLTAR À PÁGINA PRINCIPAL</a></div>
+    <h1>PORTFÓLIO</h1>
+    <nav class="actions" aria-label="Nesta galeria">
+      <a class="btn light" href="#fotos">Ver fotografias</a>
+      <a class="btn" href="#videos">Ver vídeos</a>
+      <a class="btn" href="/#marcar">Marcar horário</a>
+    </nav>
   </div>
 </section>
 
 <section class="section" id="fotos">
   <div class="shell">
-    <div class="section-head"><div><p class="kicker">FOTOS · 01</p><h2>24 FOTOGRAFIAS DA CASA</h2></div><p>Cortes, acabamento e trabalho real da Pente House. Explora os cortes e os momentos da casa.</p></div>
+    <div class="section-head"><h2>FOTOGRAFIAS</h2></div>
     <div class="photo-grid">
       <figure><img src="/images/gallery-01.webp" alt="Trabalho Pente House 1" decoding="async"></figure>
       <figure><img src="/images/gallery-02.webp" alt="Trabalho Pente House 2" decoding="async"></figure>
@@ -100,7 +104,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
 
 <section class="section" id="videos">
   <div class="shell">
-    <div class="section-head"><div><p class="kicker">AQUI POMOS TUDO NA LINHA</p><h2>PENTE HOUSE</h2></div><p>16 vídeos reais da Pente House, numa sequência aleatória. Podes escolher qualquer vídeo na lista, pausar ou ativar o som no leitor.</p></div>
+    <div class="section-head"><h2>VÍDEOS</h2></div>
     <div class="video-layout">
       <div class="video-list" id="videoList" aria-label="Vídeos Pente House"></div>
       <div class="video-stage" id="videoStage"><div class="video-empty">ESCOLHE UM VÍDEO<br>PARA VER O TRABALHO</div></div>
@@ -110,7 +114,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
 
 <section class="section" id="grenha">
   <div class="shell">
-    <div class="section-head"><div><p class="kicker">04 TRABALHOS</p><h2>GRENHA</h2></div></div>
+    <div class="section-head"><h2>GRENHA</h2></div>
     <div class="video-layout">
       <div class="video-list" id="grenhaList" aria-label="Grenha"></div>
       <div class="video-stage" id="grenhaStage"><div class="video-empty">ESCOLHE UM VÍDEO</div></div>
@@ -122,14 +126,12 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
 
 <section class="cta">
   <div class="shell">
-    <p class="kicker">STAY CLEAN</p>
-    <h2>JÁ VISTE O TRABALHO.<br>AGORA ESCOLHE O CORTE.</h2>
-    <p>Serviço, barbeiro e pedido de marcação continuam na página principal.</p>
-    <a class="btn light" href="/#precos">ESCOLHER SERVIÇO ›</a>
+    <h2>MARCAR UM CORTE</h2>
+    <a class="btn light" href="/#marcar">ESCOLHER BARBEIRO</a>
   </div>
 </section>
 </main>
-<footer class="shell"><span>PENTE HOUSE · RUA DA CONSTITUIÇÃO · LOJA 20 · MARQUÊS · PORTO</span><a href="/todos-os-caminhos-pente-house/">COMO CHEGAR ›</a></footer>
+<footer class="shell"><span>PENTE HOUSE · RUA DA CONSTITUIÇÃO · LOJA 20 · MARQUÊS · PORTO</span><a href="/todos-os-caminhos-pente-house/">COMO CHEGAR</a></footer>
 <script>
 const videos=[
   ["Da_PDJnqJ7p","Fade"],["Da_OkRyq9kg","Corte clássico"],
