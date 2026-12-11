@@ -138,7 +138,7 @@
 }
 </script>
 
-<link rel="preload" as="image" href="/images/pentehouse-interior-720.webp" imagesrcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="/images/pentehouse-portal-720.webp" imagesrcset="/images/pentehouse-portal-720.webp 720w, /images/pentehouse-portal.webp 1080w" imagesizes="(min-width: 1000px) 473px, (min-width: 600px) 447px, calc(86vw - 41px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -167,13 +167,28 @@
     <button class="menu" id="menu" aria-label="Abrir menu" aria-controls="mobileNav" aria-expanded="false">☰</button>
   </header>
   <nav class="mobile-nav" id="mobileNav"><a href="#inicio">INÍCIO</a><a href="#sobre">SOBRE</a><a href="#precos">PREÇOS</a><a href="/galeria/">GALERIA</a><a href="/perguntas/">PERGUNTAS</a><a href="#contactos">CONTACTOS</a><a href="#precos">RESERVAR</a><a href="/en/" lang="en">ENGLISH · EN</a><a href="tel:+351916605673">LIGAR · 916 605 673</a></nav>
-<section class="hero" id="inicio">
-  <img class="hero-photo" src="/images/pentehouse-interior.webp" srcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" sizes="100vw" alt="Interior da Pente House" fetchpriority="high" decoding="async">
-  <div class="hero-overlay"></div><div class="hero-tint"></div>
+<section class="hero" id="inicio" data-depth-stage>
   <div class="hero-main shell">
-    <div class="hero-copy">
+    <div class="hero-opening">
       <div class="arcade-title is-message" aria-hidden="true"><span class="arcade-line">ATITUDE</span><span class="arcade-line"></span></div>
       <h1 class="hero-sub">PENTEHOUSE BARBEARIA · MARQUÊS — PORTO</h1>
+    </div>
+    <figure class="hero-detail">
+      <div class="hero-portal">
+        <div class="hero-jamb" data-depth="mid" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hero-room">
+          <img class="hero-photo" src="/images/pentehouse-portal.webp" srcset="/images/pentehouse-portal-720.webp 720w, /images/pentehouse-portal.webp 1080w" sizes="(min-width: 1000px) 473px, (min-width: 600px) 447px, calc(86vw - 41px)" alt="Interior da Pente House" width="1080" height="884" data-depth="far" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-frame" data-depth="close" aria-hidden="true"></div>
+      </div>
+      <figcaption class="hero-scene-footer">
+        <span>Disciplina também é estilo</span>
+        <button class="hero-depth-toggle" type="button" aria-controls="inicio" aria-pressed="false" data-depth-toggle hidden>Parar movimento do topo</button>
+      </figcaption>
+    </figure>
+    <div class="hero-copy">
       <p class="body">Barbearia no Porto junto ao Marquês, perto da Costa Cabral. Cortes masculinos, cabelo afro, fade (degradê), corte infantil e barba numa casa liderada por <b>Rascal</b>.</p>
       <p class="stay">STAY CLEAN.</p>
       <span class="arcade-status" aria-label="Pente House no Marquês, Porto"><i aria-hidden="true"></i> MARQUÊS · PORTO · EST. 2018</span>
@@ -184,18 +199,16 @@
       </div>
       <div class="hero-conversion-bar" aria-label="Horário e avaliações da Pente House">
         <span class="hero-hours"><b>HORÁRIO</b> · Seg–Sex 10–20 · Sáb 10–18 · Dom fechado</span>
-        <a class="hero-rating" href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>Google</b><span>Ver avaliações ↗</span></a>
+        <a class="hero-rating" href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer"><b>Google</b><span>Ver avaliações <span aria-hidden="true">↗</span></span></a>
       </div>
     </div>
-    <div></div>
     <div class="hero-natal" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="hero-script">Disciplina<br>também<br>é estilo</p>
   </div>
   <div class="hero-features shell" id="servicos">
     <div class="feature"><span class="feature-icon">✂</span><div><b>BARBEARIA</b><span>PROFISSIONAL</span></div></div>
     <div class="feature"><span class="feature-icon">♙</span><div><b>ESTÉTICA</b><span>MASCULINA</span></div></div>
     <div class="feature"><span class="feature-icon">◇</span><div><b>QUALIDADE</b><span>SEMPRE</span></div></div>
-    <a class="feature" href="https://www.google.com/maps/dir/?api=1&destination=Rua+da+Constitui%C3%A7%C3%A3o+656%2C+Loja+20%2C+4200-194+Porto%2C+Portugal&destination_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Direções para a Pente House, Rua da Constituição 656, Loja 20, Porto"><span class="feature-icon">⌖</span><div><b>MARQUÊS</b><span>3 MIN A PÉ</span></div></a>
+    <a class="feature" href="https://www.google.com/maps/dir/?api=1&destination=Rua+da+Constitui%C3%A7%C3%A3o+656%2C+Loja+20%2C+4200-194+Porto%2C+Portugal&destination_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-description="Direções para a Pente House"><span class="feature-icon" aria-hidden="true">⌖</span><div><b>MARQUÊS</b><span>3 MIN A PÉ</span></div></a>
   </div>
 </section>
 
@@ -236,14 +249,14 @@
       <span data-flow-step="reserve"><b>03</b> RESERVA</span>
     </div>
     <div class="price-grid reveal" aria-label="Escolher serviço na Pente House">
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Cabelo — 13,50 €" data-service-id="cabelo" aria-label="Selecionar Cabelo por 13,50 euros"><span class="price-icon" aria-hidden="true">✂</span><span class="price-copy"><h3>Cabelo — 13,50 €</h3><small>corte e acabamento</small></span><b>13,50 €</b></div>
-      <div class="price-item popular service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Cabelo + Barba — 16 €" data-service-id="cabelo-e-barba" aria-label="Selecionar Cabelo mais Barba por 16 euros"><span class="price-badge">MAIS PEDIDO</span><span class="price-icon" aria-hidden="true">✂+</span><span class="price-copy"><h3>Cabelo + Barba — 16 €</h3><small>combo completo</small></span><b>16 €</b></div>
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Corte de criança — 11 €" data-service-id="corte-crianca" aria-label="Selecionar Corte de criança por 11 euros"><span class="price-icon" aria-hidden="true">★</span><span class="price-copy"><h3>Corte de criança — 11 €</h3><small>serviço infantil</small></span><b>11 €</b></div>
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Barba — 6 €" data-service-id="barba" aria-label="Selecionar Barba por 6 euros"><span class="price-icon" aria-hidden="true">B</span><span class="price-copy"><h3>Barba — 6 €</h3><small>barba e acabamento</small></span><b>6 €</b></div>
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Pera e bigode — 3 €" data-service-id="pera-e-bigode" aria-label="Selecionar Pera e bigode por 3 euros"><span class="price-icon" aria-hidden="true">P</span><span class="price-copy"><h3>Pera e bigode — 3 €</h3><small>definição e acabamento</small></span><b>3 €</b></div>
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Sobrancelhas — 2,50 €" data-service-id="sobrancelhas" aria-label="Selecionar Sobrancelhas por 2,50 euros"><span class="price-icon" aria-hidden="true">S</span><span class="price-copy"><h3>Sobrancelhas — 2,50 €</h3><small>acabamento</small></span><b>2,50 €</b></div>
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Relaxamento capilar — 6 €" data-service-id="relaxamento-capilar" aria-label="Selecionar Relaxamento capilar por 6 euros"><span class="price-icon" aria-hidden="true">R</span><span class="price-copy"><h3>Relaxamento capilar — 6 €</h3><small>serviço capilar</small></span><b>6 €</b></div>
-      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Contornos — 5 €" data-service-id="contornos" aria-label="Selecionar Contornos por 5 euros"><span class="price-icon" aria-hidden="true">C</span><span class="price-copy"><h3>Contornos — 5 €</h3><small>linha e acabamento</small></span><b>5 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Cabelo — 13,50 €" data-service-id="cabelo"><span class="price-icon" aria-hidden="true">✂</span><span class="price-copy"><h3>Cabelo — 13,50 €</h3><small>corte e acabamento</small></span><b aria-hidden="true">13,50 €</b></div>
+      <div class="price-item popular service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Cabelo + Barba — 16 €" data-service-id="cabelo-e-barba"><span class="price-badge">MAIS PEDIDO</span><span class="price-icon" aria-hidden="true">✂+</span><span class="price-copy"><h3>Cabelo + Barba — 16 €</h3><small>combo completo</small></span><b aria-hidden="true">16 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Corte de criança — 11 €" data-service-id="corte-crianca"><span class="price-icon" aria-hidden="true">★</span><span class="price-copy"><h3>Corte de criança — 11 €</h3><small>serviço infantil</small></span><b aria-hidden="true">11 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Barba — 6 €" data-service-id="barba"><span class="price-icon" aria-hidden="true">B</span><span class="price-copy"><h3>Barba — 6 €</h3><small>barba e acabamento</small></span><b aria-hidden="true">6 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Pera e bigode — 3 €" data-service-id="pera-e-bigode"><span class="price-icon" aria-hidden="true">P</span><span class="price-copy"><h3>Pera e bigode — 3 €</h3><small>definição e acabamento</small></span><b aria-hidden="true">3 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Sobrancelhas — 2,50 €" data-service-id="sobrancelhas"><span class="price-icon" aria-hidden="true">S</span><span class="price-copy"><h3>Sobrancelhas — 2,50 €</h3><small>acabamento</small></span><b aria-hidden="true">2,50 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Relaxamento capilar — 6 €" data-service-id="relaxamento-capilar"><span class="price-icon" aria-hidden="true">R</span><span class="price-copy"><h3>Relaxamento capilar — 6 €</h3><small>serviço capilar</small></span><b aria-hidden="true">6 €</b></div>
+      <div class="price-item service-choice" role="button" tabindex="0" aria-pressed="false" data-service="Contornos — 5 €" data-service-id="contornos"><span class="price-icon" aria-hidden="true">C</span><span class="price-copy"><h3>Contornos — 5 €</h3><small>linha e acabamento</small></span><b aria-hidden="true">5 €</b></div>
     </div>
   </div>
 </section>
@@ -276,10 +289,10 @@
       </div>
     </div>
     <div class="grenha-video-row">
-      <button class="grenha-video-card" type="button" data-grenha-video="0" aria-label="Ver vídeo Processo do Grenha"><img src="/media/grenha/DPFGBodDJqU.jpg" alt="" loading="lazy" decoding="async"><b>01</b><span class="grenha-play" aria-hidden="true">▶</span></button>
-      <button class="grenha-video-card" type="button" data-grenha-video="1" aria-label="Ver vídeo Resultado do Grenha"><img src="/media/grenha/DPHpCGqiIrh.jpg" alt="" loading="lazy" decoding="async"><b>02</b><span class="grenha-play" aria-hidden="true">▶</span></button>
-      <button class="grenha-video-card" type="button" data-grenha-video="2" aria-label="Ver vídeo Transformação do Grenha"><img src="/media/grenha/DPUUDg1iFr8.jpg" alt="" loading="lazy" decoding="async"><b>03</b><span class="grenha-play" aria-hidden="true">▶</span></button>
-      <button class="grenha-video-card" type="button" data-grenha-video="3" aria-label="Ver vídeo Design do Grenha"><img src="/media/grenha/DQklNBaiLWh.jpg" alt="" loading="lazy" decoding="async"><b>04</b><span class="grenha-play" aria-hidden="true">▶</span></button>
+      <button class="grenha-video-card" type="button" data-grenha-video="0" aria-label="01 · Ver vídeo Processo do Grenha"><img src="/media/grenha/DPFGBodDJqU.jpg" width="360" height="640" alt="" loading="lazy" decoding="async"><b aria-hidden="true">01</b><span class="grenha-play" aria-hidden="true"></span></button>
+      <button class="grenha-video-card" type="button" data-grenha-video="1" aria-label="02 · Ver vídeo Resultado do Grenha"><img src="/media/grenha/DPHpCGqiIrh.jpg" width="360" height="640" alt="" loading="lazy" decoding="async"><b aria-hidden="true">02</b><span class="grenha-play" aria-hidden="true"></span></button>
+      <button class="grenha-video-card" type="button" data-grenha-video="2" aria-label="03 · Ver vídeo Transformação do Grenha"><img src="/media/grenha/DPUUDg1iFr8.jpg" width="360" height="640" alt="" loading="lazy" decoding="async"><b aria-hidden="true">03</b><span class="grenha-play" aria-hidden="true"></span></button>
+      <button class="grenha-video-card" type="button" data-grenha-video="3" aria-label="04 · Ver vídeo Design do Grenha"><img src="/media/grenha/DQklNBaiLWh.jpg" width="360" height="640" alt="" loading="lazy" decoding="async"><b aria-hidden="true">04</b><span class="grenha-play" aria-hidden="true"></span></button>
     </div>
   </div>
   <!-- Waya stays hidden until his uploaded videos are available. -->
@@ -331,7 +344,7 @@
 
 <section class="booking" id="marcar">
   <div class="booking-head shell reveal">
-    <div><p class="kicker">MARCAR HORÁRIO · 03</p><h2 class="title">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>Google</b><span>Ver avaliações ↗</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
+    <div><p class="kicker">MARCAR HORÁRIO · 03</p><h2 class="title">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer"><b>Google</b><span>Ver avaliações <span aria-hidden="true">↗</span></span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
     <div class="payment-rule">
       <div><span class="pi">▣</span><span>PEDIDO POR WHATSAPP<br><b>CONFIRMAÇÃO DE DISPONIBILIDADE</b></span></div><i></i>
       <div><span class="pi">▰</span><span>NA BARBEARIA<br><b>PAGAS NO DIA DA MARCAÇÃO</b></span></div>
@@ -342,9 +355,9 @@
     <button type="button" class="btn light book" data-barber="Qualquer barbeiro">PEDIR DISPONIBILIDADE <span>›</span></button>
   </div>
   <div class="barbers shell reveal">
-    <article class="barber"><img class="profile-photo" src="/images/rascal-profile.webp" alt="Rascal" loading="lazy" decoding="async"><div><h3>RASCAL</h3><p>CEO · BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Rascal (abre num novo separador)">Instagram · @rascal_na <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">ESCOLHER RASCAL <span>›</span></button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/grenha-profile.webp" alt="Grenha" loading="lazy" decoding="async"><div><h3>GRENHA</h3><p>BARBEIRO PENTE HOUSE · FOLGA À TERÇA-FEIRA<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Grenha (abre num novo separador)">Instagram · @filip3grenha <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">ESCOLHER GRENHA <span>›</span></button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya" loading="lazy" decoding="async"><div><h3>BRUNO WAYA</h3><p>BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Bruno Waya (abre num novo separador)">Instagram · @wayawaya_99 <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">ESCOLHER BRUNO <span>›</span></button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/rascal-profile.webp" alt="Rascal" loading="lazy" decoding="async"><div><h3>RASCAL</h3><p>CEO · BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-description="Abre num novo separador">Instagram · @rascal_na <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">ESCOLHER RASCAL <span>›</span></button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/grenha-profile.webp" alt="Grenha" loading="lazy" decoding="async"><div><h3>GRENHA</h3><p>BARBEIRO PENTE HOUSE · FOLGA À TERÇA-FEIRA<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-description="Abre num novo separador">Instagram · @filip3grenha <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">ESCOLHER GRENHA <span>›</span></button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya" loading="lazy" decoding="async"><div><h3>BRUNO WAYA</h3><p>BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-description="Abre num novo separador">Instagram · @wayawaya_99 <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">ESCOLHER BRUNO <span>›</span></button></div></article>
   </div>
   <div class="review-bridge shell reveal">
     <span><b>DEPOIS DO TEU CORTE</b> · Se gostaste, agradecemos uma pequena review no Google. Ajuda quem procura uma barbearia no Marquês a confirmar que chegou à Pente House.</span>
@@ -389,17 +402,17 @@
       <p>Consulta as respostas sobre <a href="/perguntas/#corte-afro">cabelo afro</a>, <a href="/perguntas/#fade">fade e degradê</a>, <a href="/perguntas/#corte-infantil">corte infantil</a>, preços, morada, marcações e pagamentos.</p>
     </div>
     <div class="faq-grid reveal" aria-label="Resumo das perguntas frequentes">
-      <a class="faq-link-card" href="/perguntas/#morada" aria-label="Ver resposta sobre morada e como chegar">
+      <a class="faq-link-card" href="/perguntas/#morada">
         <span>01</span>
         <strong>MORADA E COMO CHEGAR</strong>
         <p>Rua da Constituição 656, Loja 20, Praça do Marquês, Metro Marquês e referências locais para chegar à porta certa.</p>
       </a>
-      <a class="faq-link-card" href="/perguntas/#marcacoes-pagamentos" aria-label="Ver respostas sobre marcações e pagamentos">
+      <a class="faq-link-card" href="/perguntas/#marcacoes-pagamentos">
         <span>02</span>
         <strong>MARCAÇÕES E PAGAMENTOS</strong>
         <p>Pagamento na barbearia, cancelamentos e reagendamentos.</p>
       </a>
-      <a class="faq-link-card" href="/perguntas/#nome-pentehouse" aria-label="Ver resposta sobre Pentehouse e Pente House">
+      <a class="faq-link-card" href="/perguntas/#nome-pentehouse">
         <span>03</span>
         <strong>PENTEHOUSE OU PENTE HOUSE?</strong>
         <p>Nome da casa e formas diferentes de a procurar.</p>
@@ -495,6 +508,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="/scripts/progressive-media.js"></script>
+<script src="/scripts/hero-depth.js"></script>
 <script src="/scripts/pentehouse-pt.js"></script>
 <script type="module" src="/natal-pentehouse.js"></script>
 </body>

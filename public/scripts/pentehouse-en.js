@@ -2,6 +2,7 @@
 const galleryImages=["/images/gallery-01.webp","/images/gallery-02.webp","/images/gallery-03.webp","/images/gallery-04.webp","/images/gallery-05.webp","/images/gallery-06.webp","/images/gallery-07.webp","/images/gallery-08.webp","/images/gallery-09.webp","/images/gallery-10.webp","/images/gallery-11.webp","/images/gallery-12.webp","/images/gallery-13.webp","/images/gallery-14.webp","/images/gallery-15.webp","/images/gallery-16.webp","/images/gallery-17.webp","/images/gallery-18.webp","/images/gallery-19.webp","/images/gallery-20.webp","/images/gallery-21.webp","/images/gallery-22.webp","/images/gallery-23.webp","/images/gallery-24.webp","/images/gallery-25.webp"];
 
 const intro=document.getElementById("intro");
+const heroSection=document.querySelector("[data-depth-stage]");
 let entered=false;
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobileEntry=window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
@@ -305,8 +306,10 @@ const selectedServiceLine=document.getElementById("selectedServiceLine");
 const flowSteps=[...document.querySelectorAll("[data-flow-step]")];
 let selectedServiceValue="";
 
-function openBookingDialog(name){
-  const opener=document.activeElement;
+let bookingReturnFocus;
+
+function openBookingDialog(name,trigger){
+  bookingReturnFocus=trigger;
   const safeName=barberContacts[name]?name:"Any available barber";
   bookingBarber.value=safeName;
   bookingService.value=selectedServiceValue;
@@ -323,7 +326,7 @@ function openBookingDialog(name){
     gsap.fromTo(bookingPanel.querySelectorAll(".signal,label,#bookingSubmit"),{x:-10,opacity:0},{x:0,opacity:1,duration:.3,stagger:.045,ease:"power2.out"});
   }
   setTimeout(()=>{
-    if(bookingDialog.classList.contains("open")&&document.activeElement===opener){
+    if(bookingDialog.classList.contains("open")&&!bookingDialog.contains(document.activeElement)){
       bookingBarber.focus({preventScroll:true});
     }
   },80);
@@ -390,7 +393,7 @@ document.querySelectorAll(".book").forEach(btn=>btn.addEventListener("click",()=
     return;
   }
   const name=btn.dataset.barber||"";
-  openBookingDialog(name);
+  openBookingDialog(name,btn);
 }));
 
 function markBookingError(el){
@@ -456,13 +459,33 @@ bookingSubmit.addEventListener("click",()=>{
 });
 
 function closeBooking(){
+  if(!bookingDialog.classList.contains("open"))return;
   bookingDialog.classList.remove("open");
-  bookingDialog.setAttribute("aria-hidden","true");
   document.documentElement.classList.remove("booking-open");
+  bookingReturnFocus?.focus({preventScroll:true});
+  bookingReturnFocus=null;
+  bookingDialog.setAttribute("aria-hidden","true");
 }
 document.querySelector('[data-close="booking"]').addEventListener("click",closeBooking);
 bookingDialog.addEventListener("click",e=>{if(e.target===bookingDialog)closeBooking()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&bookingDialog.classList.contains("open"))closeBooking()});
+document.addEventListener("keydown",event=>{
+  if(!bookingDialog.classList.contains("open"))return;
+  if(event.key==="Escape"){
+    event.preventDefault();
+    closeBooking();
+    return;
+  }
+  if(event.key!=="Tab")return;
+  const targets=[...bookingDialog.querySelectorAll("a[href],button,input,select,textarea,[tabindex]")]
+    .filter(node=>node.tabIndex>=0&&!node.matches(":disabled")&&node.getClientRects().length);
+  if(!targets.length)return;
+  const active=document.activeElement;
+  const first=targets[0],last=targets.at(-1);
+  if(!targets.includes(active)||(event.shiftKey?active===first:active===last)){
+    event.preventDefault();
+    (event.shiftKey?last:first).focus();
+  }
+});
 
 
 function lisbonBusinessState(){
@@ -604,23 +627,29 @@ function startHeroTitleCycle(){
     return tl;
   };
 
-  const runRandom=()=>{
-    transitionTo(pickMain()).eventCallback("onComplete",()=>{
-      setTimeout(runRandom,2100);
-    });
-  };
+  let titleTimer, titleTransition;
+  const isPaused=()=>heroSection.classList.contains("is-depth-paused");
+  function scheduleTitle(words,delay,done){
+    titleTimer=setTimeout(()=>{
+      if(!isPaused()){
+        titleTransition=transitionTo(words()).eventCallback("onComplete",done);
+      }
+    },delay);
+  }
+  const runRandom=()=>scheduleTitle(pickMain,2100,runRandom);
+  function resetTitle(){
+    clearTimeout(titleTimer);
+    titleTransition?.kill();
+    gsap.set(lines,{clearProps:"opacity,transform,filter"});
+    renderStatic(["ATTITUDE",""]);
+    if(isPaused())return;
 
-  // Opening sequence: ATITUDE -> PENTE HOUSE -> STAY CLEAN.
-  renderStatic(["ATTITUDE",""]);
-  setTimeout(()=>{
-    transitionTo(["PENTE HOUSE",""]).eventCallback("onComplete",()=>{
-      setTimeout(()=>{
-        transitionTo(["STAY CLEAN",""]).eventCallback("onComplete",()=>{
-          setTimeout(runRandom,1750);
-        });
-      },2200);
-    });
-  },2400);
+    // Keep the opening sequence used by the site.
+    scheduleTitle(()=>["PENTE HOUSE",""],2400,()=>
+      scheduleTitle(()=>["STAY CLEAN",""],2200,runRandom));
+  }
+  heroSection.addEventListener("hero-motion-change",resetTitle);
+  resetTitle();
 }
 const heroFeatureItems=[...document.querySelectorAll(".hero-features .feature")];
 const barberCards=[...document.querySelectorAll(".barber")];
@@ -631,7 +660,11 @@ function rotateArcadeFocus(items,index){
 if(!reduceMotion){
   if(heroFeatureItems.length){
     rotateArcadeFocus(heroFeatureItems,heroFeatureIndex);
-    setInterval(()=>{heroFeatureIndex=(heroFeatureIndex+1)%heroFeatureItems.length;rotateArcadeFocus(heroFeatureItems,heroFeatureIndex)},1450);
+    setInterval(()=>{
+      if(heroSection.classList.contains("is-depth-paused"))return;
+      heroFeatureIndex=(heroFeatureIndex+1)%heroFeatureItems.length;
+      rotateArcadeFocus(heroFeatureItems,heroFeatureIndex);
+    },1450);
   }
   if(barberCards.length){
     rotateArcadeFocus(barberCards,barberIndex);
@@ -656,11 +689,6 @@ if(!reduceMotion){
       motionIndexes[g]=(motionIndexes[g]+1)%group.length;
       group[motionIndexes[g]]?.classList.add("motion-active");
     },g===1?2100:2600+(g*350));
-  });
-
-  gsap.to(".hero-photo",{
-    scale:1.05,yPercent:2.5,ease:"none",
-    scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.8}
   });
 
   const aboutVideo=document.querySelector(".about-video");
