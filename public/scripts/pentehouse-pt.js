@@ -3,7 +3,7 @@ const galleryImages=["/images/gallery-01.webp","/images/gallery-02.webp","/image
 
 const intro=document.getElementById("intro");
 let entered=false;
-const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion=!window.gsap||!window.ScrollTrigger||window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobileEntry=window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
 document.documentElement.classList.add("lock");
 if(!reduceMotion){
@@ -11,8 +11,9 @@ if(!reduceMotion){
 }
 function unlockPage(){
   document.documentElement.classList.remove("lock");
-  if(window.ScrollTrigger)ScrollTrigger.refresh();
+  if(window.gsap&&window.ScrollTrigger)ScrollTrigger.refresh();
   startHeroTitleCycle();
+  document.dispatchEvent(new Event("pentehouse:ready"));
 }
 function enter(){
   if(entered)return;
@@ -129,14 +130,14 @@ function playLibraryVideo(index,{muted=false,automatic=false}={}){
 }
 function openVideoLibrary(index){
   videoModal.classList.add("open");
-  videoModal.setAttribute("aria-hidden","false");
+  videoModal.showModal();
   document.documentElement.classList.add("lock");
   playLibraryVideo(Number.isInteger(index)?index:nextRandomVideo());
 }
 function closeVideoLibrary(){
   videoStage.querySelector("video")?.pause();
   videoModal.classList.remove("open");
-  videoModal.setAttribute("aria-hidden","true");
+  videoModal.close();
   videoStage.innerHTML='<div class="video-stage-empty">ESCOLHE UM VÍDEO<br>PARA VER O TRABALHO</div>';
   document.documentElement.classList.remove("lock");
 }
@@ -144,13 +145,13 @@ openVideos?.addEventListener("click",()=>openVideoLibrary());
 closeVideos?.addEventListener("click",closeVideoLibrary);
 videoModal?.addEventListener("click",e=>{if(e.target===videoModal)closeVideoLibrary()});
 document.querySelectorAll(".video-teaser").forEach(btn=>btn.addEventListener("click",()=>openVideoLibrary(Number(btn.dataset.videoIndex))));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&videoModal?.classList.contains("open"))closeVideoLibrary()});
+videoModal.addEventListener("cancel",e=>{e.preventDefault();closeVideoLibrary()});
 
 const grenhaVideos=[
   {code:"DPFGBodDJqU",label:"Processo"},
   {code:"DPHpCGqiIrh",label:"Resultado"},
   {code:"DPUUDg1iFr8",label:"Transformação"},
-  {code:"DQklNBaiLWh",label:"Design"}
+  {code:"DQklNBaiLWh",label:"Desenho"}
 ];
 const grenhaModal=document.getElementById("grenhaModal");
 const grenhaStage=document.getElementById("grenhaStage");
@@ -211,7 +212,6 @@ document.getElementById("next").addEventListener("click",()=>track.scrollBy({lef
 
 const galleryDialog=document.getElementById("galleryDialog"),allGrid=document.getElementById("allGrid");
 allGrid.innerHTML=galleryImages.map(src=>'<img src="'+src+'" alt="Trabalho Pente House" loading="lazy">').join("");
-document.getElementById("allPhotos").addEventListener("click",()=>{window.location.href="/galeria/"});
 document.querySelector('[data-close="gallery"]').addEventListener("click",()=>galleryDialog.close());
 galleryDialog.addEventListener("click",e=>{if(e.target===galleryDialog)galleryDialog.close()});
 
@@ -223,247 +223,6 @@ document.getElementById("aboutVideoPreview").addEventListener("click",openTourVi
 document.querySelector('[data-close="video"]').addEventListener("click",closeTourVideo);
 videoDialog.addEventListener("click",e=>{if(e.target===videoDialog)closeTourVideo()});
 videoDialog.addEventListener("close",()=>{tourFull.pause();window.PentehouseProgressive.refresh()});
-
-const bookingDialog=document.getElementById("bookingDialog"),
-  selected=document.getElementById("selectedBarber"),
-  selectedPhone=document.getElementById("selectedPhone"),
-  bookingBarber=document.getElementById("bookingBarber"),
-  bookingName=document.getElementById("bookingName"),
-  bookingPhone=document.getElementById("bookingPhone"),
-  bookingService=document.getElementById("bookingService"),
-  bookingDate=document.getElementById("bookingDate"),
-  bookingDateError=document.getElementById("bookingDateError"),
-  bookingTime=document.getElementById("bookingTime"),
-  bookingTerms=document.getElementById("bookingTerms"),
-  bookingSubmit=document.getElementById("bookingSubmit");
-
-const barberContacts={
-  "Qualquer barbeiro":"+351 916 605 673",
-  "Rascal":"+351 910 079 539",
-  "Grenha":"+351 919 779 208",
-  "Bruno Waya":"+351 916 605 673"
-};
-function syncSelectedBarber(name){
-  const phone=barberContacts[name]||"";
-  selected.textContent=name||"Escolher";
-  if(phone){
-    selectedPhone.textContent=phone;
-    selectedPhone.href="tel:"+phone.replace(/\D/g,"");
-    selectedPhone.hidden=false;
-  }else{
-    selectedPhone.hidden=true;
-    selectedPhone.removeAttribute("href");
-    selectedPhone.textContent="";
-  }
-}
-
-bookingBarber.addEventListener("change",()=>{
-  syncSelectedBarber(bookingBarber.value);
-  populateBookingTimes();
-});
-
-function lisbonDateISO(offsetDays=0){
-  const now=new Date(Date.now()+offsetDays*86400000);
-  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
-  const get=t=>parts.find(p=>p.type===t)?.value||"";
-  return get("year")+"-"+get("month")+"-"+get("day");
-}
-function setBookingDateBounds(){
-  bookingDate.min=lisbonDateISO(0);
-  bookingDate.max=lisbonDateISO(180);
-}
-function bookingDateConflict(){
-  if(!bookingDate.value)return "";
-  if(bookingDate.validity.rangeUnderflow||bookingDate.validity.rangeOverflow)return "Escolhe uma data até 180 dias a contar de hoje.";
-  const day=new Date(bookingDate.value+"T12:00:00").getDay();
-  if(day===0)return "A barbearia está fechada ao domingo. Escolhe outra data.";
-  if(day===2&&bookingBarber.value==="Grenha")return "O Grenha está de folga à terça-feira. Escolhe outra data ou outro barbeiro.";
-  return "";
-}
-function populateBookingTimes(){
-  bookingDate.setCustomValidity("");
-  bookingDate.removeAttribute("aria-invalid");
-  bookingDate.classList.remove("field-error");
-  bookingDateError.textContent="";
-  const current=bookingTime.value;
-  bookingTime.innerHTML='<option value="">Sem preferência de hora</option>';
-  if(!bookingDate.value||!bookingDate.validity.valid||bookingDateConflict())return;
-  const day=new Date(bookingDate.value+"T12:00:00").getDay();
-  const close=day===6?18:20;
-  for(let h=10;h<close;h++){
-    for(const m of [0,30]){
-      const value=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
-      bookingTime.insertAdjacentHTML("beforeend",'<option value="'+value+'">'+value+'</option>');
-    }
-  }
-  if([...bookingTime.options].some(o=>o.value===current))bookingTime.value=current;
-}
-bookingDate.addEventListener("change",populateBookingTimes);
-
-const serviceChoices=[...document.querySelectorAll(".service-choice")];
-const selectedServiceLine=document.getElementById("selectedServiceLine");
-const flowSteps=[...document.querySelectorAll("[data-flow-step]")];
-let selectedServiceValue="";
-
-function openBookingDialog(name){
-  const opener=document.activeElement;
-  const safeName=barberContacts[name]?name:"Qualquer barbeiro";
-  bookingBarber.value=safeName;
-  bookingService.value=selectedServiceValue;
-  syncSelectedBarber(safeName);
-  setBookingDateBounds();
-  populateBookingTimes();
-  setFlowStage("reserve");
-  bookingDialog.classList.add("open");
-  bookingDialog.setAttribute("aria-hidden","false");
-  document.documentElement.classList.add("booking-open");
-  const bookingPanel=bookingDialog.querySelector(".booking-dialog");
-  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    gsap.fromTo(bookingPanel,{scale:.965,y:14},{scale:1,y:0,duration:.34,ease:"back.out(1.35)"});
-    gsap.fromTo(bookingPanel.querySelectorAll(".signal,label,#bookingSubmit"),{x:-10,opacity:0},{x:0,opacity:1,duration:.3,stagger:.045,ease:"power2.out"});
-  }
-  setTimeout(()=>{
-    if(bookingDialog.classList.contains("open")&&document.activeElement===opener){
-      bookingBarber.focus({preventScroll:true});
-    }
-  },80);
-}
-function setFlowStage(stage){
-  const order=["service","barber","reserve"];
-  const activeIndex=order.indexOf(stage);
-  flowSteps.forEach(step=>{
-    const idx=order.indexOf(step.dataset.flowStep);
-    step.classList.toggle("active",idx===activeIndex);
-    step.classList.toggle("done",idx<activeIndex);
-  });
-}
-
-function selectService(value,scrollToBarber=true){
-  if(!value)return;
-  selectedServiceValue=value;
-  bookingService.value=value;
-  serviceChoices.forEach(card=>{
-    const active=card.dataset.service===value;
-    card.classList.toggle("selected",active);
-    card.setAttribute("aria-pressed",String(active));
-  });
-  selectedServiceLine.textContent="✓ "+value.toUpperCase();
-  selectedServiceLine.classList.add("ready");
-  setFlowStage("barber");
-  if(scrollToBarber){
-    const chosen=serviceChoices.find(card=>card.dataset.service===value);
-    if(chosen&&!reduceMotion)gsap.fromTo(chosen,{scale:.97},{scale:1,duration:.38,ease:"back.out(1.8)"});
-    setTimeout(()=>document.getElementById("marcar").scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"}),170);
-  }
-}
-
-serviceChoices.forEach(card=>{
-  card.addEventListener("click",()=>selectService(card.dataset.service));
-  card.addEventListener("keydown",e=>{
-    if(e.key==="Enter"||e.key===" "){e.preventDefault();selectService(card.dataset.service)}
-  });
-});
-
-bookingService.addEventListener("change",()=>{
-  if(bookingService.value)selectService(bookingService.value,false);
-});
-
-document.querySelectorAll(".start-booking").forEach(btn=>btn.addEventListener("click",()=>{
-  const firstService=document.querySelector(".service-choice");
-  (firstService||document.getElementById("precos")).scrollIntoView({
-    behavior:reduceMotion?"auto":"smooth",
-    block:"center",
-    inline:"nearest"
-  });
-  setFlowStage("service");
-  if(firstService&&!reduceMotion){
-    gsap.fromTo(firstService,{scale:.985},{scale:1,duration:.38,ease:"back.out(1.5)"});
-  }
-}));
-
-document.querySelectorAll(".book").forEach(btn=>btn.addEventListener("click",()=>{
-  if(!selectedServiceValue){
-    document.getElementById("precos").scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});
-    setFlowStage("service");
-    const grid=document.querySelector(".price-grid");
-    if(grid&&!reduceMotion)gsap.fromTo(grid,{x:-5},{x:0,duration:.42,ease:"elastic.out(1,.35)"});
-    return;
-  }
-  const name=btn.dataset.barber||"";
-  openBookingDialog(name);
-}));
-
-function markBookingError(el){
-  el.classList.add("field-error");
-  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    gsap.fromTo(el,{x:-5},{x:0,duration:.32,ease:"elastic.out(1,.35)"});
-  }
-  el.focus();
-}
-
-[bookingBarber,bookingName,bookingPhone,bookingService,bookingDate,bookingTime,bookingTerms].forEach(el=>{
-  el.addEventListener("input",()=>el.classList.remove("field-error"));
-  el.addEventListener("change",()=>el.classList.remove("field-error"));
-});
-
-bookingSubmit.addEventListener("click",()=>{
-  const barber=bookingBarber.value;
-  const name=bookingName.value.trim();
-  const phone=bookingPhone.value.trim();
-  const service=bookingService.value;
-  const preferredDate=bookingDate.value;
-  const preferredTime=bookingTime.value;
-
-  if(!barber){markBookingError(bookingBarber);return}
-  bookingDate.setCustomValidity(bookingDateConflict());
-  if(!bookingDate.validity.valid){
-    bookingDate.setAttribute("aria-invalid","true");
-    bookingDateError.textContent=bookingDate.validationMessage;
-    markBookingError(bookingDate);
-    return;
-  }
-  if(!name){markBookingError(bookingName);return}
-  if(!phone){markBookingError(bookingPhone);return}
-  if(!service){markBookingError(bookingService);return}
-  if(!bookingTerms.checked){markBookingError(bookingTerms);return}
-
-  const barberPhone=(barberContacts[barber]||"").replace(/\D/g,"");
-  if(!barberPhone)return;
-
-  const message=[
-    "Olá "+barber+", quero marcar na Pente House.",
-    "",
-    "Nome: "+name,
-    "Telemóvel: "+phone,
-    "Serviço: "+service,
-    ...(preferredDate?["Data preferida: "+preferredDate]:[]),
-    ...(preferredTime?["Hora preferida: "+preferredTime]:[]),
-    "",
-    "Confirmem, por favor, se existe disponibilidade para este pedido.",
-    "Pago na barbearia.",
-    "Li e aceito as condições da marcação. Nas marcações de tarde, aviso até 6 horas antes para cancelar ou reagendar. Nas marcações de manhã, aviso até às 20h00 do dia anterior."
-  ].join("\n");
-
-  const url="https://wa.me/"+barberPhone+"?text="+encodeURIComponent(message);
-  bookingSubmit.disabled=true;
-  const previousLabel=bookingSubmit.innerHTML;
-  bookingSubmit.innerHTML='A ABRIR WHATSAPP <span>›</span>';
-  setTimeout(()=>{
-    bookingSubmit.disabled=false;
-    bookingSubmit.innerHTML=previousLabel;
-  },1800);
-  window.location.href=url;
-});
-
-function closeBooking(){
-  bookingDialog.classList.remove("open");
-  bookingDialog.setAttribute("aria-hidden","true");
-  document.documentElement.classList.remove("booking-open");
-}
-document.querySelector('[data-close="booking"]').addEventListener("click",closeBooking);
-bookingDialog.addEventListener("click",e=>{if(e.target===bookingDialog)closeBooking()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&bookingDialog.classList.contains("open"))closeBooking()});
-
 
 function lisbonBusinessState(){
   try{
@@ -628,8 +387,7 @@ function startHeroTitleCycle(){
   },2400);
 }
 const heroFeatureItems=[...document.querySelectorAll(".hero-features .feature")];
-const barberCards=[...document.querySelectorAll(".barber")];
-let heroFeatureIndex=0,barberIndex=0;
+let heroFeatureIndex=0;
 function rotateArcadeFocus(items,index){
   items.forEach((el,i)=>el.classList.toggle("arcade-focus",i===index));
 }
@@ -638,18 +396,13 @@ if(!reduceMotion){
     rotateArcadeFocus(heroFeatureItems,heroFeatureIndex);
     setInterval(()=>{heroFeatureIndex=(heroFeatureIndex+1)%heroFeatureItems.length;rotateArcadeFocus(heroFeatureItems,heroFeatureIndex)},1450);
   }
-  if(barberCards.length){
-    rotateArcadeFocus(barberCards,barberIndex);
-    setInterval(()=>{barberIndex=(barberIndex+1)%barberCards.length;rotateArcadeFocus(barberCards,barberIndex)},1900);
-  }
 }
 
-gsap.registerPlugin(ScrollTrigger);
+if(!reduceMotion)gsap.registerPlugin(ScrollTrigger);
 // First-entry scroll reveals are handled by progressive-media.js.
 
 if(!reduceMotion){
   const motionGroups=[
-    [...document.querySelectorAll(".price-item")],
     [...document.querySelectorAll(".gallery-card")],
     [...document.querySelectorAll(".local-card")]
   ].filter(group=>group.length);
@@ -692,12 +445,14 @@ function galleryStep(){
   }
 }
 function startGalleryAuto(){
-  if(reduceMotion||!galleryVisible||document.hidden||galleryAutoTimer)return;
+  if(reduceMotion||!galleryVisible||document.hidden||galleryAutoTimer||track.matches(":focus-within"))return;
   galleryAutoTimer=setInterval(galleryStep,3900);
 }
 function stopGalleryAuto(){
   if(galleryAutoTimer){clearInterval(galleryAutoTimer);galleryAutoTimer=null}
 }
+track.addEventListener("focusin",stopGalleryAuto);
+track.addEventListener("focusout",startGalleryAuto);
 window.PentehouseProgressive.watchVisibility(track,inView=>{
   galleryVisible=inView;
   if(inView)startGalleryAuto();else stopGalleryAuto();

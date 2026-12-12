@@ -1,0 +1,267 @@
+// Shared by the two home pages. The booking stays in this tab until the visitor sends it.
+(() => {
+  "use strict";
+  const english=document.documentElement.lang==="en";
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const bookingDialog=document.getElementById("bookingDialog"),
+    selected=document.getElementById("selectedBarber"),
+    selectedPhone=document.getElementById("selectedPhone"),
+    bookingBarber=document.getElementById("bookingBarber"),
+    bookingName=document.getElementById("bookingName"),
+    bookingPhone=document.getElementById("bookingPhone"),
+    bookingService=document.getElementById("bookingService"),
+    bookingDate=document.getElementById("bookingDate"),
+    bookingDateError=document.getElementById("bookingDateError"),
+    bookingTime=document.getElementById("bookingTime"),
+    bookingTerms=document.getElementById("bookingTerms"),
+    bookingSubmit=document.getElementById("bookingSubmit");
+
+  const barberButtons=[...document.querySelectorAll(".book")];
+  const barberContacts=new Map(barberButtons.map(button=>[button.dataset.barber,button.dataset.phone]));
+  const serviceChoices=[...document.querySelectorAll(".service-choice")];
+  const serviceHint=document.getElementById("serviceHint");
+  const initialHint=serviceHint.textContent;
+  const selectedServiceLine=document.getElementById("selectedServiceLine");
+  const panel=bookingDialog.querySelector(".booking-dialog");
+  const closeButton=bookingDialog.querySelector('[data-close="booking"]');
+  let pendingBarber="";
+  let opener=null;
+
+  function syncBarber(){
+    const name=bookingBarber.value;
+    const phone=barberContacts.get(name);
+    selected.textContent=name||(english?"Choose":"Escolher");
+    selectedPhone.textContent=phone||"";
+    selectedPhone.hidden=!phone;
+    if(phone)selectedPhone.href="tel:+"+phone.replace(/\D/g,"");
+    else selectedPhone.removeAttribute("href");
+    populateBookingTimes();
+  }
+  bookingBarber.addEventListener("change",syncBarber);
+
+  function lisbonDateISO(offsetDays=0){
+    const now=new Date(Date.now()+offsetDays*86400000);
+    const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+    const get=t=>parts.find(p=>p.type===t)?.value||"";
+    return get("year")+"-"+get("month")+"-"+get("day");
+  }
+  function setBookingDateBounds(){
+    bookingDate.min=lisbonDateISO(0);
+    bookingDate.max=lisbonDateISO(180);
+  }
+  function bookingDateConflict(){
+    if(!bookingDate.value)return "";
+    if(bookingDate.validity.rangeUnderflow||bookingDate.validity.rangeOverflow)
+      return english?"Choose a date between today and 180 days from today.":"Escolhe uma data até 180 dias a contar de hoje.";
+    const day=new Date(bookingDate.value+"T12:00:00").getDay();
+    if(day===0)return english?"The shop is closed on Sundays. Choose a different date.":"A barbearia está fechada ao domingo. Escolhe outra data.";
+    if(day===2&&bookingBarber.value==="Grenha")
+      return english?"Grenha is off on Tuesdays. Choose a different date or barber.":"O Grenha está de folga à terça-feira. Escolhe outra data ou outro barbeiro.";
+    return "";
+  }
+  function populateBookingTimes(){
+    const conflict=bookingDateConflict();
+    bookingDate.setCustomValidity(conflict);
+    bookingDate.setAttribute("aria-invalid",String(!!conflict));
+    bookingDate.classList.toggle("field-error",!!conflict);
+    bookingDateError.textContent=conflict;
+    const current=bookingTime.value;
+    bookingTime.options.length=1;
+    if(!bookingDate.value||!bookingDate.validity.valid)return;
+    const day=new Date(bookingDate.value+"T12:00:00").getDay();
+    const close=day===6?18:20;
+    for(let h=10;h<close;h++){
+      for(const m of [0,30]){
+        const value=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
+        bookingTime.insertAdjacentHTML("beforeend",'<option value="'+value+'">'+value+'</option>');
+      }
+    }
+    if([...bookingTime.options].some(o=>o.value===current))bookingTime.value=current;
+  }
+  bookingDate.addEventListener("change",populateBookingTimes);
+
+  // Late font swaps and the intro can move anchors underneath the fixed header.
+  // Correct only a nearby landing point, never a visitor’s subsequent scroll.
+  let settling;
+  function alignAfterLayout(target){
+    settling?.abort();
+    const controller=new AbortController();
+    settling=controller;
+    const signal=controller.signal;
+    const cancel=()=>controller.abort();
+    for(const type of ["pointerdown","wheel","touchstart","keydown"]){
+      window.addEventListener(type,cancel,{once:true,passive:true,signal});
+    }
+    function align(){
+      if(signal.aborted||bookingDialog.open)return;
+      const top=target.getBoundingClientRect().top;
+      const header=document.querySelector(".topbar").getBoundingClientRect().bottom;
+      if(top<header+2&&top>-125){
+        target.scrollIntoView({block:"start",behavior:"instant"});
+      }
+    }
+    document.addEventListener("scrollend",align,{once:true,signal});
+    document.fonts.ready.then(align);
+    window.setTimeout(align,1050);
+    window.setTimeout(cancel,2400);
+  }
+  document.addEventListener("pentehouse:ready",()=>{
+    const target=document.getElementById(location.hash.slice(1));
+    if(target?.matches("main section[id], #grenha"))alignAfterLayout(target);
+  },{once:true});
+  function goToStep(id){
+    const step=document.getElementById(id);
+    step.focus({preventScroll:true});
+    step.scrollIntoView({behavior:reduced.matches?"instant":"smooth",block:"start"});
+    alignAfterLayout(step);
+  }
+
+  function syncService(){
+    const value=bookingService.value;
+    for(const card of serviceChoices){
+      const active=card.dataset.service===value;
+      card.classList.toggle("selected",active);
+      card.setAttribute("aria-pressed",String(active));
+    }
+    selectedServiceLine.textContent=value;
+    selectedServiceLine.hidden=!value;
+  }
+  bookingService.addEventListener("change",syncService);
+
+  function openBooking(trigger){
+    opener=trigger;
+    pendingBarber="";
+    serviceHint.textContent=initialHint;
+    setBookingDateBounds();
+    syncBarber();
+    bookingDialog.showModal();
+    document.documentElement.classList.add("booking-open");
+    panel.scrollTop=0;
+    closeButton.focus({preventScroll:true});
+  }
+
+  for(const button of barberButtons){
+    button.addEventListener("click",()=>{
+      bookingBarber.value=button.dataset.barber;
+      if(bookingService.value){
+        openBooking(button);
+        return;
+      }
+      pendingBarber=bookingBarber.value;
+      serviceHint.textContent=pendingBarber+(english?" · Choose a service to continue.":" · Escolhe um serviço para continuar.");
+      goToStep("precos");
+    });
+  }
+
+  for(const card of serviceChoices){
+    card.addEventListener("click",()=>{
+      bookingService.value=card.dataset.service;
+      syncService();
+      if(pendingBarber){
+        bookingBarber.value=pendingBarber;
+        openBooking(card);
+      }else{
+        goToStep("marcar");
+      }
+    });
+  }
+  document.querySelector(".start-booking").addEventListener("click",()=>goToStep("precos"));
+
+  closeButton.addEventListener("click",()=>bookingDialog.close());
+  bookingDialog.addEventListener("click",event=>{
+    if(event.target===bookingDialog)bookingDialog.close();
+  });
+  bookingDialog.addEventListener("close",()=>{
+    document.documentElement.classList.remove("booking-open");
+    opener?.focus({preventScroll:true});
+    opener=null;
+  });
+  // Native modality makes the page inert. Keep Tab inside the form even at the browser chrome boundary.
+  bookingDialog.addEventListener("keydown",event=>{
+    if(event.key!=="Tab")return;
+    const last=bookingSubmit.disabled?bookingTerms:bookingSubmit;
+    if(event.shiftKey&&document.activeElement===closeButton){
+      event.preventDefault();
+      last.focus();
+    }else if(!event.shiftKey&&document.activeElement===last){
+      event.preventDefault();
+      closeButton.focus();
+    }
+  });
+
+  function markBookingError(el){
+    el.classList.add("field-error");
+    el.setAttribute("aria-invalid","true");
+    el.focus();
+    el.reportValidity();
+  }
+  for(const field of [bookingBarber,bookingName,bookingPhone,bookingService,bookingTerms]){
+    field.addEventListener("input",()=>{
+      field.classList.remove("field-error");
+      field.removeAttribute("aria-invalid");
+      field.setCustomValidity("");
+    });
+  }
+
+  bookingSubmit.addEventListener("click",()=>{
+    const barber=bookingBarber.value;
+    const name=bookingName.value.trim();
+    const phone=bookingPhone.value.trim();
+    const service=bookingService.value;
+    const preferredDate=bookingDate.value;
+    const preferredTime=bookingTime.value;
+
+    if(!barber){markBookingError(bookingBarber);return}
+    bookingDate.setCustomValidity(bookingDateConflict());
+    if(!bookingDate.validity.valid){
+      bookingDate.setAttribute("aria-invalid","true");
+      bookingDateError.textContent=bookingDate.validationMessage;
+      markBookingError(bookingDate);
+      return;
+    }
+    bookingName.setCustomValidity(name?"":english?"Enter your name.":"Indica o teu nome.");
+    bookingPhone.setCustomValidity(phone?"":english?"Enter your phone number.":"Indica o teu telemóvel.");
+    if(!name){markBookingError(bookingName);return}
+    if(!phone){markBookingError(bookingPhone);return}
+    if(!service){markBookingError(bookingService);return}
+    if(!bookingTerms.checked){markBookingError(bookingTerms);return}
+
+    const barberPhone=(barberContacts.get(barber)||"").replace(/\D/g,"");
+    if(!barberPhone)return;
+
+    const message=(english?[
+      "Hi "+barber+", I would like to book at Pente House.",
+      "",
+      "Name: "+name,
+      "Phone: "+phone,
+      "Service: "+service,
+      ...(preferredDate?["Preferred date: "+preferredDate]:[]),
+      ...(preferredTime?["Preferred time: "+preferredTime]:[]),
+      "",
+      "Please confirm availability for this request.",
+      "I will pay at the shop.",
+      "I have read and accept the booking conditions. Afternoon bookings can be cancelled or rescheduled up to 6 hours before. For morning bookings, I must notify you by 20:00 on the previous day."
+    ]:[
+      "Olá "+barber+", quero marcar na Pente House.",
+      "",
+      "Nome: "+name,
+      "Telemóvel: "+phone,
+      "Serviço: "+service,
+      ...(preferredDate?["Data preferida: "+preferredDate]:[]),
+      ...(preferredTime?["Hora preferida: "+preferredTime]:[]),
+      "",
+      "Confirmem, por favor, se existe disponibilidade para este pedido.",
+      "Pago na barbearia.",
+      "Li e aceito as condições da marcação. Nas marcações de tarde, aviso até 6 horas antes para cancelar ou reagendar. Nas marcações de manhã, aviso até às 20h00 do dia anterior."
+    ]).join("\n");
+    const url="https://wa.me/"+barberPhone+"?text="+encodeURIComponent(message);
+    bookingSubmit.disabled=true;
+    const previousLabel=bookingSubmit.innerHTML;
+    bookingSubmit.innerHTML=english?'OPENING WHATSAPP <span>›</span>':'A ABRIR WHATSAPP <span>›</span>';
+    setTimeout(()=>{
+      bookingSubmit.disabled=false;
+      bookingSubmit.innerHTML=previousLabel;
+    },1800);
+    window.location.href=url;
+  });
+})();
