@@ -89,21 +89,23 @@
     settling=controller;
     const signal=controller.signal;
     const cancel=()=>controller.abort();
-    for(const type of ["pointerdown","wheel","touchstart","keydown"]){
+    for(const type of ["pointerdown","wheel","touchstart","keydown","hashchange"]){
       window.addEventListener(type,cancel,{once:true,passive:true,signal});
     }
     function align(){
       if(signal.aborted||bookingDialog.open)return;
       const top=target.getBoundingClientRect().top;
       const header=document.querySelector(".topbar").getBoundingClientRect().bottom;
-      if(top<header+2&&top>-125){
+      if(top<header+2&&top>-target.offsetHeight){
         target.scrollIntoView({block:"start",behavior:"instant"});
       }
     }
+    // A cold font request can finish long after the intro. Stop only on user input
+    // or a new navigation.
     document.addEventListener("scrollend",align,{once:true,signal});
+    document.fonts.addEventListener("loadingdone",align,{signal});
     document.fonts.ready.then(align);
-    window.setTimeout(align,1050);
-    window.setTimeout(cancel,2400);
+    requestAnimationFrame(align);
   }
   document.addEventListener("pentehouse:ready",()=>{
     const target=document.getElementById(location.hash.slice(1));
