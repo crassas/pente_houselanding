@@ -22,6 +22,8 @@
   const serviceHint=document.getElementById("serviceHint");
   const initialHint=serviceHint.textContent;
   const selectedServiceLine=document.getElementById("selectedServiceLine");
+  const servicePlaceholder=selectedServiceLine.textContent;
+  const steps=[...document.querySelectorAll("[data-flow-step]")];
   const panel=bookingDialog.querySelector(".booking-dialog");
   const closeButton=bookingDialog.querySelector('[data-close="booking"]');
   let pendingBarber="";
@@ -114,9 +116,36 @@
   function goToStep(id){
     const step=document.getElementById(id);
     step.focus({preventScroll:true});
-    step.scrollIntoView({behavior:reduced.matches?"instant":"smooth",block:"start"});
+    const behavior=reduced.matches?"instant":"smooth";
+    const cards=step.querySelector(".barbers");
+    if(cards && matchMedia("(max-width:760px)").matches){
+      // On short screens keep the choice buttons above the fixed booking bar.
+      const bottom=document.querySelector(".mobile-booking-sticky").getBoundingClientRect().top;
+      const inset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      const topLimit=cards.getBoundingClientRect().bottom-(bottom-inset);
+      if(step.getBoundingClientRect().top<topLimit){
+        if(selectedServiceLine.getBoundingClientRect().top>=topLimit){
+          selectedServiceLine.scrollIntoView({behavior,block:"start"});
+        }else{
+          cards.scrollIntoView({behavior,block:"end"});
+        }
+        return;
+      }
+    }
+    step.scrollIntoView({behavior,block:"start"});
     alignAfterLayout(step);
   }
+
+  function showStep(stage){
+    const active=steps.findIndex(step=>step.dataset.flowStep===stage);
+    steps.forEach((step,i)=>{
+      step.classList.toggle("active",i===active);
+      step.classList.toggle("done",i<active);
+      if(i===active)step.setAttribute("aria-current","step");
+      else step.removeAttribute("aria-current");
+    });
+  }
+  showStep("service");
 
   function syncService(){
     const value=bookingService.value;
@@ -125,8 +154,9 @@
       card.classList.toggle("selected",active);
       card.setAttribute("aria-pressed",String(active));
     }
-    selectedServiceLine.textContent=value;
-    selectedServiceLine.hidden=!value;
+    selectedServiceLine.textContent=value?"✓ "+value.toUpperCase():servicePlaceholder;
+    selectedServiceLine.classList.toggle("ready",!!value);
+    showStep(bookingDialog.open?"reserve":value?"barber":"service");
   }
   bookingService.addEventListener("change",syncService);
 
@@ -136,6 +166,7 @@
     serviceHint.textContent=initialHint;
     setBookingDateBounds();
     syncBarber();
+    showStep("reserve");
     bookingDialog.showModal();
     document.documentElement.classList.add("booking-open");
     panel.scrollTop=0;
@@ -151,6 +182,7 @@
       }
       pendingBarber=bookingBarber.value;
       serviceHint.textContent=pendingBarber+(english?" · Choose a service to continue.":" · Escolhe um serviço para continuar.");
+      showStep("service");
       goToStep("precos");
     });
   }
@@ -159,6 +191,9 @@
     card.addEventListener("click",()=>{
       bookingService.value=card.dataset.service;
       syncService();
+      if(window.gsap&&!reduced.matches){
+        gsap.fromTo(card,{scale:.97},{scale:1,duration:.38,ease:"back.out(1.8)",clearProps:"transform"});
+      }
       if(pendingBarber){
         bookingBarber.value=pendingBarber;
         openBooking(card);
@@ -167,7 +202,10 @@
       }
     });
   }
-  document.querySelector(".start-booking").addEventListener("click",()=>goToStep("precos"));
+  document.querySelector(".start-booking").addEventListener("click",()=>{
+    showStep("service");
+    goToStep("precos");
+  });
 
   closeButton.addEventListener("click",()=>bookingDialog.close());
   bookingDialog.addEventListener("click",event=>{
@@ -175,6 +213,7 @@
   });
   bookingDialog.addEventListener("close",()=>{
     document.documentElement.classList.remove("booking-open");
+    showStep(bookingService.value?"barber":"service");
     opener?.focus({preventScroll:true});
     opener=null;
   });

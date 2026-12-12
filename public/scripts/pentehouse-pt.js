@@ -387,7 +387,8 @@ function startHeroTitleCycle(){
   },2400);
 }
 const heroFeatureItems=[...document.querySelectorAll(".hero-features .feature")];
-let heroFeatureIndex=0;
+const barberCards=[...document.querySelectorAll(".barber")];
+let heroFeatureIndex=0,barberIndex=0;
 function rotateArcadeFocus(items,index){
   items.forEach((el,i)=>el.classList.toggle("arcade-focus",i===index));
 }
@@ -396,6 +397,10 @@ if(!reduceMotion){
     rotateArcadeFocus(heroFeatureItems,heroFeatureIndex);
     setInterval(()=>{heroFeatureIndex=(heroFeatureIndex+1)%heroFeatureItems.length;rotateArcadeFocus(heroFeatureItems,heroFeatureIndex)},1450);
   }
+  if(barberCards.length){
+    rotateArcadeFocus(barberCards,barberIndex);
+    setInterval(()=>{barberIndex=(barberIndex+1)%barberCards.length;rotateArcadeFocus(barberCards,barberIndex)},1900);
+  }
 }
 
 if(!reduceMotion)gsap.registerPlugin(ScrollTrigger);
@@ -403,6 +408,7 @@ if(!reduceMotion)gsap.registerPlugin(ScrollTrigger);
 
 if(!reduceMotion){
   const motionGroups=[
+    [...document.querySelectorAll(".price-item")],
     [...document.querySelectorAll(".gallery-card")],
     [...document.querySelectorAll(".local-card")]
   ].filter(group=>group.length);

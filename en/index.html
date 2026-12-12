@@ -271,7 +271,7 @@
     <div class="top-actions">
       <a class="btn top-call" href="tel:+351916605673">☎ CALL</a>
       <a class="btn top-wa" href="https://wa.me/351916605673?text=Hello!%20I%20found%20your%20Pente%20House%20website.%20Do%20you%20have%20an%20opening%20for%20a%20haircut%20today%3F%20If%20not%2C%20when%20is%20your%20next%20available%20slot%3F%20Thank%20you." target="_blank" rel="noopener noreferrer">WHATSAPP</a>
-      <a class="btn top-cta" href="#precos">BOOK A CUT</a>
+      <a class="btn top-cta" href="#precos">▣ BOOK A CUT</a>
     </div>
     <button class="menu" id="menu" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">☰</button>
   </header>
@@ -285,13 +285,14 @@
       <h1 class="hero-sub">PENTEHOUSE BARBERSHOP · MARQUÊS — PORTO</h1>
       <p class="body"><b>Haircuts for €13.50.</b> We also do fades, Afro haircuts, kids’ cuts and beard trims.</p>
       <p class="stay">STAY CLEAN.</p>
-      <a class="btn light" href="#precos" style="margin-top:12px">BOOK MY CUT <span>›</span></a>
+      <span class="arcade-status" aria-label="Pente House in Marquês, Porto"><i aria-hidden="true"></i> MARQUÊS · PORTO · EST. 2018</span>
+      <a class="btn light" href="#precos" style="margin-top:12px">▣ BOOK MY CUT <span>›</span></a>
       <div class="instant-contact" aria-label="Contactar a Pente House pelo WhatsApp">
-        <div class="instant-contact-text"><b>NEED A CUT TODAY?</b><span>Ask the team if there’s a spot left.</span></div>
-        <a class="instant-contact-link" href="https://wa.me/351916605673?text=Hello!%20I%20found%20your%20Pente%20House%20website.%20Do%20you%20have%20an%20opening%20for%20a%20haircut%20today%3F%20If%20not%2C%20when%20is%20your%20next%20available%20slot%3F%20Thank%20you." target="_blank" rel="noopener noreferrer">ASK ON WHATSAPP ↗</a>
+        <div class="instant-contact-text"><b>NEED A HAIRCUT?</b><span>Ask the team about available slots on WhatsApp. No booking form needed.</span></div>
+        <a class="instant-contact-link" href="https://wa.me/351916605673?text=Hello!%20I%20found%20your%20Pente%20House%20website.%20Do%20you%20have%20an%20opening%20for%20a%20haircut%20today%3F%20If%20not%2C%20when%20is%20your%20next%20available%20slot%3F%20Thank%20you." target="_blank" rel="noopener noreferrer">ASK ABOUT AVAILABILITY ↗</a>
       </div>
       <div class="hero-conversion-bar" aria-label="Pente House hours and reviews">
-        <span class="hero-hours"><b>HOURS</b> Mon–Fri 10–20 · Sat 10–18 · Sun closed</span>
+        <span class="hero-hours"><b>HOURS</b> · Mon–Fri 10–20 · Sat 10–18 · Sun closed</span>
         <a class="hero-rating" href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer"><b>Google</b><span>See reviews ↗</span></a>
       </div>
     </div>
@@ -336,17 +337,22 @@
   <div class="shell">
     <div class="prices-head reveal">
       <div><p class="kicker">SERVICES · 01</p><h2 class="title">CHOOSE YOUR SERVICE</h2></div>
-      <p id="serviceHint" aria-live="polite">Choose a service, then pick your barber.</p>
+      <p id="serviceHint" aria-live="polite">Choose your service. Then choose your barber and send your booking request.</p>
+    </div>
+    <div class="booking-flow reveal" aria-label="Booking steps">
+      <span class="active" data-flow-step="service"><b>01</b> SERVICE</span><i></i>
+      <span data-flow-step="barber"><b>02</b> BARBER</span><i></i>
+      <span data-flow-step="reserve"><b>03</b> BOOK</span>
     </div>
     <div class="price-grid reveal" aria-label="Choose a service at Pente House">
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Haircut — 13,50 €" data-service-id="cabelo"><span class="price-copy">Haircut</span><b>13,50 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice popular" aria-pressed="false" data-service="Haircut + Beard — 16 €" data-service-id="cabelo-e-barba"><span class="price-copy">Haircut + Beard<small>Most booked</small></span><b>16 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Kids Haircut — 11 €" data-service-id="corte-crianca"><span class="price-copy">Kids Haircut</span><b>11 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Beard — 6 €" data-service-id="barba"><span class="price-copy">Beard</span><b>6 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Goatee + Moustache — 3 €" data-service-id="pera-e-bigode"><span class="price-copy">Goatee + Moustache</span><b>3 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Eyebrows — 2,50 €" data-service-id="sobrancelhas"><span class="price-copy">Eyebrows</span><b>2,50 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Hair Relaxing — 6 €" data-service-id="relaxamento-capilar"><span class="price-copy">Hair Relaxing</span><b>6 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Line-up — 5 €" data-service-id="contornos"><span class="price-copy">Line-up</span><b>5 €</b></button></h3>
+      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Haircut — 13,50 €" data-service-id="cabelo"><span class="price-icon" aria-hidden="true">✂</span><span class="price-copy"><strong>Haircut</strong><small>cut and finish</small></span><b>13,50 €</b></button></h3>
+      <h3><button type="button" class="price-item popular service-choice" aria-pressed="false" data-service="Haircut + Beard — 16 €" data-service-id="cabelo-e-barba"><span class="price-badge">MOST BOOKED</span><span class="price-icon" aria-hidden="true">✂+</span><span class="price-copy"><strong>Haircut + Beard</strong><small>full combo</small></span><b>16 €</b></button></h3>
+      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Kids Haircut — 11 €" data-service-id="corte-crianca"><span class="price-icon" aria-hidden="true">★</span><span class="price-copy"><strong>Kids Haircut</strong><small>kids service</small></span><b>11 €</b></button></h3>
+      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Beard — 6 €" data-service-id="barba"><span class="price-icon" aria-hidden="true">B</span><span class="price-copy"><strong>Beard</strong><small>beard and finish</small></span><b>6 €</b></button></h3>
+      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Goatee + Moustache — 3 €" data-service-id="pera-e-bigode"><span class="price-icon" aria-hidden="true">P</span><span class="price-copy"><strong>Goatee + Moustache</strong><small>shape and finish</small></span><b>3 €</b></button></h3>
+      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Eyebrows — 2,50 €" data-service-id="sobrancelhas"><span class="price-icon" aria-hidden="true">S</span><span class="price-copy"><strong>Eyebrows</strong><small>finish</small></span><b>2,50 €</b></button></h3>
+      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Hair Relaxing — 6 €" data-service-id="relaxamento-capilar"><span class="price-icon" aria-hidden="true">R</span><span class="price-copy"><strong>Hair Relaxing</strong><small>hair treatment</small></span><b>6 €</b></button></h3>
+      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Line-up — 5 €" data-service-id="contornos"><span class="price-icon" aria-hidden="true">C</span><span class="price-copy"><strong>Line-up</strong><small>line and finish</small></span><b>5 €</b></button></h3>
     </div>
   </div>
 </section>
@@ -434,19 +440,20 @@
 
 <section class="booking" id="marcar" tabindex="-1">
   <div class="booking-head shell reveal">
-    <div><p class="kicker">BOOK · 03</p><h2 class="title">CHOOSE YOUR BARBER</h2>
-      <p class="booking-direct">Send your request on WhatsApp. We’ll confirm the time by message. Pay at the shop.</p>
-      <p class="selected-service-line" id="selectedServiceLine" aria-live="polite" hidden></p>
+    <div><p class="kicker">BOOK · 03</p><h2 class="title">CHOOSE YOUR BARBER</h2><p class="booking-direct">Choose your service and barber. Your request is sent by WhatsApp, and Pentehouse confirms availability after receiving it.</p><p class="selected-service-line" id="selectedServiceLine" aria-live="polite">CHOOSE A SERVICE FIRST</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="See Pente House reviews on Google"><b>Google</b><span>See reviews ↗</span></a><span>MARQUÊS · SINCE 2018</span></div><p class="booking-policy-inline"><b>WITH A BOOKING:</b> you pay at the shop. <b>WALK-IN:</b> service depends on availability. Afternoon bookings: cancel or reschedule up to 6 hours before. Morning bookings: let us know by 20:00 the previous day.</p></div>
+    <div class="payment-rule">
+      <div><span class="pi">▣</span><span>REQUEST BY WHATSAPP<br><b>AVAILABILITY CONFIRMATION</b></span></div><i></i>
+      <div><span class="pi">▰</span><span>AT THE SHOP<br><b>PAY AT YOUR APPOINTMENT</b></span></div>
     </div>
   </div>
   <div class="any-barber-choice shell reveal">
-    <div><strong>ANY AVAILABLE BARBER</strong><span>Choose this if you have no preference.</span></div>
-    <button type="button" class="btn light book" data-barber="Any available barber" data-phone="+351 916 605 673">No preference <span aria-hidden="true">›</span></button>
+    <div><p class="kicker">NO PREFERENCE?</p><strong>ANY AVAILABLE BARBER</strong><span>Send the request on WhatsApp and we’ll confirm who is available.</span></div>
+    <button type="button" class="btn light book" data-barber="Any available barber" data-phone="+351 916 605 673">CHECK AVAILABILITY <span>›</span></button>
   </div>
   <div class="barbers shell reveal">
-    <article class="barber"><img class="profile-photo" src="/images/rascal-marcacao.webp" alt="Rascal" loading="lazy" decoding="async"><div><h3>RASCAL</h3><p>CEO and barber<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @rascal_na (opens in a new tab)">@rascal_na <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">Choose Rascal <span aria-hidden="true">›</span></button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/grenha-marcacao.webp" alt="Grenha" loading="lazy" decoding="async"><div><h3>GRENHA</h3><p>Off on Tuesdays<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @filip3grenha (opens in a new tab)">@filip3grenha <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">Choose Grenha <span aria-hidden="true">›</span></button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya" loading="lazy" decoding="async"><div><h3>BRUNO WAYA</h3><p>Barber<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @wayawaya_99 (opens in a new tab)">@wayawaya_99 <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">Choose Bruno Waya <span aria-hidden="true">›</span></button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/rascal-marcacao.webp" alt="Rascal" loading="lazy" decoding="async"><div><h3>RASCAL</h3><p>CEO · PENTE HOUSE BARBER<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram of Rascal (opens in a new tab)">Instagram · @rascal_na <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">CHOOSE RASCAL <span>›</span></button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/grenha-marcacao.webp" alt="Grenha" loading="lazy" decoding="async"><div><h3>GRENHA</h3><p>PENTE HOUSE BARBER · OFF ON TUESDAYS<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram of Grenha (opens in a new tab)">Instagram · @filip3grenha <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">CHOOSE GRENHA <span>›</span></button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya" loading="lazy" decoding="async"><div><h3>BRUNO WAYA</h3><p>PENTE HOUSE BARBER<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram of Bruno Waya (opens in a new tab)">Instagram · @wayawaya_99 <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">CHOOSE BRUNO WAYA <span>›</span></button></div></article>
   </div>
   <div class="review-bridge shell reveal">
     <span>How was your cut? Let us know on Google.</span>
@@ -527,7 +534,7 @@
 <section class="final" id="final">
   <div class="stripe left"></div><div class="stripe right"></div>
   <div class="final-grid shell reveal">
-    <div class="final-copy"><p class="kicker" style="margin-bottom:9px">STAY CLEAN</p><h2>READY FOR YOUR NEXT CUT?</h2><button type="button" class="btn red start-booking">BOOK NOW <span>›</span></button></div>
+    <div class="final-copy"><p class="kicker" style="margin-bottom:9px">STAY CLEAN</p><h2>READY FOR YOUR NEXT CUT?</h2><button type="button" class="btn red start-booking">▣ BOOK NOW <span>›</span></button></div>
     <div class="values">STYLE<br>TRUST<br>DISCIPLINE<br>ALWAYS</div>
   </div>
   <footer>
@@ -540,9 +547,9 @@
 
 <div class="mobile-booking-sticky" aria-label="Book a haircut at Pente House">
   <span><b>PENTE HOUSE</b><small>Mon–Fri 10–20 · Sat 10–18</small></span>
-  <a class="instant-whatsapp-sticky" href="https://wa.me/351916605673?text=Hello!%20I%20found%20your%20Pente%20House%20website.%20Do%20you%20have%20an%20opening%20for%20a%20haircut%20today%3F%20If%20not%2C%20when%20is%20your%20next%20available%20slot%3F%20Thank%20you." target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  <a class="instant-call-sticky" href="tel:+351916605673">Call</a>
-  <a href="#precos">Book a cut</a>
+  <a class="instant-whatsapp-sticky" href="https://wa.me/351916605673?text=Hello!%20I%20found%20your%20Pente%20House%20website.%20Do%20you%20have%20an%20opening%20for%20a%20haircut%20today%3F%20If%20not%2C%20when%20is%20your%20next%20available%20slot%3F%20Thank%20you." target="_blank" rel="noopener noreferrer">ASK ON WHATSAPP</a>
+  <a class="instant-call-sticky" href="tel:+351916605673">CALL</a>
+  <a href="#precos">BOOK A CUT</a>
 </div>
 
 <dialog class="gallery-dialog" id="galleryDialog">
@@ -561,8 +568,10 @@
 <dialog class="booking-overlay" id="bookingDialog" aria-labelledby="bookingTitle">
   <div class="booking-dialog">
     <button class="close" data-close="booking" autofocus type="button" aria-label="Close booking">×</button>
-    <p class="kicker">BOOK A TIME</p><h2 id="bookingTitle">REQUEST A BOOKING</h2>
+    <p class="kicker">BOOK A TIME</p><h2 id="bookingTitle">BOOK YOUR CUT</h2>
     <p>Barber: <b id="selectedBarber">Choose</b><br><a id="selectedPhone" class="selected-phone" href="#" hidden></a></p>
+    <div class="signal"><span aria-hidden="true" style="font-size:26px">▰</span><div><b>PAYMENT AT THE SHOP</b><span>You pay when you come in for your appointment.</span></div></div>
+    <div class="booking-policy-box"><b>Cancellation and rescheduling</b><br>Afternoon bookings: cancel or reschedule up to 6 hours before. Morning bookings: let us know by 20:00 the previous day. Walk-ins depend on availability.</div>
     <label>Barber
       <select id="bookingBarber" required>
         <option value="">Choose a barber</option>
@@ -594,9 +603,8 @@
     <p class="booking-date-error" id="bookingDateError" aria-live="polite"></p>
     <p class="booking-time-note">We’ll confirm the time on WhatsApp. Pay at the shop.</p>
     <p class="booking-time-note">Your details are used to prepare a message on this device. Pente House receives them when you send it on WhatsApp. <a href="/privacidade/" target="_blank" rel="noopener noreferrer" lang="pt-PT">Privacidade (PT)</a>.</p>
-    <div class="booking-policy-box"><b>Cancellation and rescheduling</b><br>Afternoon bookings: cancel or reschedule up to 6 hours before. Morning bookings: let us know by 20:00 the previous day. Walk-ins depend on availability.</div>
     <label class="terms-check"><input id="bookingTerms" type="checkbox" required><span>I have read and accept the booking and cancellation conditions.</span></label>
-    <button class="btn red" id="bookingSubmit" type="button">Continue to WhatsApp <span aria-hidden="true">›</span></button>
+    <button class="btn red" id="bookingSubmit" type="button">SEND BOOKING REQUEST ON WHATSAPP <span>›</span></button>
   </div>
 </dialog>
 
