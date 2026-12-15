@@ -7,11 +7,32 @@
    Depois do vídeo, o ambiente escuro do início continua atrás
    das secções seguintes. Módulo isolado e reversível. */
 
+/* Hero sem reserva/vagas: só o convite para entrar. Sem caixa
+   vazia nem espaço morto onde estava o cartão de vagas. */
+.hero{border-bottom-color:transparent}
+.hero-main{position:relative;z-index:2}
+.hero-features{position:relative;z-index:2;border-top-color:rgba(255,255,255,.04)}
+.hero::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:150px;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(7,8,9,.72) 68%,#070809);
+}
+.entrar-casa{cursor:pointer}
+html.entrar-a-correr{scroll-behavior:auto!important}
+@media (max-width:900px){
+  .hero-main{min-height:0;padding-bottom:38px}
+}
+
 .scroll-cadeira{
   --ph-progress:0;
   --ph-letras:0;
   position:relative;
   height:300svh;
+  margin-top:-1px;
   background:#070809;
 }
 .scroll-cadeira-palco{
@@ -59,6 +80,7 @@
   z-index:2;
   pointer-events:none;
   background:
+    linear-gradient(180deg,#070809,transparent 19svh),
     linear-gradient(180deg,rgba(10,28,56,.34),rgba(20,51,94,.14) 38%,rgba(7,8,9,.1) 62%,rgba(10,28,56,.36)),
     radial-gradient(120% 90% at 50% 42%,transparent 52%,rgba(7,8,9,.34));
 }
@@ -115,10 +137,41 @@
   }
   .scroll-cadeira-palco::after{
     background:
+      linear-gradient(180deg,#070809,transparent 19svh),
       linear-gradient(180deg,rgba(10,28,56,.46),rgba(20,51,94,.2) 38%,rgba(7,8,9,.14) 62%,rgba(10,28,56,.48)),
       radial-gradient(90% 90% at 50% 42%,transparent 40%,rgba(7,8,9,.5));
   }
   .scroll-cadeira-letras{top:12svh;font-size:clamp(72px,7.5vw,132px)}
+}
+
+/* Reserva e vagas logo depois da animação, antes da equipa:
+   é aqui que a pessoa decide, já dentro da casa. */
+.depois-cadeira{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:stretch;
+  gap:16px;
+  padding-top:30px;
+  padding-bottom:34px;
+  background:linear-gradient(180deg,#070809,rgba(7,9,11,.9));
+  outline:none;
+}
+.depois-cadeira>.btn{
+  flex:0 0 auto;
+  align-self:center;
+  min-height:52px;
+  padding:0 26px;
+  justify-content:center;
+}
+.depois-cadeira .instant-contact{
+  flex:1 1 auto;
+  max-width:none;
+  margin-top:0;
+}
+@media (max-width:900px){
+  .depois-cadeira{flex-direction:column;gap:14px;padding-top:24px;padding-bottom:28px}
+  .depois-cadeira>.btn{align-self:stretch;min-height:50px}
 }
 
 /* Ambiente escuro do início atrás das secções seguintes.

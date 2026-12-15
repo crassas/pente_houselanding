@@ -20,6 +20,72 @@
     seccao.style.setProperty("--ph-letras", t.toFixed(4));
   }
 
+  /* «Entrar na Pente House»: auto-scroll cinemático pela animação
+     até aos botões de reserva/vagas. Para ao primeiro toque,
+     scroll, roda ou tecla. À mão, o scrub continua igual. */
+  var entrar = document.querySelector("[data-entrar-casa]");
+  var depois = document.querySelector(".depois-cadeira");
+  var aEntrar = false;
+  var entrarRaf = 0;
+
+  function destinoEntrada() {
+    if (!depois) return seccao.offsetTop + seccao.offsetHeight - window.innerHeight;
+    return depois.getBoundingClientRect().top + window.scrollY - 76;
+  }
+
+  function pararEntrada() {
+    if (!aEntrar) return;
+    aEntrar = false;
+    cancelAnimationFrame(entrarRaf);
+    document.documentElement.classList.remove("entrar-a-correr");
+    window.removeEventListener("wheel", pararEntrada);
+    window.removeEventListener("touchstart", pararEntrada);
+    window.removeEventListener("touchmove", pararEntrada);
+    window.removeEventListener("pointerdown", pararEntrada);
+    window.removeEventListener("keydown", pararEntrada);
+  }
+
+  if (entrar) {
+    entrar.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (aEntrar) return;
+      var destino = destinoEntrada();
+      if (reduzido) {
+        window.scrollTo(0, destino);
+        if (depois) depois.focus({ preventScroll: true });
+        return;
+      }
+      var inicio = window.scrollY;
+      var distancia = destino - inicio;
+      if (Math.abs(distancia) < 4) return;
+      /* 7s desde o hero; se já estiver a meio, proporcional. */
+      var percurso = seccao.offsetHeight;
+      var duracao = Math.max(1800, Math.min(7000, 7000 * Math.abs(distancia) / Math.max(1, percurso)));
+      var t0 = null;
+      aEntrar = true;
+      document.documentElement.classList.add("entrar-a-correr");
+      window.addEventListener("wheel", pararEntrada, { passive: true });
+      window.addEventListener("touchstart", pararEntrada, { passive: true });
+      window.addEventListener("touchmove", pararEntrada, { passive: true });
+      window.addEventListener("pointerdown", pararEntrada, { passive: true });
+      window.addEventListener("keydown", pararEntrada);
+      function passoEntrada(agora) {
+        if (!aEntrar) return;
+        if (t0 === null) t0 = agora;
+        var t = Math.min(1, (agora - t0) / duracao);
+        var e = t * t * t * (t * (t * 6 - 15) + 10); // smootherstep
+        window.scrollTo(0, inicio + distancia * e);
+        if (t < 1) {
+          entrarRaf = requestAnimationFrame(passoEntrada);
+        } else {
+          pararEntrada();
+          if (depois) depois.focus({ preventScroll: true });
+        }
+      }
+      entrarRaf = requestAnimationFrame(passoEntrada);
+    });
+  }
+
   if (reduzido) {
     // Estado final parado: poster/último fotograma + letras visíveis.
     letras(1);
