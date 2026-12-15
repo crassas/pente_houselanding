@@ -15,7 +15,7 @@
   var seccao = document.querySelector(".scroll-cadeira");
   var frameBase = seccao && seccao.querySelector(".scroll-cadeira-frame");
   var tela = seccao && seccao.querySelector(".scroll-cadeira-tela");
-  var ctx = tela && tela.getContext ? tela.getContext("2d", { alpha: false }) : null;
+  var ctx = tela && tela.getContext ? tela.getContext("2d") : null;
   var letrasEl = seccao && seccao.querySelector(".scroll-cadeira-letras");
   var veuEl = seccao && seccao.querySelector(".scroll-cadeira-veu");
   var fundoEl = seccao && seccao.querySelector(".scroll-cadeira-fundo");
@@ -24,9 +24,9 @@
   var tetoEl = document.querySelector(".sala-teto-faixa");
   var grafitiEl = document.querySelector(".sala-grafiti");
   var vidroEl = document.querySelector(".vidro-ecra");
-  /* A faixa de cima surge quando a entrada na casa está a acabar
-     (antes dos serviços, senão a equipa aparecia sem cabeçalho). */
-  var servicos = document.querySelector("#sobre") || document.querySelector("#precos");
+  /* A faixa de cima surge quando se chega à animação da entrada
+     (depois dos quadrados do herói) e fica até ao fim. */
+  var servicos = seccao || document.querySelector("#precos");
 
   if (temCadeira) raiz.classList.add("scroll-cadeira-on");
 
@@ -86,7 +86,7 @@
       m.cadTopo = topoAbsoluto(seccao);
       m.cadPercurso = Math.max(1, seccao.offsetHeight - m.vh);
     }
-    m.servicosTopo = servicos ? topoAbsoluto(servicos) - m.vh * 0.35 : Infinity;
+    m.servicosTopo = servicos ? topoAbsoluto(servicos) - m.vh * 0.15 : Infinity;
     if (tela) {
       var dpr = Math.min(2, window.devicePixelRatio || 1);
       var tw = Math.round(tela.clientWidth * dpr), th = Math.round(tela.clientHeight * dpr);
@@ -141,6 +141,26 @@
     carregar();
   }
 
+  /* Arestas a fundir na sala, desenhadas na própria tela: uma máscara
+     CSS por cima de uma imagem que muda era refeita a cada fotograma. */
+  function desvanecer() {
+    var cw = tela.width, ch = tela.height, g;
+    ctx.globalCompositeOperation = "destination-out";
+    g = ctx.createLinearGradient(0, ch * 0.68, 0, ch);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.5, "rgba(0,0,0,.4)"); g.addColorStop(1, "rgba(0,0,0,1)");
+    ctx.fillStyle = g; ctx.fillRect(0, ch * 0.68, cw, ch * 0.32 + 1);
+    if (!mqTelemovel.matches) {
+      g = ctx.createLinearGradient(0, 0, 0, ch * 0.14);
+      g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch * 0.14);
+      g = ctx.createLinearGradient(0, 0, cw, 0);
+      g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(0.2, "rgba(0,0,0,0)");
+      g.addColorStop(0.8, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+
   /* object-fit: cover, à mão */
   function pintar(img, alpha) {
     var cw = tela.width, ch = tela.height;
@@ -166,10 +186,17 @@
     var chave = b + ":" + mistura.toFixed(2) + ":" + tela.width;
     if (chave === desenhado) return;
     desenhado = chave;
+    ctx.clearRect(0, 0, tela.width, tela.height);
     pintar(seq.imgs[b], 1);
     if (mistura > 0.004) pintar(seq.imgs[j], mistura);
     ctx.globalAlpha = 1;
-    if (!tela.classList.contains("pronta")) tela.classList.add("pronta");
+    desvanecer();
+    if (!tela.classList.contains("pronta")) {
+      tela.classList.add("pronta");
+      /* A capa estática e a foto de fundo deixam de se ver por baixo
+         do desvanecer (senão aparecia uma cadeira fantasma). */
+      frameBase.style.visibility = "hidden";
+    }
   }
 
   /* ---------- motor ---------- */

@@ -737,10 +737,17 @@ html.scroll-cadeira-on .final{
    -se na sala por baixo e a secção da equipa sobe por cima dela,
    enquanto a cadeira recua e escurece (o motor controla o recuo).
    ===================================================================== */
-.scroll-cadeira-palco{
+.scroll-cadeira-palco{background:transparent}
+/* Só as camadas paradas levam máscara (desenhada uma vez); a tela
+   dos fotogramas desvanece-se sozinha (ver desvanecer() no motor). */
+.scroll-cadeira-fundo,
+.scroll-cadeira-palco::after,
+.scroll-cadeira-veu{
   -webkit-mask-image:linear-gradient(180deg,#000 68%,rgba(0,0,0,.6) 84%,transparent);
   mask-image:linear-gradient(180deg,#000 68%,rgba(0,0,0,.6) 84%,transparent);
-  background:transparent;
+}
+@media (min-width:900px){
+  .scroll-cadeira-tela{-webkit-mask-image:none!important;mask-image:none!important}
 }
 .scroll-cadeira-palco-dentro{position:absolute;inset:0;will-change:transform,opacity;transform-origin:50% 40%}
 html.scroll-cadeira-on .about{
@@ -769,3 +776,10 @@ html.scroll-cadeira-on .about::before{
 }
 .proximo-casa,.proximo-casa *{animation:none!important}
 .proximo-casa .proximo-seta{width:34px!important;height:34px!important;font-size:17px!important}
+
+/* Sem faixa no início: o herói começa logo no topo, sem o espaço
+   vazio que estava reservado para ela. */
+html.scroll-cadeira-on body{padding-top:0!important}
+/* No telemóvel a tela ocupa o ecrã todo: a foto de fundo só faria
+   fantasma por baixo do desvanecer. */
+@media (max-width:899px){.scroll-cadeira-palco-dentro:has(.scroll-cadeira-tela.pronta) .scroll-cadeira-fundo{visibility:hidden}}
