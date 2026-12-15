@@ -1,23 +1,22 @@
 /* Scroll da cadeira — simulação (branch scroll-cadeira-simulacao)
-   Scrub contínuo e reversível: o progresso do scroll dentro da
-   secção conduz o currentTime do vídeo. No fim surge a pergunta
-   «Já escolheste?» (HTML, nunca dentro da imagem). Em telemóvel
-   serve o encode leve e o scrub é mais folgado para não travar. */
+   Entrar pelo caminho, a cadeira roda no sítio e surge
+   «Bem-vindo» em letras transparentes (HTML, nunca na imagem).
+   Desktop: scrub de vídeo. Telemóvel: sequência de 24
+   fotogramas WebP — o scrub de vídeo travava no aparelho dele.
+   Header escondido durante hero/animação; surge de cima
+   quando chega à secção dos serviços. */
 (function () {
   var seccao = document.querySelector(".scroll-cadeira");
   if (!seccao) return;
   var video = seccao.querySelector(".scroll-cadeira-video");
-  if (!video) return;
+  var frameBase = seccao.querySelector(".scroll-cadeira-frame");
+  var frameSeguinte = seccao.querySelector(".scroll-cadeira-frame-seguinte");
+  if (!video || !frameBase || !frameSeguinte) return;
 
   document.documentElement.classList.add("scroll-cadeira-on");
 
   var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var telemovel = window.matchMedia("(max-width: 899px)").matches;
-
-  /* Uma só fonte, escolhida pela largura: telemóvel descarrega
-     só o encode leve (540x960), desktop só o atual (720x1280). */
-  video.preload = telemovel ? "metadata" : "auto";
-  video.src = telemovel ? video.dataset.videoMobile : video.dataset.videoDesktop;
 
   function letras(progresso) {
     // Último terço: 0 aos 66% do percurso, 1 no fim.
@@ -27,10 +26,29 @@
     seccao.style.setProperty("--ph-letras", t.toFixed(4));
   }
 
+  function progresso() {
+    var r = seccao.getBoundingClientRect();
+    var percurso = r.height - window.innerHeight;
+    if (percurso <= 0) return 0;
+    return Math.min(1, Math.max(0, -r.top / percurso));
+  }
+
+  /* Header: surge de cima ao chegar aos serviços (#precos),
+     recolhe ao voltar acima deles. Sem saltos: é fixed e só
+     muda transform. Foco de teclado mostra-o via CSS. */
+  var servicos = document.querySelector("#precos");
+  function header() {
+    if (!servicos) return;
+    var chegou = servicos.getBoundingClientRect().top <= 96;
+    document.documentElement.classList.toggle("header-visivel", chegou);
+  }
+  window.addEventListener("scroll", header, { passive: true });
+  window.addEventListener("resize", header);
+  header();
+
   /* «PRÓXIMO»: auto-scroll cinemático pela animação até ao fim
-     dela, já a ver a equipa a seguir. Reserva/vagas ficam só
-     depois da equipa e da escolha do barbeiro. Para ao primeiro
-     toque, scroll, roda ou tecla. À mão, o scrub continua igual. */
+     dela, já a ver a equipa a seguir. Para ao primeiro toque,
+     scroll, roda ou tecla. À mão, o scrub continua igual. */
   var entrar = document.querySelector("[data-entrar-casa]");
   var depois = document.querySelector(".about");
   var aEntrar = false;
@@ -94,8 +112,93 @@
     });
   }
 
+  /* ---- Telemóvel: 24 fotogramas WebP, sem vídeo ---- */
+  if (telemovel) {
+    var TOTAL = 24;
+    var urls = [];
+    for (var n = 1; n <= TOTAL; n++) {
+      urls.push("/videos/frames-mobile/frame-" + (n < 10 ? "0" : "") + n + ".webp");
+    }
+    var carregados = new Array(TOTAL).fill(false);
+
+    if (reduzido) {
+      // Estado final parado: último fotograma + letras visíveis.
+      // Se ainda não tiver entrado, fica o poster (fallback).
+      letras(1);
+      var final = new Image();
+      final.onload = function () { frameBase.src = urls[TOTAL - 1]; };
+      final.src = urls[TOTAL - 1];
+      return;
+    }
+
+    /* Pré-carregar progressivamente, um a um, sem bloquear:
+       primeiro e último primeiro, depois a sequência. */
+    var fila = [0, TOTAL - 1];
+    for (var i = 1; i < TOTAL - 1; i++) fila.push(i);
+    (function carregar() {
+      if (!fila.length) return;
+      var idx = fila.shift();
+      var img = new Image();
+      img.decoding = "async";
+      img.onload = function () { carregados[idx] = true; carregar(); };
+      img.onerror = function () { carregar(); };
+      img.src = urls[idx];
+    })();
+
+    var pAtual = 0;
+    var baseAtual = -1;
+    var seguinteAtual = -1;
+    var aCorrerFrames = false;
+
+    function mostrar(p) {
+      var pos = p * (TOTAL - 1);
+      var i = Math.min(TOTAL - 2, Math.floor(pos));
+      var frac = Math.min(1, Math.max(0, pos - i));
+      if (p >= 1) { i = TOTAL - 1; frac = 0; }
+      if (carregados[i] && baseAtual !== i) {
+        frameBase.src = urls[i];
+        baseAtual = i;
+      }
+      var j = Math.min(TOTAL - 1, i + 1);
+      if (frac > 0 && carregados[j]) {
+        if (seguinteAtual !== j) {
+          frameSeguinte.src = urls[j];
+          seguinteAtual = j;
+        }
+        frameSeguinte.style.opacity = frac.toFixed(3);
+      } else {
+        frameSeguinte.style.opacity = "0";
+      }
+    }
+
+    function passoFrames() {
+      var p = progresso();
+      letras(p);
+      pAtual += (p - pAtual) * 0.18;
+      if (Math.abs(p - pAtual) < 0.001) pAtual = p;
+      mostrar(pAtual);
+      if (Math.abs(p - pAtual) > 0.001 || (p > 0 && p < 1)) {
+        requestAnimationFrame(passoFrames);
+      } else {
+        aCorrerFrames = false;
+      }
+    }
+
+    function acordarFrames() {
+      if (!aCorrerFrames) { aCorrerFrames = true; requestAnimationFrame(passoFrames); }
+    }
+
+    window.addEventListener("scroll", acordarFrames, { passive: true });
+    window.addEventListener("resize", acordarFrames);
+    acordarFrames();
+    return;
+  }
+
+  /* ---- Desktop: scrub de vídeo como estava ---- */
+  video.preload = "auto";
+  video.src = video.dataset.videoDesktop;
+
   if (reduzido) {
-    // Estado final parado: poster/último fotograma + letras visíveis.
     letras(1);
     video.addEventListener("loadedmetadata", function () {
       try { video.currentTime = Math.max(0, video.duration - 0.05); } catch (e) {}
@@ -103,38 +206,22 @@
     return;
   }
 
-  var alvo = 0;      // tempo pedido pelo scroll
-  var atual = 0;     // tempo aplicado (suavizado)
+  var alvo = 0;
+  var atual = 0;
   var aCorrer = false;
   var pronto = false;
-  var ultimoSeek = 0;
-  /* Telemóvel: menos seeks, limiar maior — não engasga. */
-  var suavidade = telemovel ? 0.16 : 0.22;
-  var limiar = telemovel ? 0.04 : 0.015;
-  var intervaloSeek = telemovel ? 50 : 0;
 
   video.addEventListener("loadedmetadata", function () { pronto = true; });
   video.addEventListener("error", function () { letras(1); }, true);
-
-  function progresso() {
-    var r = seccao.getBoundingClientRect();
-    var percurso = r.height - window.innerHeight;
-    if (percurso <= 0) return 0;
-    return Math.min(1, Math.max(0, -r.top / percurso));
-  }
 
   function passo() {
     var p = progresso();
     letras(p);
     if (pronto && video.duration) {
       alvo = p * Math.max(0, video.duration - 0.05);
-      atual += (alvo - atual) * suavidade;
+      atual += (alvo - atual) * 0.22;
       if (Math.abs(alvo - atual) < 0.01) atual = alvo;
-      var agoraSeek = performance.now();
-      if (!video.seeking &&
-          Math.abs(video.currentTime - atual) > limiar &&
-          agoraSeek - ultimoSeek >= intervaloSeek) {
-        ultimoSeek = agoraSeek;
+      if (!video.seeking && Math.abs(video.currentTime - atual) > 0.015) {
         try { video.currentTime = atual; } catch (e) {}
       }
     }

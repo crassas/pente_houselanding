@@ -1,6 +1,8 @@
 /* Scroll da cadeira — simulação (branch scroll-cadeira-simulacao)
    Entrar pelo caminho com as luzes acesas, a cadeira roda no sítio
-   para o cliente e surge a pergunta «Já escolheste?» por cima.
+   para o cliente e surge «Bem-vindo» em letras transparentes.
+   Em telemóvel a animação é sequência de fotogramas WebP (o
+   scrub de vídeo travava no aparelho dele); desktop mantém vídeo.
    Filtro azul-marinho do hero sobre o vídeo para misturar tudo:
    o vídeo nasce do background do site, sem caixa colada.
    As laterais do background fazem zoom lento com o progresso.
@@ -23,16 +25,42 @@
 }
 .entrar-casa{cursor:pointer}
 
+/* Header só surge de cima quando chega aos serviços: escondido
+   durante hero e animação, sem saltos de layout (é fixed).
+   Foco de teclado dentro do header torna-o sempre visível. */
+html.scroll-cadeira-on .topbar{
+  transform:translateY(-110%);
+  pointer-events:none;
+  transition:transform .45s cubic-bezier(.22,.8,.24,1);
+}
+html.scroll-cadeira-on.header-visivel .topbar,
+html.scroll-cadeira-on .topbar:focus-within{
+  transform:translateY(0);
+  pointer-events:auto;
+}
+@media (prefers-reduced-motion:reduce){
+  html.scroll-cadeira-on .topbar{transition:none}
+}
+
 /* Botão «PRÓXIMO» com presença premium da marca: pílula
    azul-marinho com relevo, seta centrada em círculo vermelho
    contido, toque confortável. Só este botão. */
-.proximo-casa{
-  display:inline-flex!important;
+/* Especificidade acima de .btn/.btn.light e de .hero-copy .btn:
+   sem isto o fundo branco da classe clara vencia e o texto
+   branco desaparecia sobre branco, numa pílula enorme. */
+.hero-copy .btn.proximo-casa{
+  display:inline-flex;
   align-items:center;
-  gap:14px;
-  min-height:58px;
+  justify-content:center;
+  width:fit-content;
+  min-width:0;
+  height:auto;
+  gap:12px;
+  min-height:52px;
   margin-top:14px;
-  padding:7px 8px 7px 26px;
+  padding:6px 7px 6px 22px;
+  font-size:11px;
+  font-weight:800;
   border:1px solid rgba(244,244,241,.28);
   border-radius:999px;
   background:linear-gradient(180deg,rgba(20,51,94,.92),rgba(10,28,56,.96) 55%,rgba(7,8,9,.97));
@@ -46,10 +74,10 @@
   -webkit-tap-highlight-color:transparent;
   transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
 }
-.proximo-casa .proximo-texto{line-height:1;transform:translateY(.5px)}
+.proximo-casa .proximo-texto{color:#f4f4f1;line-height:1;transform:translateY(.5px)}
 .proximo-casa .proximo-seta{
   flex:0 0 auto;
-  width:42px;height:42px;
+  width:38px;height:38px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -113,6 +141,24 @@ html.entrar-a-correr{scroll-behavior:auto!important}
   /* Grade leve em telemóvel: casa reconhecível, luzes acesas */
   filter:saturate(.78) contrast(1.03) brightness(.88);
 }
+/* Fotogramas WebP em telemóvel: duas camadas para cruzar um
+   fotograma no seguinte com o progresso, sem seeks de vídeo. */
+.scroll-cadeira-frame{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:none;
+  filter:saturate(.88) contrast(1.02) brightness(.92);
+}
+.scroll-cadeira-frame-seguinte{opacity:0}
+@media (max-width:899px){
+  .scroll-cadeira-video{display:none}
+  .scroll-cadeira-frame{display:block}
+}
 /* Filtro da cor do hero sobre o vídeo: azul-marinho da marca
    a misturar o vídeo com o background do site. */
 .scroll-cadeira-palco::after{
@@ -147,8 +193,11 @@ html.entrar-a-correr{scroll-behavior:auto!important}
   /* Texto normal e caloroso, contido: o hero já diz Pente House */
   font:800 clamp(34px,9vw,58px)/1.05 "Barlow Condensed",Arial,sans-serif;
   letter-spacing:.01em;
-  color:#f4f4f1;
-  text-shadow:0 10px 34px rgba(0,0,0,.55),0 2px 10px rgba(0,0,0,.45);
+  /* Letras transparentes tipo vidro: contorno claro e
+     preenchimento translúcido sobre a casa, legível sem tapar. */
+  color:rgba(244,244,241,.16);
+  -webkit-text-stroke:1.5px rgba(244,244,241,.88);
+  text-shadow:0 2px 18px rgba(7,8,9,.45),0 0 2px rgba(7,8,9,.35);
   opacity:var(--ph-letras);
   transform:translateY(calc((1 - var(--ph-letras)) * 26px));
   pointer-events:none;
