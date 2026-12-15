@@ -1,0 +1,101 @@
+/* Scroll da cadeira — simulação (branch scroll-cadeira-simulacao)
+   Entrar pelo caminho com as luzes acesas, a cadeira roda no sítio
+   para o cliente e as letras PENTE HOUSE surgem por cima.
+   Depois do vídeo, o ambiente escuro do início continua atrás
+   das secções seguintes. Módulo isolado e reversível. */
+
+.scroll-cadeira{
+  --ph-progress:0;
+  --ph-letras:0;
+  position:relative;
+  height:300svh;
+  background:#06080a;
+}
+.scroll-cadeira-palco{
+  position:sticky;
+  top:0;
+  height:100svh;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    linear-gradient(180deg,rgba(6,8,10,.55),rgba(6,8,10,.25) 40%,rgba(6,8,10,.72)),
+    url("/images/pentehouse-interior.webp") center/cover no-repeat,
+    #06080a;
+}
+.scroll-cadeira-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+/* Véu só o suficiente para as letras se lerem no último terço */
+.scroll-cadeira-veu{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,8,10,.42),transparent 34%,transparent 58%,rgba(6,8,10,.5));
+  opacity:var(--ph-letras);
+}
+.scroll-cadeira-letras{
+  position:absolute;
+  z-index:2;
+  left:0;
+  right:0;
+  top:16svh;
+  margin:0;
+  text-align:center;
+  font:900 clamp(54px,15vw,120px)/.86 "Barlow Condensed",Arial,sans-serif;
+  letter-spacing:.015em;
+  color:#f4f4f1;
+  text-shadow:0 10px 34px rgba(0,0,0,.55),0 2px 10px rgba(0,0,0,.45);
+  opacity:var(--ph-letras);
+  transform:translateY(calc((1 - var(--ph-letras)) * 26px));
+  pointer-events:none;
+}
+.scroll-cadeira-letras span{display:block}
+
+/* Desktop recomposto: vídeo vertical centrado, ambiente à volta */
+@media (min-width:900px){
+  .scroll-cadeira{height:280vh}
+  .scroll-cadeira-video{
+    left:50%;
+    right:auto;
+    width:min(56.25svh,520px);
+    transform:translateX(-50%);
+    box-shadow:0 0 90px rgba(0,0,0,.65);
+  }
+  .scroll-cadeira-letras{top:12svh;font-size:clamp(72px,7.5vw,132px)}
+}
+
+/* Ambiente escuro do início atrás das secções seguintes.
+   Só com JS ativo (classe posta pelo módulo), véu forte p/ leitura. */
+html.scroll-cadeira-on body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(180deg,rgba(6,8,10,.9),rgba(6,8,10,.94) 55%,rgba(6,8,10,.97)),
+    url("/images/pentehouse-interior.webp") center/cover no-repeat;
+}
+html.scroll-cadeira-on .about,
+html.scroll-cadeira-on .prices,
+html.scroll-cadeira-on .gallery,
+html.scroll-cadeira-on .booking,
+html.scroll-cadeira-on .local-info,
+html.scroll-cadeira-on .local-faq,
+html.scroll-cadeira-on .final{
+  background:linear-gradient(180deg,rgba(7,9,11,.86),rgba(7,9,11,.93));
+}
+
+/* Sem movimento: estado final parado, sem scrub forçado */
+@media (prefers-reduced-motion:reduce){
+  .scroll-cadeira{height:100svh}
+  .scroll-cadeira-palco{position:relative}
+  .scroll-cadeira-letras{opacity:1;transform:none}
+  .scroll-cadeira-veu{opacity:1}
+}
