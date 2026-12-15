@@ -1,7 +1,8 @@
 /* Scroll da cadeira — simulação (branch scroll-cadeira-simulacao)
    Scrub contínuo e reversível: o progresso do scroll dentro da
-   secção conduz o currentTime do vídeo. As letras PENTE HOUSE
-   (HTML, nunca dentro da imagem) surgem no último terço. */
+   secção conduz o currentTime do vídeo. No fim surge a pergunta
+   «Já escolheste?» (HTML, nunca dentro da imagem). Em telemóvel
+   serve o encode leve e o scrub é mais folgado para não travar. */
 (function () {
   var seccao = document.querySelector(".scroll-cadeira");
   if (!seccao) return;
@@ -11,6 +12,12 @@
   document.documentElement.classList.add("scroll-cadeira-on");
 
   var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var telemovel = window.matchMedia("(max-width: 899px)").matches;
+
+  /* Uma só fonte, escolhida pela largura: telemóvel descarrega
+     só o encode leve (540x960), desktop só o atual (720x1280). */
+  video.preload = telemovel ? "metadata" : "auto";
+  video.src = telemovel ? video.dataset.videoMobile : video.dataset.videoDesktop;
 
   function letras(progresso) {
     // Último terço: 0 aos 66% do percurso, 1 no fim.
@@ -20,11 +27,12 @@
     seccao.style.setProperty("--ph-letras", t.toFixed(4));
   }
 
-  /* «Entrar na Pente House»: auto-scroll cinemático pela animação
-     até aos botões de reserva/vagas. Para ao primeiro toque,
-     scroll, roda ou tecla. À mão, o scrub continua igual. */
+  /* «PRÓXIMO»: auto-scroll cinemático pela animação até ao fim
+     dela, já a ver a equipa a seguir. Reserva/vagas ficam só
+     depois da equipa e da escolha do barbeiro. Para ao primeiro
+     toque, scroll, roda ou tecla. À mão, o scrub continua igual. */
   var entrar = document.querySelector("[data-entrar-casa]");
-  var depois = document.querySelector(".depois-cadeira");
+  var depois = document.querySelector(".about");
   var aEntrar = false;
   var entrarRaf = 0;
 
@@ -99,6 +107,11 @@
   var atual = 0;     // tempo aplicado (suavizado)
   var aCorrer = false;
   var pronto = false;
+  var ultimoSeek = 0;
+  /* Telemóvel: menos seeks, limiar maior — não engasga. */
+  var suavidade = telemovel ? 0.16 : 0.22;
+  var limiar = telemovel ? 0.04 : 0.015;
+  var intervaloSeek = telemovel ? 50 : 0;
 
   video.addEventListener("loadedmetadata", function () { pronto = true; });
   video.addEventListener("error", function () { letras(1); }, true);
@@ -115,9 +128,13 @@
     letras(p);
     if (pronto && video.duration) {
       alvo = p * Math.max(0, video.duration - 0.05);
-      atual += (alvo - atual) * 0.22;
+      atual += (alvo - atual) * suavidade;
       if (Math.abs(alvo - atual) < 0.01) atual = alvo;
-      if (Math.abs(video.currentTime - atual) > 0.015) {
+      var agoraSeek = performance.now();
+      if (!video.seeking &&
+          Math.abs(video.currentTime - atual) > limiar &&
+          agoraSeek - ultimoSeek >= intervaloSeek) {
+        ultimoSeek = agoraSeek;
         try { video.currentTime = atual; } catch (e) {}
       }
     }
