@@ -12,7 +12,7 @@ for(const page of ["index.html","en/index.html"]){
   assert.equal(videos.filter(tag=>tag.includes("data-progressive-preview")).length,4);
   assert.ok(videos.every(tag=>!/<source\s+src=/.test(tag)&&!/<video\b[^>]*\bautoplay\b/.test(tag)));
   assert.ok(videos.every(tag=>tag.includes('preload="none"')));
-  assert.ok(html.indexOf('/scripts/progressive-media.js')<html.indexOf(page==="index.html"?'/scripts/pentehouse-pt.js':'/scripts/pentehouse-en.js'));
+  assert.ok(html.indexOf('/scripts/progressive-media.js')<html.indexOf('/scripts/pentehouse.js'));
 }
 
 function harness({reduced=false,saveData=false}={}){
