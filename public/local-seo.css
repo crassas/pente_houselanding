@@ -14,3 +14,6 @@
 @media(prefers-reduced-motion:no-preference){.hero-copy{animation:fadeUp .65s ease both}.fact,.local-link{animation:fadeUp .5s ease both}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 /* Headings lotes 1-3 (11/12/2026): slogan do hero apos H1 descritivo */
 .hero-slogan{font:900 clamp(28px,4vw,44px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#ef4350;margin:16px 0 0}
+
+/* Evita que palavras longas ultrapassem a margem enquanto a fonte carrega. */
+@media(max-width:390px){.section h2{overflow-wrap:anywhere}}
