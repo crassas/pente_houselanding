@@ -480,7 +480,7 @@ html.scroll-cadeira-on .final{
 .grenha-video-card .grenha-play{
   position:absolute!important;
   inset:50% auto auto 50%!important;
-  translate:-50% -62%;
+  translate:-50% -50%;
   width:40px!important;
   height:40px!important;
   margin:0;
@@ -500,7 +500,11 @@ html.scroll-cadeira-on .final{
   content:""!important;
   width:13px;
   height:15px;
-  margin:0 0 0 3px!important;
+  position:absolute;
+  inset:0;
+  margin:auto!important;
+  /* centro do peso do triângulo (1/3 da base) no centro do círculo */
+  translate:2.2px 0;
   border:0!important;
   background:#fff;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 15'%3E%3Cpath d='M2.2 1.1C1.2.5 0 1.2 0 2.4v10.2c0 1.2 1.2 1.9 2.2 1.3l9.6-5.1c1-.6 1-2 0-2.6z'/%3E%3C/svg%3E") center/contain no-repeat;
@@ -528,4 +532,93 @@ html.scroll-cadeira-on .final{
 @media (max-width:899px){
   .topbar .btn{font-size:11px!important;padding:0 10px;letter-spacing:.04em!important}
   .topbar .brand,.topbar .brand-core,.topbar a:first-child{white-space:nowrap}
+}
+
+/* =====================================================================
+   A FAIXA — o cabeçalho (topbar) passa a ser a peça de cima de uma
+   moldura física: vai de ponta a ponta, tem relevo, e nos dois cantos
+   de baixo curva para dentro e continua pelas fitas de LED dos lados.
+   O site entra por baixo dela, como num ecrã encaixado num caixilho.
+   --w: grossura da fita de LED (igual às calhas dos lados)
+   --r: raio da curva interior dos cantos
+   ===================================================================== */
+.topbar{--w:6px;--r:18px;--barra:58px}
+@media (max-width:899px){.topbar{--w:4px;--r:14px;--barra:56px}}
+
+.topbar,
+.topbar.shell{
+  width:auto!important;
+  left:0!important;
+  right:0!important;
+  margin:0!important;
+  height:var(--barra)!important;
+  padding-inline:max(16px,calc((100% - var(--shell)) / 2))!important;
+  border-bottom:0!important;
+  /* corpo da faixa: metal escuro lacado, aresta de cima a apanhar luz */
+  background:linear-gradient(180deg,#1c1f25 0%,#111318 48%,#0a0b0e 100%)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.1),
+    inset 0 -1px 0 rgba(255,255,255,.05),
+    0 16px 28px -12px rgba(0,0,0,.85)!important;
+}
+/* A fita de LED ao longo da aresta de baixo: vermelho que vem da
+   esquerda, azul que vem da direita, a luz a derramar para o site. */
+.topbar::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:calc(100% - var(--w));
+  height:calc(var(--w) + 44px);
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(255,240,244,.85),rgba(255,255,255,.15) 70%,rgba(255,255,255,0)) 0 0/100% var(--w) no-repeat,
+    linear-gradient(90deg,#ff5c74,rgba(var(--sala-led-vermelho),.75) 26%,rgba(120,60,140,.35) 50%,rgba(var(--sala-led-azul),.75) 74%,#5c9bff) 0 0/100% var(--w) no-repeat,
+    linear-gradient(90deg,rgba(var(--sala-led-vermelho),.2),rgba(var(--sala-led-vermelho),.06) 32%,rgba(110,70,150,.03) 50%,rgba(var(--sala-led-azul),.06) 68%,rgba(var(--sala-led-azul),.22)) 0 var(--w)/100% 44px no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(var(--w) + 1px),rgba(0,0,0,.5) calc(var(--w) + 10px),transparent);
+  mask-image:linear-gradient(180deg,#000 calc(var(--w) + 1px),rgba(0,0,0,.5) calc(var(--w) + 10px),transparent);
+}
+/* Os dois cantos: a fita curva por dentro e desce pelos lados. */
+.topbar::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:calc(100% - var(--w));
+  height:calc(var(--r) + var(--w));
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 100% 100%,
+      transparent var(--r),
+      rgba(var(--sala-led-vermelho),.75) calc(var(--r) + .5px),
+      #ff5c74 calc(var(--r) + var(--w) * .55),
+      #ffd9de calc(var(--r) + var(--w) * .9),
+      #0a0b0e calc(var(--r) + var(--w) + .5px)) left top/calc(var(--r) + var(--w)) calc(var(--r) + var(--w)) no-repeat,
+    radial-gradient(circle at 0 100%,
+      transparent var(--r),
+      rgba(var(--sala-led-azul),.75) calc(var(--r) + .5px),
+      #5c9bff calc(var(--r) + var(--w) * .55),
+      #dbe8ff calc(var(--r) + var(--w) * .9),
+      #0a0b0e calc(var(--r) + var(--w) + .5px)) right top/calc(var(--r) + var(--w)) calc(var(--r) + var(--w)) no-repeat;
+  filter:drop-shadow(0 0 5px rgba(140,90,200,.35));
+}
+/* As fitas dos lados vão até ao topo (a faixa tapa-as por cima). */
+.led-calha{
+  -webkit-mask-image:linear-gradient(180deg,#000 92%,transparent);
+  mask-image:linear-gradient(180deg,#000 92%,transparent);
+}
+/* Menu do telemóvel a abrir logo abaixo da faixa nova */
+@media (max-width:899px){.mobile-nav{top:calc(var(--barra,56px) + 6px)!important}}
+
+/* «Próximo»: a seta dá lugar à letra P (N na versão inglesa),
+   na letra da casa, centrada pelas maiúsculas, em laca vermelha. */
+.proximo-casa .proximo-seta{
+  font:800 21px/1 "Barlow Condensed",Arial,sans-serif;
+  letter-spacing:0;
+  text-box:trim-both cap alphabetic;
+  padding:0 0 2px;
+  background:linear-gradient(180deg,#ff5c6d 0%,#ec3448 52%,#d42238 100%);
+  border:1px solid rgba(255,150,160,.6);
+  text-shadow:0 1px 0 rgba(120,0,16,.5);
+  box-shadow:inset 0 1px 0 rgba(255,220,224,.75),inset 0 -2px 4px rgba(110,0,18,.5),0 6px 16px rgba(217,43,56,.4);
 }
