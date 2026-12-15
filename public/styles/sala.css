@@ -1150,3 +1150,8 @@ html.scroll-cadeira-on .about::before{
    sombra de 45 px a desfocar (o escurecimento já vem do gradiente). */
 .intro:before{filter:none!important}
 .intro-word{text-shadow:0 8px 22px rgba(0,0,0,.85)!important;will-change:transform,opacity!important}
+/* «Mais pedido» como etiqueta pousada na aresta de cima do cartão:
+   não tapa o nome do serviço em nenhuma língua. */
+.price-item.popular{overflow:visible!important}
+.price-badge{top:-9px!important;right:12px!important;box-shadow:0 0 0 2px #0b0c0f,0 4px 10px rgba(0,0,0,.5);z-index:2}
+.price-item.popular .price-copy{padding-right:0!important}

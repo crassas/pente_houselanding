@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/seo-entity-audit.mjs && vite build",
+    "build": "node scripts/gerar-en.mjs && node scripts/seo-entity-audit.mjs && vite build",
     "preview": "vite preview",
-    "seo:audit": "node scripts/seo-entity-audit.mjs"
+    "seo:audit": "node scripts/seo-entity-audit.mjs",
+    "gerar:en": "node scripts/gerar-en.mjs"
   },
   "dependencies": {
     "gsap": "^3.12.7"

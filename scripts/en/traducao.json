@@ -1,0 +1,754 @@
+[
+[
+"Os dados que preenches são usados para preparar o pedido de marcação no teu dispositivo. Só serão partilhados com a Pente House através do WhatsApp se enviares a mensagem nessa aplicação. Não incluas dados sensíveis.",
+"Your details are used to prepare the booking request on this device. Pente House only receives them if you send the message on WhatsApp. Don’t include sensitive data."
+],
+[
+"<a class=\"active\" href=\"#inicio\">INÍCIO</a><a href=\"#sobre\">SOBRE</a><a href=\"#precos\">PREÇOS</a><a href=\"/galeria/\">GALERIA</a><a href=\"/perguntas/\">PERGUNTAS</a><a href=\"/en/\" lang=\"en\">EN</a>",
+"<a class=\"active\" href=\"#inicio\">HOME</a><a href=\"#sobre\">ABOUT</a><a href=\"#precos\">PRICES</a><a href=\"#galeria\">GALLERY</a><a href=\"#faq\">QUESTIONS</a><a href=\"/\" lang=\"pt-PT\">PT</a>"
+],
+[
+"<a href=\"#inicio\">INÍCIO</a><a href=\"#sobre\">SOBRE</a><a href=\"#precos\">PREÇOS</a><a href=\"/galeria/\">GALERIA</a><a href=\"/perguntas/\">PERGUNTAS</a><a href=\"#contactos\">CONTACTOS</a><a href=\"#precos\">RESERVAR</a><a href=\"/en/\" lang=\"en\">ENGLISH · EN</a><a href=\"tel:+351916605673\">LIGAR · 916 605 673</a>",
+"<a href=\"#inicio\">HOME</a><a href=\"#sobre\">ABOUT</a><a href=\"#precos\">PRICES</a><a href=\"#galeria\">GALLERY</a><a href=\"#faq\">QUESTIONS</a><a href=\"#contactos\">CONTACT</a><a href=\"#marcar\">BOOK</a><a href=\"/\" lang=\"pt-PT\">PORTUGUÊS · PT</a><a href=\"tel:+351916605673\">CALL · 916 605 673</a>"
+],
+[
+">BARBEARIA · MARQUÊS · PORTO<",
+">BARBERSHOP · MARQUÊS · PORTO<"
+],
+[
+">☎ LIGAR<",
+">☎ CALL<"
+],
+[
+">RESERVAR CORTE<",
+">BOOK A CUT<"
+],
+[
+"aria-label=\"Abrir menu\"",
+"aria-label=\"Open menu\""
+],
+[
+"alt=\"Interior da Pente House\"",
+"alt=\"Interior of Pente House barbershop\""
+],
+[
+">ATITUDE<",
+">ATTITUDE<"
+],
+[
+"PENTEHOUSE BARBEARIA · MARQUÊS — PORTO",
+"PENTEHOUSE BARBERSHOP · MARQUÊS — PORTO"
+],
+[
+"Corte de cabelo por 13,50 €.",
+"Haircuts for €13.50."
+],
+[
+"Fazemos fade, cortes em cabelo afro, cortes de criança e barba.",
+"We also do fades, Afro haircuts, kids’ cuts and beard trims."
+],
+[
+"aria-label=\"Pente House no Marquês, Porto\"",
+"aria-label=\"Pente House in Marquês, Porto\""
+],
+[
+">PRÓXIMO<",
+">NEXT<"
+],
+[
+"<span class=\"proximo-seta\" aria-hidden=\"true\">P</span>",
+"<span class=\"proximo-seta\" aria-hidden=\"true\">N</span>"
+],
+[
+"aria-label=\"Horário e avaliações da Pente House\"",
+"aria-label=\"Pente House hours and reviews\""
+],
+[
+"<b>HORÁRIO</b>",
+"<b>HOURS</b>"
+],
+[
+"· Seg–Sex 10–20 · Sáb 10–18 · Dom fechado",
+"· Mon–Fri 10–20 · Sat 10–18 · Sun closed"
+],
+[
+"Ver avaliações ↗",
+"See reviews ↗"
+],
+[
+">BARBEARIA</b>",
+">BARBERSHOP</b>"
+],
+[
+">PROFISSIONAL<",
+">PROFESSIONAL<"
+],
+[
+">ESTÉTICA</b>",
+">MEN’S</b>"
+],
+[
+">MASCULINA<",
+">GROOMING<"
+],
+[
+">QUALIDADE</b>",
+">QUALITY</b>"
+],
+[
+">SEMPRE<",
+">ALWAYS<"
+],
+[
+"title=\"Direções para a Pente House, Rua da Constituição 656, Loja 20, Porto\"",
+"title=\"Directions to Pente House, Rua da Constituição 656, Loja 20, Porto\""
+],
+[
+">3 MIN A PÉ<",
+">3 MIN WALK<"
+],
+[
+"aria-label=\"Entrar na Pente House\"",
+"aria-label=\"Step inside Pente House\""
+],
+[
+"<span>Bem-vindo</span>",
+"<span>Welcome</span>"
+],
+[
+"<span class=\"about-red\">A NOSSA</span> <span class=\"about-white\">EQUIPA</span>",
+"<span class=\"about-red\">OUR</span> <span class=\"about-white\">TEAM</span>"
+],
+[
+"O <b>Rascal</b>, o <b>Grenha</b> e o <b>Bruno Waya</b> cortam na Pente House, junto ao Marquês. Vê os cortes da equipa e escolhe quem te vai atender.",
+"<b>Rascal</b>, <b>Grenha</b> and <b>Bruno Waya</b> work at Pente House near Marquês. Take a look at their cuts and pick your barber."
+],
+[
+">ESCOLHER O MEU BARBEIRO<",
+">CHOOSE MY BARBER<"
+],
+[
+"aria-label=\"Vídeo de apresentação da Pente House\"",
+"aria-label=\"Pente House introduction video\""
+],
+[
+"POR DENTRO DA CASA · PORTO",
+"INSIDE THE HOUSE · PORTO"
+],
+[
+"<b>AMBIENTE</b><span>DE CONFIANÇA</span>",
+"<b>TRUSTED</b><span>ATMOSPHERE</span>"
+],
+[
+"<b>ATENDIMENTO</b><span>PERSONALIZADO</span>",
+"<b>PERSONAL</b><span>SERVICE</span>"
+],
+[
+"<b>PRODUTOS</b><span>DE QUALIDADE</span>",
+"<b>QUALITY</b><span>PRODUCTS</span>"
+],
+[
+"<b>NO CORAÇÃO</b><span>DO PORTO</span>",
+"<b>IN THE HEART</b><span>OF PORTO</span>"
+],
+[
+">Mais<",
+">More<"
+],
+[
+">que um corte<",
+">than a haircut<"
+],
+[
+">é atitude<",
+">it’s attitude<"
+],
+[
+"<p class=\"kicker\">A EQUIPA</p>",
+"<p class=\"kicker\">THE TEAM</p>"
+],
+[
+">ESCOLHE O TEU BARBEIRO<",
+">CHOOSE YOUR BARBER<"
+],
+[
+"Escolhe quem te corta e a seguir o serviço. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.",
+"Choose who cuts your hair, then your service. Your request is sent by WhatsApp, and Pentehouse confirms availability after receiving it."
+],
+[
+">O SERVIÇO ESCOLHES A SEGUIR<",
+">YOU CHOOSE THE SERVICE NEXT<"
+],
+[
+"aria-label=\"Google · Ver avaliações da Pente House\"",
+"aria-label=\"Google · See Pente House reviews\""
+],
+[
+"MARQUÊS · DESDE 2018",
+"MARQUÊS · SINCE 2018"
+],
+[
+"<b>COM MARCAÇÃO:</b> pagas na barbearia.",
+"<b>WITH A BOOKING:</b> you pay at the shop."
+],
+[
+"<b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.",
+"<b>WALK-IN:</b> service depends on availability. Afternoon bookings: cancel or reschedule up to 6 hours before. Morning bookings: let us know by 20:00 the previous day."
+],
+[
+"PEDIDO POR WHATSAPP<br><b>CONFIRMAÇÃO DE DISPONIBILIDADE</b>",
+"REQUEST BY WHATSAPP<br><b>AVAILABILITY CONFIRMATION</b>"
+],
+[
+"NA BARBEARIA<br><b>PAGAS NO DIA DA MARCAÇÃO</b>",
+"AT THE SHOP<br><b>PAY AT YOUR APPOINTMENT</b>"
+],
+[
+">SEM PREFERÊNCIA?<",
+">NO PREFERENCE?<"
+],
+[
+">QUALQUER BARBEIRO<",
+">ANY AVAILABLE BARBER<"
+],
+[
+"Envia o pedido por WhatsApp e confirmamos quem tem disponibilidade.",
+"Send the request on WhatsApp and we’ll confirm who is available."
+],
+[
+"data-barber=\"Qualquer barbeiro\"",
+"data-barber=\"Any available barber\""
+],
+[
+"aria-label=\"Pedir vaga a qualquer barbeiro\">PEDIR VAGA",
+"aria-label=\"Check availability with any barber\">CHECK AVAILABILITY"
+],
+[
+"CEO · BARBEIRO PENTE HOUSE",
+"CEO · PENTE HOUSE BARBER"
+],
+[
+"BARBEIRO PENTE HOUSE · FOLGA À TERÇA-FEIRA",
+"PENTE HOUSE BARBER · OFF ON TUESDAYS"
+],
+[
+"(abre num novo separador)",
+"(opens in a new tab)"
+],
+[
+"aria-label=\"Escolher Rascal\"",
+"aria-label=\"Choose Rascal\""
+],
+[
+"aria-label=\"Escolher Grenha\"",
+"aria-label=\"Choose Grenha\""
+],
+[
+"aria-label=\"Escolher Bruno Waya\"",
+"aria-label=\"Choose Bruno Waya\""
+],
+[
+">ESCOLHER</button>",
+">CHOOSE</button>"
+],
+[
+"aria-label=\"Ver os 4 vídeos do Grenha\">Vídeos",
+"aria-label=\"Watch Grenha’s 4 videos\">Videos"
+],
+[
+">BARBEIRO PENTE HOUSE<",
+">PENTE HOUSE BARBER<"
+],
+[
+"<p class=\"kicker\">SERVIÇOS</p>",
+"<p class=\"kicker\">SERVICES</p>"
+],
+[
+">ESCOLHE O TEU CORTE<",
+">CHOOSE YOUR SERVICE<"
+],
+[
+"Toca no serviço que queres e o pedido segue para o barbeiro que escolheste.",
+"Tap the service you want and the request goes to the barber you chose."
+],
+[
+"aria-label=\"Etapas da marcação\"",
+"aria-label=\"Booking steps\""
+],
+[
+"<b>01</b> BARBEIRO",
+"<b>01</b> BARBER"
+],
+[
+"<b>02</b> SERVIÇO",
+"<b>02</b> SERVICE"
+],
+[
+"<b>03</b> RESERVA",
+"<b>03</b> BOOK"
+],
+[
+"aria-label=\"Escolher serviço na Pente House\"",
+"aria-label=\"Choose a service at Pente House\""
+],
+[
+"Cabelo + Barba — 16 €",
+"Haircut + Beard — 16 €"
+],
+[
+"Cabelo — 13,50 €",
+"Haircut — 13,50 €"
+],
+[
+"Corte de criança — 11 €",
+"Kids Haircut — 11 €"
+],
+[
+"Barba — 6 €",
+"Beard — 6 €"
+],
+[
+"Pera e bigode — 3 €",
+"Goatee + Moustache — 3 €"
+],
+[
+"Sobrancelhas — 2,50 €",
+"Eyebrows — 2,50 €"
+],
+[
+"Relaxamento capilar — 6 €",
+"Hair Relaxing — 6 €"
+],
+[
+"Contornos — 5 €",
+"Line-up — 5 €"
+],
+[
+"<strong>Cabelo + Barba</strong><small>combo completo</small>",
+"<strong>Haircut + Beard</strong><small>full combo</small>"
+],
+[
+"<strong>Cabelo</strong><small>corte e acabamento</small>",
+"<strong>Haircut</strong><small>cut and finish</small>"
+],
+[
+">MAIS PEDIDO<",
+">MOST BOOKED<"
+],
+[
+"<strong>Corte de criança</strong><small>serviço infantil</small>",
+"<strong>Kids Haircut</strong><small>kids service</small>"
+],
+[
+"<strong>Barba</strong><small>barba e acabamento</small>",
+"<strong>Beard</strong><small>beard and finish</small>"
+],
+[
+"<strong>Pera e bigode</strong><small>definição e acabamento</small>",
+"<strong>Goatee + Moustache</strong><small>shape and finish</small>"
+],
+[
+"<strong>Sobrancelhas</strong><small>acabamento</small>",
+"<strong>Eyebrows</strong><small>finish</small>"
+],
+[
+"<strong>Relaxamento capilar</strong><small>serviço capilar</small>",
+"<strong>Hair Relaxing</strong><small>hair treatment</small>"
+],
+[
+"<strong>Contornos</strong><small>linha e acabamento</small>",
+"<strong>Line-up</strong><small>line and finish</small>"
+],
+[
+"aria-label=\"Reservar corte ou perguntar por vagas\"",
+"aria-label=\"Book a cut or ask about availability\""
+],
+[
+">RESERVAR O MEU CORTE<",
+">BOOK MY CUT<"
+],
+[
+"aria-label=\"Contactar a Pente House pelo WhatsApp\"",
+"aria-label=\"Contact Pente House on WhatsApp\""
+],
+[
+">VAGAS PARA CORTE<",
+">NEED A HAIRCUT?<"
+],
+[
+"Queres cortar o cabelo? Pergunta diretamente à equipa, sem preencher o formulário.",
+"Ask the team about available slots on WhatsApp. No booking form needed."
+],
+[
+">PERGUNTAR POR VAGAS<",
+">ASK ABOUT AVAILABILITY<"
+],
+[
+"<p class=\"kicker\">TRABALHOS</p>",
+"<p class=\"kicker\">WORK</p>"
+],
+[
+">O NOSSO TRABALHO<",
+">OUR WORK<"
+],
+[
+"Queres ver mais?",
+"Want to see more?"
+],
+[
+"aria-label=\"Segue a Pente House no Instagram (opens in a new tab)\"",
+"aria-label=\"Follow Pente House on Instagram (opens in a new tab)\""
+],
+[
+"Segue a Pente House",
+"Follow Pente House"
+],
+[
+">VER GALERIA COMPLETA<",
+">SEE FULL GALLERY<"
+],
+[
+">AQUI POMOS TUDO NA LINHA<",
+">WE KEEP EVERYTHING SHARP<"
+],
+[
+"Toca num corte para veres como fica.",
+"Tap a cut to see the result."
+],
+[
+"aria-label=\"Destaques de vídeo Pente House\"",
+"aria-label=\"Pente House video highlights\""
+],
+[
+"<small>Corte clássico</small>",
+"<small>Classic cut</small>"
+],
+[
+">Ver os 16 vídeos<",
+">See all 16 videos<"
+],
+[
+"aria-label=\"Fotos anteriores\"",
+"aria-label=\"Previous photos\""
+],
+[
+"aria-label=\"Fotografias dos cortes\"",
+"aria-label=\"Haircut photos\""
+],
+[
+"aria-label=\"Fotos seguintes\"",
+"aria-label=\"Next photos\""
+],
+[
+"alt=\"Rascal a cortar o cabelo a Uisma Monstro Lima — Pente House\"",
+"alt=\"Rascal cutting Uisma Monstro Lima’s hair — Pente House\""
+],
+[
+"alt=\"Trabalho Pente House ",
+"alt=\"Pente House work "
+],
+[
+"Gostaste de um corte? Escolhe quem to faz.",
+"Like a cut? Choose who does it for you."
+],
+[
+">MARCAR O MEU CORTE<",
+">BOOK MY CUT<"
+],
+[
+"aria-label=\"Avaliações no Google\"",
+"aria-label=\"Google reviews\""
+],
+[
+"<p class=\"kicker\">NO GOOGLE</p>",
+"<p class=\"kicker\">ON GOOGLE</p>"
+],
+[
+">O QUE DIZEM DE NÓS<",
+">WHAT CLIENTS SAY<"
+],
+[
+"aria-label=\"5 estrelas em 5\"",
+"aria-label=\"5 out of 5 stars\""
+],
+[
+"<blockquote>",
+"<blockquote lang=\"pt-PT\">"
+],
+[
+">Ler todas no Google<",
+">Read them all on Google<"
+],
+[
+">Deixar a minha avaliação<",
+">Leave a review<"
+],
+[
+"aria-label=\"Galeria de vídeos Pente House\"",
+"aria-label=\"Pente House video gallery\""
+],
+[
+"<p class=\"kicker\">16 VÍDEOS</p><h2>NA CADEIRA</h2>",
+"<p class=\"kicker\">16 VIDEOS</p><h2>IN THE CHAIR</h2>"
+],
+[
+"aria-label=\"Fechar vídeos do Grenha\"",
+"aria-label=\"Close Grenha videos\""
+],
+[
+"aria-label=\"Fechar vídeos\"",
+"aria-label=\"Close videos\""
+],
+[
+"ESCOLHE UM VÍDEO<br>PARA VER O TRABALHO",
+"CHOOSE A VIDEO<br>TO SEE THE WORK"
+],
+[
+"aria-label=\"Escolher vídeo do Grenha\"",
+"aria-label=\"Choose a Grenha video\""
+],
+[
+"aria-label=\"Vídeo 01 do Grenha\"",
+"aria-label=\"Grenha video 01\""
+],
+[
+"aria-label=\"Vídeo 02 do Grenha\"",
+"aria-label=\"Grenha video 02\""
+],
+[
+"aria-label=\"Vídeo 03 do Grenha\"",
+"aria-label=\"Grenha video 03\""
+],
+[
+"aria-label=\"Vídeo 04 do Grenha\"",
+"aria-label=\"Grenha video 04\""
+],
+[
+"ESCOLHE UM VÍDEO<",
+"CHOOSE A VIDEO<"
+],
+[
+">BARBEARIA NO MARQUÊS · PORTO<",
+">BARBER IN MARQUÊS · PORTO<"
+],
+[
+"RUA DA CONSTITUIÇÃO, 656 · LOJA 20<",
+"RUA DA CONSTITUIÇÃO, 656 · SHOP 20<"
+],
+[
+"Estamos a poucos minutos a pé do Metro do Marquês, perto da Praça do Marquês e da Rua de Costa Cabral. A Pente House está no Porto desde 2018.",
+"We’re a short walk from Marquês Metro, close to Praça do Marquês and Rua de Costa Cabral. Pente House has been in Porto since 2018."
+],
+[
+">ABRIR DIREÇÕES<",
+">OPEN DIRECTIONS<"
+],
+[
+">COMO CHEGAR<",
+">HOW TO GET HERE (PT)<"
+],
+[
+"aria-label=\"Guias da zona da Pente House\"",
+"aria-label=\"Local guides to Pente House\""
+],
+[
+">BARBEIRO · METRO MARQUÊS<",
+">BARBER · MARQUÊS METRO (PT)<"
+],
+[
+">BARBEARIA · RUA DA CONSTITUIÇÃO<",
+">BARBERSHOP · RUA DA CONSTITUIÇÃO (PT)<"
+],
+[
+">TODOS OS CAMINHOS<",
+">ALL THE WAYS HERE (PT)<"
+],
+[
+">VISITING PORTO? · EN<",
+">VISITING PORTO?<"
+],
+[
+">PENTHOUSE PORTO OU PENTEHOUSE?<",
+">PENTHOUSE OR PENTEHOUSE? (PT)<"
+],
+[
+"<a class=\"local-pill\" href=\"/perguntas/\">PERGUNTAS</a>",
+"<a class=\"local-pill\" href=\"#faq\">QUESTIONS</a>"
+],
+[
+"aria-label=\"Informação rápida Pente House\"",
+"aria-label=\"Pente House contact information\""
+],
+[
+">HORÁRIO E CONTACTO<",
+">HOURS AND CONTACT<"
+],
+[
+"Seg–Sex 10h00–20h00 · Sáb 10h00–18h00 · Domingo encerrado",
+"Mon–Fri 10:00–20:00 · Sat 10:00–18:00 · Sunday closed"
+],
+[
+">ABRIR GUIA LOCAL<",
+">OPEN LOCAL GUIDE (PT)<"
+],
+[
+">PRONTO PARA O TEU PRÓXIMO CORTE?<",
+">READY FOR YOUR NEXT CUT?<"
+],
+[
+">RESERVAR AGORA<",
+">BOOK NOW<"
+],
+[
+">ESTILO<",
+">STYLE<"
+],
+[
+">CONFIANÇA<",
+">TRUST<"
+],
+[
+">DISCIPLINA<",
+">DISCIPLINE<"
+],
+[
+"· BARBEARIA NO MARQUÊS, PORTO",
+"· BARBERSHOP IN MARQUÊS, PORTO"
+],
+[
+"PENTE HOUSE · RUA DA CONSTITUIÇÃO, 656 · LOJA 20 · MARQUÊS · PORTO",
+"PENTE HOUSE · RUA DA CONSTITUIÇÃO, 656 · SHOP 20 · MARQUÊS · PORTO"
+],
+[
+">Privacidade e dados pessoais<",
+">Privacy and personal data (PT)<"
+],
+[
+">Termos de utilização do serviço<",
+">Terms of service (PT)<"
+],
+[
+"Recortes das fotografias de Natal ·",
+"Christmas photo crops ·"
+],
+[
+"aria-label=\"Reservar corte na Pente House\"",
+"aria-label=\"Book a haircut at Pente House\""
+],
+[
+"Seg–Sex 10–20 · Sáb 10–18",
+"Mon–Fri 10–20 · Sat 10–18"
+],
+[
+"VAGAS? WHATSAPP",
+"ASK ON WHATSAPP"
+],
+[
+">LIGAR<",
+">CALL<"
+],
+[
+"aria-label=\"Fechar vídeo\"",
+"aria-label=\"Close video\""
+],
+[
+"aria-label=\"Fechar reserva\"",
+"aria-label=\"Close booking\""
+],
+[
+"<p class=\"kicker\">MARCAR HORÁRIO</p>",
+"<p class=\"kicker\">BOOK A TIME</p>"
+],
+[
+">RESERVA O TEU CORTE<",
+">BOOK YOUR CUT<"
+],
+[
+"Barbeiro:",
+"Barber:"
+],
+[
+">PAGAMENTO NA BARBEARIA<",
+">PAYMENT AT THE SHOP<"
+],
+[
+"Pagas na barbearia no dia da marcação.",
+"You pay when you come in for your appointment."
+],
+[
+"Cancelamento e reagendamento",
+"Cancellation and rescheduling"
+],
+[
+"Marcações de tarde: até 6 horas antes. Marcações de manhã: até às 20h00 do dia anterior. Sem reserva, o atendimento depende da vaga disponível.",
+"Afternoon bookings: cancel or reschedule up to 6 hours before. Morning bookings: let us know by 20:00 the previous day. Walk-ins depend on availability."
+],
+[
+">Escolher barbeiro<",
+">Choose a barber<"
+],
+[
+"<option value=\"Qualquer barbeiro\">Qualquer barbeiro disponível",
+"<option value=\"Any available barber\">Any available barber"
+],
+[
+"placeholder=\"O teu nome\"",
+"placeholder=\"Your name\""
+],
+[
+">Telemóvel<",
+">Phone<"
+],
+[
+">Selecionar serviço<",
+">Choose a service<"
+],
+[
+">Data preferida<",
+">Preferred date<"
+],
+[
+">Hora preferida<",
+">Preferred time<"
+],
+[
+">Sem preferência de hora<",
+">No preferred time<"
+],
+[
+"Confirmamos a hora pelo WhatsApp. Pagas na barbearia.",
+"We’ll confirm the time on WhatsApp. Pay at the shop."
+],
+[
+">Como tratamos os teus dados<",
+">How we handle your data (PT)<"
+],
+[
+"Li e aceito as condições de reserva e cancelamento.",
+"I have read and accept the booking and cancellation conditions."
+],
+[
+">PEDIR RESERVA NO WHATSAPP<",
+">SEND BOOKING REQUEST ON WHATSAPP<"
+],
+[
+">Nome<",
+">Name<"
+],
+[
+">Escolher<",
+">Choose<"
+],
+[
+"<p class=\"kicker\">GALERIA</p>",
+"<p class=\"kicker\">GALLERY</p>"
+],
+[
+"<label>Barbeiro\n",
+"<label>Barber\n"
+],
+[
+"<label>Serviço\n",
+"<label>Service\n"
+]
+]

@@ -1,17 +1,19 @@
+/* Um só script para as duas línguas: lê <html lang> e escolhe o texto. */
+const EN=(document.documentElement.lang||"").toLowerCase().startsWith("en");
+const T=(pt,en)=>EN?en:pt;
 
 const galleryImages=["/images/gallery-01.webp","/images/gallery-02.webp","/images/gallery-03.webp","/images/gallery-04.webp","/images/gallery-05.webp","/images/gallery-06.webp","/images/gallery-07.webp","/images/gallery-08.webp","/images/gallery-09.webp","/images/gallery-10.webp","/images/gallery-11.webp","/images/gallery-12.webp","/images/gallery-13.webp","/images/gallery-14.webp","/images/gallery-15.webp","/images/gallery-16.webp","/images/gallery-17.webp","/images/gallery-18.webp","/images/gallery-19.webp","/images/gallery-20.webp","/images/gallery-21.webp","/images/gallery-22.webp","/images/gallery-23.webp","/images/gallery-24.webp","/images/gallery-25.webp"];
 
 const intro=document.getElementById("intro");
 let entered=false;
-const reduceMotion=!window.gsap||!window.ScrollTrigger||window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion=!window.gsap||window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobileEntry=window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
 document.documentElement.classList.add("lock");
-if(!reduceMotion){
-  gsap.set("main",{opacity:.82,filter:"blur(7px)",scale:1.006,transformOrigin:"50% 18%"});
-}
+/* Antes desfocava-se a página inteira (filter: blur no <main>) durante a
+   entrada: era o que mais atrasava o primeiro ecrã no telemóvel.
+   A entrada mantém-se, só com opacidade. */
 function unlockPage(){
   document.documentElement.classList.remove("lock");
-  if(window.gsap&&window.ScrollTrigger)ScrollTrigger.refresh();
   startHeroTitleCycle();
   document.dispatchEvent(new Event("pentehouse:ready"));
 }
@@ -24,28 +26,25 @@ function enter(){
     return;
   }
   const tl=gsap.timeline({onComplete:()=>{
-    gsap.set("main",{clearProps:"filter,opacity,scale,transformOrigin"});
     intro.remove();
     unlockPage();
   }});
   tl.to(".intro-word",{scale:1.035,duration:.18,ease:"power1.out"})
-    .to(".intro-word",{opacity:0,scale:1.055,filter:"blur(5px)",duration:.42,ease:"power2.inOut"},"+=.08")
-    .to("#intro",{opacity:.18,filter:"blur(6px)",duration:.42,ease:"power2.out"},"-=.22")
-    .to("main",{opacity:1,filter:"blur(0px)",scale:1,duration:.60,ease:"power2.out"},"-=.34")
-    .to("#intro",{opacity:0,duration:.28,ease:"power1.out"},"-=.32");
+    .to(".intro-word",{opacity:0,scale:1.055,duration:.38,ease:"power2.inOut"},"+=.06")
+    .to("#intro",{opacity:0,duration:.42,ease:"power2.out"},"-=.24");
 }
 if(reduceMotion){
   enter();
 }else{
   ["wheel","touchstart","keydown","click"].forEach(ev=>intro.addEventListener(ev,enter,{once:true,passive:true}));
-  setTimeout(enter,mobileEntry?1100:1350);
+  setTimeout(enter,mobileEntry?850:1100);
 }
 
 const menu=document.getElementById("menu"),mobileNav=document.getElementById("mobileNav");
 function setMobileMenu(open){
   mobileNav.classList.toggle("open",open);
   menu.setAttribute("aria-expanded",String(open));
-  menu.setAttribute("aria-label",open?"Close menu":"Open menu");
+  menu.setAttribute("aria-label",open?T("Fechar menu","Close menu"):T("Abrir menu","Open menu"));
 }
 menu.addEventListener("click",e=>{e.stopPropagation();setMobileMenu(!mobileNav.classList.contains("open"))});
 mobileNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMobileMenu(false)));
@@ -56,21 +55,21 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")setMobileMenu(false)
 
 const videoLibrary=[
   {code:"Da_PDJnqJ7p",label:"Fade",source:"Pente House"},
-  {code:"Da_OkRyq9kg",label:"Classic cut",source:"Pente House"},
+  {code:"Da_OkRyq9kg",label:T("Corte clássico","Classic cut"),source:"Pente House"},
   {code:"DOQ9OXLiKMI",label:"Taper",source:"Pente House"},
   {code:"DOQ9FCxiOKR",label:"Buzz fade",source:"Pente House"},
-  {code:"DOQ8-6SCMwX",label:"Curls",source:"Pente House"},
-  {code:"DC_hZmyIBgN",label:"Transformation",source:"Pente House"},
-  {code:"CpaSldAD3gy",label:"Cut in progress",source:"Pente House"},
-  {code:"CmgYhhSDf8e",label:"Curls + finish",source:"Pente House"},
-  {code:"CaqKp2voJmB",label:"Texture + fade",source:"Pente House"},
-  {code:"CYeKZgDMO_m",label:"Transformation",source:"Pente House"},
+  {code:"DOQ8-6SCMwX",label:T("Caracóis","Curls"),source:"Pente House"},
+  {code:"DC_hZmyIBgN",label:T("Transformação","Transformation"),source:"Pente House"},
+  {code:"CpaSldAD3gy",label:T("Corte em processo","Cut in progress"),source:"Pente House"},
+  {code:"CmgYhhSDf8e",label:T("Caracóis + acabamento","Curls + finish"),source:"Pente House"},
+  {code:"CaqKp2voJmB",label:T("Textura + fade","Texture + fade"),source:"Pente House"},
+  {code:"CYeKZgDMO_m",label:T("Transformação","Transformation"),source:"Pente House"},
   {code:"CViDkCvoowF",label:"Fade",source:"Pente House"},
-  {code:"CTPyHeNokiS",label:"Beard + haircut",source:"Pente House"},
-  {code:"CS0EoMPIq-i",label:"Transformation",source:"Pente House"},
-  {code:"CSKPYzJILXw",label:"Fade + texture",source:"Pente House"},
-  {code:"Cvr77PLo5kW_01",label:"Haircut + beard · before",source:"Pente House"},
-  {code:"Cvr77PLo5kW_02",label:"Haircut + beard · result",source:"Pente House"}
+  {code:"CTPyHeNokiS",label:T("Barba + corte","Beard + haircut"),source:"Pente House"},
+  {code:"CS0EoMPIq-i",label:T("Transformação","Transformation"),source:"Pente House"},
+  {code:"CSKPYzJILXw",label:T("Fade + textura","Fade + texture"),source:"Pente House"},
+  {code:"Cvr77PLo5kW_01",label:T("Corte e barba · antes","Haircut + beard · before"),source:"Pente House"},
+  {code:"Cvr77PLo5kW_02",label:T("Corte e barba · resultado","Haircut + beard · result"),source:"Pente House"}
 ]
 const videoModal=document.getElementById("videoModal");
 const videoList=document.getElementById("videoList");
@@ -98,7 +97,8 @@ function nextRandomVideo(){
   }
   return videoQueue.shift();
 }
-function playLibraryVideo(index,{muted=false,automatic=false}={}){
+/* Vídeos sem som (os ficheiros já não têm áudio: músicas com direitos). */
+function playLibraryVideo(index,{muted=true,automatic=false}={}){
   currentVideoIndex=index;
   videoQueue=videoQueue.filter(i=>i!==index);
   const item=videoLibrary[index];
@@ -118,7 +118,7 @@ function playLibraryVideo(index,{muted=false,automatic=false}={}){
     if(!player.isConnected)return;
     const message=document.createElement("p");
     message.className="video-stage-empty";
-    message.textContent="The video could not load. Select it again to retry.";
+    message.textContent=T("Não foi possível carregar o vídeo. Volta a selecioná-lo para tentar novamente.","The video could not load. Select it again to retry.");
     videoStage.replaceChildren(message);
   },{once:true});
   player.addEventListener("ended",()=>{
@@ -138,7 +138,7 @@ function closeVideoLibrary(){
   videoStage.querySelector("video")?.pause();
   videoModal.classList.remove("open");
   videoModal.close();
-  videoStage.innerHTML='<div class="video-stage-empty">CHOOSE A VIDEO<br>TO SEE THE WORK</div>';
+  videoStage.innerHTML='<div class="video-stage-empty">'+T('ESCOLHE UM VÍDEO<br>PARA VER O TRABALHO','CHOOSE A VIDEO<br>TO SEE THE WORK')+'</div>';
   document.documentElement.classList.remove("lock");
 }
 openVideos?.addEventListener("click",()=>openVideoLibrary());
@@ -148,17 +148,17 @@ document.querySelectorAll(".video-teaser").forEach(btn=>btn.addEventListener("cl
 videoModal.addEventListener("cancel",e=>{e.preventDefault();closeVideoLibrary()});
 
 const grenhaVideos=[
-  {code:"DPFGBodDJqU",label:"Process"},
-  {code:"DPHpCGqiIrh",label:"Result"},
-  {code:"DPUUDg1iFr8",label:"Transformation"},
-  {code:"DQklNBaiLWh",label:"Design"}
+  {code:"DPFGBodDJqU",label:T("Processo","Process")},
+  {code:"DPHpCGqiIrh",label:T("Resultado","Result")},
+  {code:"DPUUDg1iFr8",label:T("Transformação","Transformation")},
+  {code:"DQklNBaiLWh",label:T("Desenho","Design")}
 ];
 const grenhaModal=document.getElementById("grenhaModal");
 const grenhaStage=document.getElementById("grenhaStage");
 const grenhaVideoTitle=document.getElementById("grenhaVideoTitle");
 const closeGrenhaVideos=document.getElementById("closeGrenhaVideos");
 let grenhaQueue=[];
-function playGrenhaVideo(index,{muted=false}={}){
+function playGrenhaVideo(index,{muted=true}={}){
   const item=grenhaVideos[index];
   if(!item)return;
   grenhaStage.querySelector("video")?.pause();
@@ -188,7 +188,7 @@ function playGrenhaVideo(index,{muted=false}={}){
   grenhaStage.replaceChildren(player);player.play().catch(()=>{});
 }
 function openGrenhaVideo(index){
-  document.querySelectorAll("video").forEach(player=>{if(!player.muted)player.pause()});
+  document.querySelectorAll("#videoStage video").forEach(player=>player.pause());
   grenhaModal.showModal();
   grenhaModal.setAttribute("aria-hidden","false");
   document.documentElement.classList.add("lock");
@@ -211,7 +211,7 @@ document.getElementById("prev").addEventListener("click",()=>track.scrollBy({lef
 document.getElementById("next").addEventListener("click",()=>track.scrollBy({left:Math.min(track.clientWidth*.78,700),behavior:"smooth"}));
 
 const galleryDialog=document.getElementById("galleryDialog"),allGrid=document.getElementById("allGrid");
-allGrid.innerHTML=galleryImages.map(src=>'<img src="'+src+'" alt="Pente House work" loading="lazy">').join("");
+allGrid.innerHTML=galleryImages.map(src=>'<img src="'+src+'" alt="'+T("Trabalho Pente House","Pente House work")+'" loading="lazy">').join("");
 document.querySelector('[data-close="gallery"]').addEventListener("click",()=>galleryDialog.close());
 galleryDialog.addEventListener("click",e=>{if(e.target===galleryDialog)galleryDialog.close()});
 
@@ -254,21 +254,17 @@ function startHeroTitleCycle(){
   if(lines.length!==2)return;
   startHeroTitleCycle.started=true;
 
-  const brandCycle=[
-    "ATTITUDE",
-    "PENTE HOUSE",
-    "STAY CLEAN",
-    "WELCOME",
-    "BOOK NOW",
-    "RASCAL",
-    "GRENHA",
-    "BRUNO WAYA"
+  const brandCycle=EN?[
+    "ATTITUDE","PENTE HOUSE","STAY CLEAN","WELCOME","BOOK NOW","RASCAL","GRENHA","BRUNO WAYA"
+  ]:[
+    "ATITUDE","PENTE HOUSE","STAY CLEAN","BEM-VINDOS","WELCOME","RESERVA JÁ","BOOK NOW","RASCAL","GRENHA","BRUNO WAYA"
   ];
 
-  const scheduleCycle=[
-    ["SUNDAY","CLOSED"],
-    ["SATURDAY","OPEN UNTIL 6 PM"],
-    ["HOLIDAYS","UNTIL 7 PM"]
+  const scheduleCycle=EN?[
+    ["SUNDAY","CLOSED"],["SATURDAY","OPEN UNTIL 6 PM"],["HOLIDAYS","UNTIL 7 PM"]
+  ]:[
+    ["DOMINGO","FECHADO"],["SUNDAYS","WE'RE CLOSED"],["SÁBADO","ABERTO ATÉ 18H"],
+    ["SATURDAY","OPEN UNTIL 6 PM"],["FERIADOS","ATÉ ÀS 19H"],["HOLIDAYS","UNTIL 7 PM"]
   ];
 
   let lastBrandText="STAY CLEAN";
@@ -334,7 +330,6 @@ function startHeroTitleCycle(){
     tl.to(lines,{
       opacity:0,
       y:4,
-      filter:"blur(3px)",
       duration:.34,
       ease:"power2.in",
       stagger:.02
@@ -347,18 +342,17 @@ function startHeroTitleCycle(){
       });
     });
 
-    tl.set(lines,{y:-4,filter:"blur(3px)"});
+    tl.set(lines,{y:-4});
 
     tl.to(lines,{
       opacity:1,
       y:0,
-      filter:"blur(0px)",
       duration:.46,
       ease:"power2.out",
       stagger:.02
     });
 
-    tl.call(()=>gsap.set(lines,{clearProps:"opacity,transform,filter"}));
+    tl.call(()=>gsap.set(lines,{clearProps:"opacity,transform"}));
 
     return tl;
   };
@@ -370,7 +364,7 @@ function startHeroTitleCycle(){
   };
 
   // Opening sequence: ATITUDE -> PENTE HOUSE -> STAY CLEAN.
-  renderStatic(["ATTITUDE",""]);
+  renderStatic([T("ATITUDE","ATTITUDE"),""]);
   setTimeout(()=>{
     transitionTo(["PENTE HOUSE",""]).eventCallback("onComplete",()=>{
       setTimeout(()=>{
@@ -392,13 +386,10 @@ if(!reduceMotion){
     rotateArcadeFocus(heroFeatureItems,heroFeatureIndex);
     setInterval(()=>{heroFeatureIndex=(heroFeatureIndex+1)%heroFeatureItems.length;rotateArcadeFocus(heroFeatureItems,heroFeatureIndex)},1450);
   }
-  if(barberCards.length){
-    rotateArcadeFocus(barberCards,barberIndex);
-    setInterval(()=>{barberIndex=(barberIndex+1)%barberCards.length;rotateArcadeFocus(barberCards,barberIndex)},1900);
-  }
+
 }
 
-if(!reduceMotion)gsap.registerPlugin(ScrollTrigger);
+
 // First-entry scroll reveals are handled by progressive-media.js.
 
 if(!reduceMotion){
@@ -417,17 +408,6 @@ if(!reduceMotion){
     },g===1?2100:2600+(g*350));
   });
 
-  gsap.to(".hero-photo",{
-    scale:1.05,yPercent:2.5,ease:"none",
-    scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.8}
-  });
-
-  const aboutVideo=document.querySelector(".about-video");
-  if(aboutVideo){
-    gsap.fromTo(aboutVideo,{scale:1.015},{scale:1.055,ease:"none",
-      scrollTrigger:{trigger:".about",start:"top bottom",end:"bottom top",scrub:.9}
-    });
-  }
 }
 
 let galleryAutoTimer=null, galleryVisible=false;

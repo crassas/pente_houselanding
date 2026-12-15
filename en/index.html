@@ -110,7 +110,7 @@
   },
   "hasOfferCatalog":{
     "@type":"OfferCatalog",
-    "name":"Serviços Pente House",
+    "name":"Pente House services",
     "itemListElement":[
       {"@type":"Offer","price":"13.50","priceCurrency":"EUR","itemOffered":{"@type":"Service","name":"Haircut"}},
       {"@type":"Offer","price":"16.00","priceCurrency":"EUR","itemOffered":{"@type":"Service","name":"Haircut + Beard"}},
@@ -138,13 +138,8 @@
 }
 </script>
 
-<link rel="preload" as="image" href="/images/pentehouse-interior-720.webp" imagesrcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" imagesizes="100vw" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/styles/pentehouse.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -255,9 +250,30 @@
   ]
 }
 </script>
+<link rel="preload" as="image" href="/images/pentehouse-interior-720.webp" imagesrcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles/pentehouse.css">
+<link rel="stylesheet" href="/styles/pentehouse-pt.css">
 <link rel="stylesheet" href="/natal-pentehouse.css">
+<link rel="stylesheet" href="/styles/scroll-cadeira.css">
+<link rel="stylesheet" href="/styles/sala.css">
+<script>/* Marca já no início (sem esperar pelos scripts): evita que a página salte quando a faixa de cima é recolhida. */document.documentElement.classList.add("scroll-cadeira-on")</script>
 </head>
 <body>
+<div class="sala" aria-hidden="true">
+  <div class="sala-grafiti"></div>
+  <div class="sala-teto"><div class="sala-teto-faixa"></div></div>
+  <div class="sala-led sala-led-esq"></div>
+  <div class="sala-led sala-led-dir"></div>
+  <div class="sala-grao"></div>
+</div>
+<div class="moldura-led" aria-hidden="true">
+  <div class="vidro-ecra"></div>
+  <div class="led-calha led-calha-esq"></div>
+  <div class="led-calha led-calha-dir"></div>
+</div>
 <div class="intro" id="intro">
   <div class="intro-word">STAY CLEAN</div>
 </div>
@@ -270,27 +286,23 @@
     </nav>
     <div class="top-actions">
       <a class="btn top-call" href="tel:+351916605673">☎ CALL</a>
-      <a class="btn top-wa" href="https://wa.me/351916605673?text=Hello!%20I%20found%20your%20Pente%20House%20website.%20Do%20you%20have%20an%20opening%20for%20a%20haircut%20today%3F%20If%20not%2C%20when%20is%20your%20next%20available%20slot%3F%20Thank%20you." target="_blank" rel="noopener noreferrer">WHATSAPP</a>
-      <a class="btn top-cta" href="#precos">▣ BOOK A CUT</a>
+      <a class="btn top-wa" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">WHATSAPP</a>
+      <a class="btn top-cta" href="#precos">BOOK A CUT</a>
     </div>
     <button class="menu" id="menu" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">☰</button>
   </header>
-  <nav class="mobile-nav" id="mobileNav"><a href="#inicio">HOME</a><a href="#sobre">ABOUT</a><a href="#precos">PRICES</a><a href="#galeria">GALLERY</a><a href="#faq">QUESTIONS</a><a href="#contactos">CONTACT</a><a href="#precos">BOOK</a><a href="/" lang="pt-PT">PORTUGUÊS · PT</a><a href="tel:+351916605673">CALL · 916 605 673</a></nav>
+  <nav class="mobile-nav" id="mobileNav"><a href="#inicio">HOME</a><a href="#sobre">ABOUT</a><a href="#precos">PRICES</a><a href="#galeria">GALLERY</a><a href="#faq">QUESTIONS</a><a href="#contactos">CONTACT</a><a href="#marcar">BOOK</a><a href="/" lang="pt-PT">PORTUGUÊS · PT</a><a href="tel:+351916605673">CALL · 916 605 673</a></nav>
 <section class="hero" id="inicio">
-  <img class="hero-photo" src="/images/pentehouse-interior.webp" srcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" sizes="100vw" alt="Interior of Pente House barbershop" fetchpriority="high" decoding="async">
+  <img class="hero-photo" data-ph-depth="far" src="/images/pentehouse-interior.webp" srcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" sizes="100vw" alt="Interior of Pente House barbershop" fetchpriority="high" decoding="async">
   <div class="hero-overlay"></div><div class="hero-tint"></div>
   <div class="hero-main shell">
-    <div class="hero-copy">
+    <div class="hero-copy" data-ph-depth="mid">
       <div class="arcade-title is-message" aria-hidden="true"><span class="arcade-line">ATTITUDE</span><span class="arcade-line"></span></div>
       <h1 class="hero-sub">PENTEHOUSE BARBERSHOP · MARQUÊS — PORTO</h1>
       <p class="body"><b>Haircuts for €13.50.</b> We also do fades, Afro haircuts, kids’ cuts and beard trims.</p>
       <p class="stay">STAY CLEAN.</p>
       <span class="arcade-status" aria-label="Pente House in Marquês, Porto"><i aria-hidden="true"></i> MARQUÊS · PORTO · EST. 2018</span>
-      <a class="btn light" href="#precos" style="margin-top:12px">▣ BOOK MY CUT <span>›</span></a>
-      <div class="instant-contact" aria-label="Contactar a Pente House pelo WhatsApp">
-        <div class="instant-contact-text"><b>NEED A HAIRCUT?</b><span>Ask the team about available slots on WhatsApp. No booking form needed.</span></div>
-        <a class="instant-contact-link" href="https://wa.me/351916605673?text=Hello!%20I%20found%20your%20Pente%20House%20website.%20Do%20you%20have%20an%20opening%20for%20a%20haircut%20today%3F%20If%20not%2C%20when%20is%20your%20next%20available%20slot%3F%20Thank%20you." target="_blank" rel="noopener noreferrer">ASK ABOUT AVAILABILITY ↗</a>
-      </div>
+      <a class="btn entrar-casa proximo-casa" href="#sobre" data-entrar-casa><span class="proximo-texto">NEXT</span><span class="proximo-seta" aria-hidden="true">N</span></a>
       <div class="hero-conversion-bar" aria-label="Pente House hours and reviews">
         <span class="hero-hours"><b>HOURS</b> · Mon–Fri 10–20 · Sat 10–18 · Sun closed</span>
         <a class="hero-rating" href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer"><b>Google</b><span>See reviews ↗</span></a>
@@ -298,9 +310,8 @@
     </div>
     <div></div>
     <div class="hero-natal" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="hero-script">Discipline<br>is also<br>style</p>
   </div>
-  <div class="hero-features shell" id="servicos">
+  <div class="hero-features shell" id="servicos" data-ph-depth="close">
     <div class="feature"><span class="feature-icon">✂</span><div><b>BARBERSHOP</b><span>PROFESSIONAL</span></div></div>
     <div class="feature"><span class="feature-icon">♙</span><div><b>MEN’S</b><span>GROOMING</span></div></div>
     <div class="feature"><span class="feature-icon">◇</span><div><b>QUALITY</b><span>ALWAYS</span></div></div>
@@ -308,13 +319,26 @@
   </div>
 </section>
 
-<section class="about" id="sobre">
+<section class="scroll-cadeira" aria-label="Step inside Pente House">
+  <div class="scroll-cadeira-palco">
+    <div class="scroll-cadeira-palco-dentro">
+    <div class="scroll-cadeira-fundo" aria-hidden="true"></div>
+    <img class="scroll-cadeira-frame" src="/videos/poster-cadeira.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <canvas class="scroll-cadeira-frame scroll-cadeira-tela" aria-hidden="true"></canvas>
+    <div class="scroll-cadeira-veu" aria-hidden="true"></div>
+    <p class="scroll-cadeira-letras" aria-hidden="true"><span>Welcome</span></p>
+    </div>
+  </div>
+</section>
+
+
+<section class="about" id="sobre" tabindex="-1">
   <div class="about-grid shell">
     <div class="about-copy reveal">
-      <h2 class="title about-title"><span class="about-red">OUR</span> <span class="about-white">TEAM</span></h2>
+      <h2 class="title about-title" data-ph-depth="mid"><span class="about-red">OUR</span> <span class="about-white">TEAM</span></h2>
       <p class="body"><b>Rascal</b>, <b>Grenha</b> and <b>Bruno Waya</b> work at Pente House near Marquês. Take a look at their cuts and pick your barber.</p>
       <p class="stay">STAY CLEAN.</p>
-      <a class="btn neve-botao" href="#galeria">SEE THE CUTS <span>›</span><i class="neve-acumulada" aria-hidden="true"></i></a>
+      <a class="btn neve-botao" href="#marcar">CHOOSE MY BARBER<i class="neve-acumulada" aria-hidden="true"></i></a>
     </div>
     <figure class="about-photo reveal" aria-label="Pente House introduction video">
       <video class="about-video" id="aboutVideoPreview" muted loop playsinline preload="none" data-progressive-preview poster="/images/pentehouse-tour-poster.webp">
@@ -322,7 +346,7 @@
       </video>
       <figcaption>INSIDE THE HOUSE · PORTO</figcaption>
     </figure>
-    <div class="about-info reveal">
+    <div class="about-info reveal" data-ph-depth="close">
       <div class="feature"><span class="feature-icon">♛</span><div><b>TRUSTED</b><span>ATMOSPHERE</span></div></div>
       <div class="feature"><span class="feature-icon">♧</span><div><b>PERSONAL</b><span>SERVICE</span></div></div>
       <div class="feature"><span class="feature-icon">◇</span><div><b>QUALITY</b><span>PRODUCTS</span></div></div>
@@ -333,15 +357,34 @@
 </section>
 
 
+<section class="booking" id="marcar" tabindex="-1">
+  <div class="booking-head shell reveal">
+    <div><p class="kicker">THE TEAM</p><h2 class="title" data-ph-depth="mid">CHOOSE YOUR BARBER</h2><p class="booking-direct">Choose who cuts your hair, then your service. Your request is sent by WhatsApp, and Pentehouse confirms availability after receiving it.</p><p class="selected-service-line" id="selectedServiceLine" aria-live="polite">YOU CHOOSE THE SERVICE NEXT</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Google · See Pente House reviews"><b>Google</b><span>See reviews ↗</span></a><span>MARQUÊS · SINCE 2018</span></div><p class="booking-policy-inline"><b>WITH A BOOKING:</b> you pay at the shop. <b>WALK-IN:</b> service depends on availability. Afternoon bookings: cancel or reschedule up to 6 hours before. Morning bookings: let us know by 20:00 the previous day.</p></div>
+    <div class="payment-rule">
+      <div><span class="pi">▣</span><span>REQUEST BY WHATSAPP<br><b>AVAILABILITY CONFIRMATION</b></span></div><i></i>
+      <div><span class="pi">▰</span><span>AT THE SHOP<br><b>PAY AT YOUR APPOINTMENT</b></span></div>
+    </div>
+  </div>
+  <div class="any-barber-choice shell reveal" data-ph-depth="close">
+    <div><p class="kicker">NO PREFERENCE?</p><strong>ANY AVAILABLE BARBER</strong><span>Send the request on WhatsApp and we’ll confirm who is available.</span></div>
+    <button type="button" class="btn light book" data-barber="Any available barber" data-phone="+351 916 605 673" aria-label="Check availability with any barber">CHECK AVAILABILITY</button>
+  </div>
+  <div class="barbers shell reveal">
+    <article class="barber"><img class="profile-photo" src="/images/rascal-marcacao.webp" alt="Rascal" loading="lazy" decoding="async"><div><h3>RASCAL</h3><p>CEO · PENTE HOUSE BARBER<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @rascal_na (opens in a new tab)">Instagram · @rascal_na <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" aria-label="Choose Rascal" data-barber="Rascal" data-phone="+351 910 079 539">CHOOSE</button></div></article>
+    <article class="barber" id="grenha"><img class="profile-photo" src="/images/grenha-marcacao.webp" alt="Grenha" loading="lazy" decoding="async"><div><h3>GRENHA</h3><p>PENTE HOUSE BARBER · OFF ON TUESDAYS<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @filip3grenha (opens in a new tab)">Instagram · @filip3grenha <span aria-hidden="true">↗</span></a><button type="button" class="barber-videos" data-grenha-video="0" aria-label="Watch Grenha’s 4 videos">Videos</button><button type="button" class="btn light book" aria-label="Choose Grenha" data-barber="Grenha" data-phone="+351 919 779 208">CHOOSE</button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya" loading="lazy" decoding="async"><div><h3>BRUNO WAYA</h3><p>PENTE HOUSE BARBER<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @wayawaya_99 (opens in a new tab)">Instagram · @wayawaya_99 <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" aria-label="Choose Bruno Waya" data-barber="Bruno Waya" data-phone="+351 916 605 673">CHOOSE</button></div></article>
+  </div>
+</section>
+
 <section class="prices" id="precos" tabindex="-1">
   <div class="shell">
     <div class="prices-head reveal">
-      <div><p class="kicker">SERVICES</p><h2 class="title">CHOOSE YOUR SERVICE</h2></div>
-      <p id="serviceHint" aria-live="polite">Choose your service. Then choose your barber and send your booking request.</p>
+      <div><p class="kicker">SERVICES</p><h2 class="title" data-ph-depth="mid">CHOOSE YOUR SERVICE</h2></div>
+      <p id="serviceHint" aria-live="polite">Tap the service you want and the request goes to the barber you chose.</p>
     </div>
-    <div class="booking-flow reveal" aria-label="Booking steps">
-      <span class="active" data-flow-step="service"><b>01</b> SERVICE</span><i></i>
-      <span data-flow-step="barber"><b>02</b> BARBER</span><i></i>
+    <div class="booking-flow reveal" data-ph-depth="close" data-ordem="barbeiro" aria-label="Booking steps">
+      <span data-flow-step="barber"><b>01</b> BARBER</span><i></i>
+      <span class="active" data-flow-step="service"><b>02</b> SERVICE</span><i></i>
       <span data-flow-step="reserve"><b>03</b> BOOK</span>
     </div>
     <div class="price-grid reveal" aria-label="Choose a service at Pente House">
@@ -357,13 +400,21 @@
   </div>
 </section>
 
+<section class="depois-cadeira shell" data-ph-depth="close" id="depois-cadeira" tabindex="-1" aria-label="Book a cut or ask about availability">
+  <a class="btn light" href="#precos">BOOK MY CUT</a>
+  <div class="instant-contact" aria-label="Contact Pente House on WhatsApp">
+    <div class="instant-contact-text"><b>NEED A HAIRCUT?</b><span>Ask the team about available slots on WhatsApp. No booking form needed.</span></div>
+    <a class="instant-contact-link" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">ASK ABOUT AVAILABILITY</a>
+  </div>
+</section>
+
 <section class="gallery" id="galeria">
   <div class="gallery-head shell reveal">
-    <div><p class="kicker">WORK</p><h2 class="title">OUR WORK</h2></div>
+    <div><p class="kicker">WORK</p><h2 class="title" data-ph-depth="mid">OUR WORK</h2></div>
     <p class="copy">Want to see more? <a class="gallery-instagram" href="https://www.instagram.com/pentehouse_barbearia/" target="_blank" rel="noopener noreferrer" aria-label="Follow Pente House on Instagram (opens in a new tab)">Follow Pente House <span aria-hidden="true">↗</span></a></p>
-    <a class="btn neve-botao" id="allPhotos" href="/galeria/">SEE FULL GALLERY <span>›</span><i class="neve-acumulada" aria-hidden="true"></i></a>
+    <a class="btn neve-botao" id="allPhotos" href="/galeria/">SEE FULL GALLERY<i class="neve-acumulada" aria-hidden="true"></i></a>
   </div>
-  <div class="media-preview shell reveal">
+  <div class="media-preview shell reveal" data-ph-depth="close">
     <div>
       <p class="kicker">PENTE HOUSE</p>
       <h3>WE KEEP EVERYTHING SHARP</h3>
@@ -374,22 +425,7 @@
       <button class="video-teaser" type="button" data-video-index="1"><video muted loop playsinline preload="none" data-progressive-preview aria-hidden="true" poster="/media/reels/Da_OkRyq9kg.jpg"><source data-src="/media/reels/Da_OkRyq9kg.mp4" type="video/mp4"></video><span class="video-play" aria-hidden="true"><span></span></span><small>Classic cut</small></button>
       <button class="video-teaser" type="button" data-video-index="2"><video muted loop playsinline preload="none" data-progressive-preview aria-hidden="true" poster="/media/reels/DOQ9OXLiKMI.jpg"><source data-src="/media/reels/DOQ9OXLiKMI.mp4" type="video/mp4"></video><span class="video-play" aria-hidden="true"><span></span></span><small>Taper</small></button>
     </div>
-    <a class="btn media-page-link" href="/galeria/#videos">See all 16 videos <span aria-hidden="true">›</span></a>
-  </div>
-  <div class="grenha-strip shell reveal" id="grenha" aria-label="Grenha">
-    <div class="grenha-strip-intro">
-      <img src="/images/grenha-marcacao.webp" alt="Grenha, Pente House barber" loading="lazy" decoding="async">
-      <div>
-        <p class="kicker">4 videos</p>
-        <h3>GRENHA</h3>
-      </div>
-    </div>
-    <div class="grenha-video-row">
-      <button class="grenha-video-card" type="button" data-grenha-video="0" aria-label="Process · Watch Grenha’s video"><img src="/media/grenha/DPFGBodDJqU.jpg" alt="" loading="lazy" decoding="async"><b>Process</b><span class="grenha-play" aria-hidden="true">▶</span></button>
-      <button class="grenha-video-card" type="button" data-grenha-video="1" aria-label="Result · Watch Grenha’s video"><img src="/media/grenha/DPHpCGqiIrh.jpg" alt="" loading="lazy" decoding="async"><b>Result</b><span class="grenha-play" aria-hidden="true">▶</span></button>
-      <button class="grenha-video-card" type="button" data-grenha-video="2" aria-label="Transformation · Watch Grenha’s video"><img src="/media/grenha/DPUUDg1iFr8.jpg" alt="" loading="lazy" decoding="async"><b>Transformation</b><span class="grenha-play" aria-hidden="true">▶</span></button>
-      <button class="grenha-video-card" type="button" data-grenha-video="3" aria-label="Design · Watch Grenha’s video"><img src="/media/grenha/DQklNBaiLWh.jpg" alt="" loading="lazy" decoding="async"><b>Design</b><span class="grenha-play" aria-hidden="true">▶</span></button>
-    </div>
+    <a class="btn media-page-link" href="/galeria/#videos">See all 16 videos</a>
   </div>
   <!-- Waya stays hidden until his uploaded videos are available. -->
   <div class="grenha-strip shell" id="waya" aria-label="Waya" hidden><h3>WAYA</h3><div class="grenha-video-row"></div></div>
@@ -397,7 +433,7 @@
     <button class="arrow prev" id="prev" aria-label="Previous photos">‹</button>
     <div class="gallery-track" id="track" tabindex="0" role="region" aria-label="Haircut photos">
       <figure class="gallery-card"><img src="/images/gallery-01.webp" alt="Pente House work 1" decoding="async" loading="lazy"></figure>
-      <figure class="gallery-card"><img src="/images/gallery-16.webp" alt="Rascal cutting hair at Pente House" decoding="async" loading="lazy"></figure>
+      <figure class="gallery-card"><img src="/images/gallery-16.webp" alt="Rascal cutting Uisma Monstro Lima’s hair — Pente House" decoding="async" loading="lazy"></figure>
       <figure class="gallery-card"><img src="/images/gallery-03.webp" alt="Pente House work 3" decoding="async" loading="lazy"></figure>
       <figure class="gallery-card"><img src="/images/gallery-06.webp" alt="Pente House work 6" loading="lazy" decoding="async"></figure>
       <figure class="gallery-card"><img src="/images/gallery-10.webp" alt="Pente House work 10" loading="lazy" decoding="async"></figure>
@@ -405,7 +441,34 @@
     </div>
     <button class="arrow next" id="next" aria-label="Next photos">›</button>
   </div>
+  <div class="trabalho-marcar shell reveal">
+    <p>Like a cut? Choose who does it for you.</p>
+    <a class="btn red" href="#marcar">BOOK MY CUT</a>
+  </div>
   
+</section>
+
+<section class="avaliacoes" id="avaliacoes" aria-label="Google reviews">
+  <div class="shell avaliacoes-shell reveal">
+    <div class="avaliacoes-head">
+      <p class="kicker">ON GOOGLE</p>
+      <h2 class="title">WHAT CLIENTS SAY</h2>
+    </div>
+    <div class="avaliacoes-palco" aria-live="off">
+      <figure class="avaliacao"><blockquote lang="pt-PT">Qualidade dos cortes acima da médiae sobretudo consistentes, malta impecável…</blockquote><figcaption><span class="estrelas" aria-label="5 out of 5 stars">★★★★★</span> Daniel Ferreira</figcaption></figure>
+      <figure class="avaliacao"><blockquote lang="pt-PT">Desde o atendimento ao serviço,5 estrelas.!! Não ficam desiludidos com o resultado e são bem aconselhados no processo do corte.</blockquote><figcaption><span class="estrelas" aria-label="5 out of 5 stars">★★★★★</span> João Pedro Lima</figcaption></figure>
+      <figure class="avaliacao"><blockquote lang="pt-PT">Atendimento impecável o serviço é ótimo e o Bruno sempre pontual.</blockquote><figcaption><span class="estrelas" aria-label="5 out of 5 stars">★★★★★</span> Leonardo Paixão Cardoso</figcaption></figure>
+      <figure class="avaliacao"><blockquote lang="en">Great crew, amazing cuts if you need something fresh. And good prices . Highly recommend , great group of barbers</blockquote><figcaption><span class="estrelas" aria-label="5 out of 5 stars">★★★★★</span> Jacob Magalhaes</figcaption></figure>
+      <figure class="avaliacao"><blockquote lang="pt-PT">Entro feio, saio bonito. Serviço sempre impecável!…</blockquote><figcaption><span class="estrelas" aria-label="5 out of 5 stars">★★★★★</span> Gonçalo Lopes</figcaption></figure>
+      <figure class="avaliacao"><blockquote lang="pt-PT">Serviços fantásticos, excelente ambiente e muito boas pessoas. Atendimento rápido e consistente, os melhores barbeiros do Porto, na minha opinião.O meu cabelo é muito grosso, volumoso e desobediente e eles cortam facilmente …</blockquote><figcaption><span class="estrelas" aria-label="5 out of 5 stars">★★★★★</span> Orlando Gaspar</figcaption></figure>
+      <figure class="avaliacao"><blockquote lang="pt-PT">Corte 5 estrelas, ótimo barbeiro e ambiente incrível</blockquote><figcaption><span class="estrelas" aria-label="5 out of 5 stars">★★★★★</span> Francisco Carvalho</figcaption></figure>
+      <figure class="avaliacao"><blockquote lang="pt-PT">Melhor barbeiro do Porto de longe serviço de qualidade</blockquote><figcaption><span class="estrelas" aria-label="5 out of 5 stars">★★★★★</span> JUAN PINTO</figcaption></figure>
+    </div>
+    <div class="avaliacoes-links">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Pentehouse%20Porto&amp;query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">Read them all on Google</a>
+      <a href="https://search.google.com/local/writereview?placeid=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">Leave a review</a>
+    </div>
+  </div>
 </section>
 
 <dialog class="video-modal" id="videoModal" aria-label="Pente House video gallery">
@@ -438,29 +501,6 @@
   </div>
 </dialog>
 
-<section class="booking" id="marcar" tabindex="-1">
-  <div class="booking-head shell reveal">
-    <div><p class="kicker">BOOK</p><h2 class="title">CHOOSE YOUR BARBER</h2><p class="booking-direct">Choose your service and barber. Your request is sent by WhatsApp, and Pentehouse confirms availability after receiving it.</p><p class="selected-service-line" id="selectedServiceLine" aria-live="polite">CHOOSE A SERVICE FIRST</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="See Pente House reviews on Google"><b>Google</b><span>See reviews ↗</span></a><span>MARQUÊS · SINCE 2018</span></div><p class="booking-policy-inline"><b>WITH A BOOKING:</b> you pay at the shop. <b>WALK-IN:</b> service depends on availability. Afternoon bookings: cancel or reschedule up to 6 hours before. Morning bookings: let us know by 20:00 the previous day.</p></div>
-    <div class="payment-rule">
-      <div><span class="pi">▣</span><span>REQUEST BY WHATSAPP<br><b>AVAILABILITY CONFIRMATION</b></span></div><i></i>
-      <div><span class="pi">▰</span><span>AT THE SHOP<br><b>PAY AT YOUR APPOINTMENT</b></span></div>
-    </div>
-  </div>
-  <div class="any-barber-choice shell reveal">
-    <div><p class="kicker">NO PREFERENCE?</p><strong>ANY AVAILABLE BARBER</strong><span>Send the request on WhatsApp and we’ll confirm who is available.</span></div>
-    <button type="button" class="btn light book" data-barber="Any available barber" data-phone="+351 916 605 673">CHECK AVAILABILITY <span>›</span></button>
-  </div>
-  <div class="barbers shell reveal">
-    <article class="barber"><img class="profile-photo" src="/images/rascal-marcacao.webp" alt="Rascal" loading="lazy" decoding="async"><div><h3>RASCAL</h3><p>CEO · PENTE HOUSE BARBER<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram of Rascal (opens in a new tab)">Instagram · @rascal_na <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">CHOOSE RASCAL <span>›</span></button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/grenha-marcacao.webp" alt="Grenha" loading="lazy" decoding="async"><div><h3>GRENHA</h3><p>PENTE HOUSE BARBER · OFF ON TUESDAYS<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram of Grenha (opens in a new tab)">Instagram · @filip3grenha <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">CHOOSE GRENHA <span>›</span></button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya" loading="lazy" decoding="async"><div><h3>BRUNO WAYA</h3><p>PENTE HOUSE BARBER<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram of Bruno Waya (opens in a new tab)">Instagram · @wayawaya_99 <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">CHOOSE BRUNO WAYA <span>›</span></button></div></article>
-  </div>
-  <div class="review-bridge shell reveal">
-    <span>How was your cut? Let us know on Google.</span>
-    <a href="https://search.google.com/local/writereview?placeid=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">LEAVE A GOOGLE REVIEW ↗</a>
-  </div>
-</section>
-
 <section class="local-info" id="contactos">
   <div class="local-intro shell reveal">
     <div>
@@ -468,12 +508,17 @@
       <h2>RUA DA CONSTITUIÇÃO, 656 · SHOP 20</h2>
       <p class="body">We’re a short walk from Marquês Metro, close to Praça do Marquês and Rua de Costa Cabral. Pente House has been in Porto since 2018.</p>
       <div class="local-home-actions">
-        <a class="btn light" href="https://www.google.com/maps/dir/?api=1&destination=Rua+da+Constitui%C3%A7%C3%A3o+656%2C+Loja+20%2C+4200-194+Porto%2C+Portugal&destination_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">OPEN DIRECTIONS ↗</a>
-        <a class="btn" href="/visiting-porto/">VISITING PORTO? <span>›</span></a>
+        <a class="btn light" href="https://www.google.com/maps/dir/?api=1&destination=Rua+da+Constitui%C3%A7%C3%A3o+656%2C+Loja+20%2C+4200-194+Porto%2C+Portugal&destination_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">OPEN DIRECTIONS</a>
+        <a class="btn" href="/todos-os-caminhos-pente-house/">HOW TO GET HERE (PT)</a>
       </div>
     </div>
-    <div class="local-points" aria-label="More information">
-      <a class="local-pill" href="#faq">FREQUENTLY ASKED QUESTIONS</a>
+    <div class="local-points" aria-label="Local guides to Pente House">
+      <a class="local-pill" href="/barbeiro-metro-marques/">BARBER · MARQUÊS METRO (PT)</a>
+      <a class="local-pill" href="/barbearia-rua-constituicao/">BARBERSHOP · RUA DA CONSTITUIÇÃO (PT)</a>
+      <a class="local-pill" href="/todos-os-caminhos-pente-house/">ALL THE WAYS HERE (PT)</a>
+      <a class="local-pill" href="/visiting-porto/" lang="en">VISITING PORTO?</a>
+      <a class="local-pill" href="/penthouse-ou-pentehouse-porto/">PENTHOUSE OR PENTEHOUSE? (PT)</a>
+      <a class="local-pill" href="#faq">QUESTIONS</a>
     </div>
   </div>
   <div class="google-proof shell reveal" aria-label="Pente House contact information">
@@ -481,7 +526,7 @@
       <h3>HOURS AND CONTACT</h3>
       <p><strong>Pente House · Rua da Constituição 656, Loja 20 · 4200-194 Porto.</strong><br>Mon–Fri 10:00–20:00 · Sat 10:00–18:00 · Sunday closed<br><a href="tel:+351916605673">+351 916 605 673</a></p>
     </div>
-    <a class="btn" href="/visiting-porto/">OPEN LOCAL GUIDE <span>›</span></a>
+    <a class="btn" href="/todos-os-caminhos-pente-house/">OPEN LOCAL GUIDE (PT)</a>
   </div>
 </section>
 
@@ -534,12 +579,14 @@
 <section class="final" id="final">
   <div class="stripe left"></div><div class="stripe right"></div>
   <div class="final-grid shell reveal">
-    <div class="final-copy"><p class="kicker" style="margin-bottom:9px">STAY CLEAN</p><h2>READY FOR YOUR NEXT CUT?</h2><button type="button" class="btn red start-booking">▣ BOOK NOW <span>›</span></button></div>
+    <div class="final-copy"><p class="kicker" style="margin-bottom:9px">STAY CLEAN</p><h2>READY FOR YOUR NEXT CUT?</h2><button type="button" class="btn red start-booking">BOOK NOW</button></div>
     <div class="values">STYLE<br>TRUST<br>DISCIPLINE<br>ALWAYS</div>
   </div>
   <footer>
-    <span class="website-relation">OFFICIAL WEBSITE FOR <b>PENTE HOUSE</b> · BARBERSHOP IN MARQUÊS, PORTO</span>
+    <span class="website-relation"><b>PENTE HOUSE</b> · BARBERSHOP IN MARQUÊS, PORTO</span>
     <span>PENTE HOUSE · RUA DA CONSTITUIÇÃO, 656 · SHOP 20 · MARQUÊS · PORTO</span>
+    <span><a href="/privacidade/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy and personal data (PT)</a></span>
+    <span><a href="/termos/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Terms of service (PT)</a></span>
     <span>Christmas photo crops · <a href="https://commons.wikimedia.org/wiki/File:Silver_and_red_Christmas_bow.jpg">Beendy234</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Golden_Christmas_Tree_Ornament.jpg">Noah Wulf</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</span>
   </footer>
 </section>
@@ -547,9 +594,9 @@
 
 <div class="mobile-booking-sticky" aria-label="Book a haircut at Pente House">
   <span><b>PENTE HOUSE</b><small>Mon–Fri 10–20 · Sat 10–18</small></span>
-  <a class="instant-whatsapp-sticky" href="https://wa.me/351916605673?text=Hello!%20I%20found%20your%20Pente%20House%20website.%20Do%20you%20have%20an%20opening%20for%20a%20haircut%20today%3F%20If%20not%2C%20when%20is%20your%20next%20available%20slot%3F%20Thank%20you." target="_blank" rel="noopener noreferrer">ASK ON WHATSAPP</a>
-  <a class="instant-call-sticky" href="tel:+351916605673">CALL</a>
-  <a href="#precos">BOOK A CUT</a>
+  <a class="instant-whatsapp-sticky" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer"><svg class="sticky-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.5C10.5 16.5 7.5 13.5 7 9c0-1.5 1-2.7 2.5-3l1 2.5L9 9.5Z" fill="currentColor"/></svg><span>ASK ON WHATSAPP</span></a>
+  <a class="instant-call-sticky" href="tel:+351916605673"><svg class="sticky-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>CALL</span></a>
+  <a href="#precos"><svg class="sticky-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>BOOK A CUT</span></a>
 </div>
 
 <dialog class="gallery-dialog" id="galleryDialog">
@@ -602,18 +649,18 @@
     </div>
     <p class="booking-date-error" id="bookingDateError" aria-live="polite"></p>
     <p class="booking-time-note">We’ll confirm the time on WhatsApp. Pay at the shop.</p>
-    <p class="booking-time-note">Your details are used to prepare a message on this device. Pente House receives them when you send it on WhatsApp. <a href="/privacidade/" target="_blank" rel="noopener noreferrer" lang="pt-PT">Privacidade (PT)</a>.</p>
+    <p class="booking-time-note">Your details are used to prepare the booking request on this device. Pente House only receives them if you send the message on WhatsApp. Don’t include sensitive data. <a href="/privacidade/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">How we handle your data (PT)</a>.</p>
     <label class="terms-check"><input id="bookingTerms" type="checkbox" required><span>I have read and accept the booking and cancellation conditions.</span></label>
-    <button class="btn red" id="bookingSubmit" type="button">SEND BOOKING REQUEST ON WHATSAPP <span>›</span></button>
+    <button class="btn red" id="bookingSubmit" type="button">SEND BOOKING REQUEST ON WHATSAPP</button>
   </div>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="/scripts/progressive-media.js"></script>
-<script src="/scripts/booking.js"></script>
-<script src="/scripts/pentehouse-en.js"></script>
-<script src="/scripts/pentehouse-language-en.js"></script>
+<script src="/vendor/gsap.min.js" defer></script>
+<script src="/scripts/progressive-media.js" defer></script>
+<script src="/scripts/booking.js" defer></script>
+<script src="/scripts/pentehouse.js" defer></script>
+<script src="/scripts/pentehouse-language-en.js" defer></script>
 <script type="module" src="/natal-pentehouse.js"></script>
+<script src="/scripts/scroll-cadeira.js" defer></script>
 </body>
 </html>
