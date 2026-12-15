@@ -597,7 +597,9 @@ html.scroll-cadeira-on .final{
    ===================================================================== */
 .btn,
 .instant-contact-link,
-.mobile-booking-sticky>a{
+.mobile-booking-sticky>a,
+.price-item .price-copy strong,
+.price-item>b{
   color:#e6e8ec;
   text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.14);
 }
@@ -605,6 +607,7 @@ html.scroll-cadeira-on .final{
 .instant-contact-link,
 .depois-cadeira .instant-contact-link,
 .mobile-booking-sticky>a:last-child,
+.price-item .price-badge,
 .proximo-casa .proximo-seta{
   color:#fff1f3;
   text-shadow:0 -1px 0 rgba(105,0,18,.7),0 1px 0 rgba(255,196,204,.5);
@@ -613,8 +616,25 @@ html.scroll-cadeira-on .final{
   color:#e9edf3;
   text-shadow:0 -1px 0 rgba(0,0,0,.9),0 1px 0 rgba(150,190,255,.18);
 }
+/* Nos serviços, a luz entra pela aresta inferior das letras. */
+.price-item .price-copy{
+  text-shadow:0 -1px 0 rgba(0,0,0,.8),0 .5px 0 rgba(255,255,255,.09);
+}
+@supports (background-clip:text){
+  @media screen and (forced-colors:none){
+    .price-item .price-copy strong,
+    .price-item>b{
+      background:linear-gradient(180deg,#929aa6 0%,#d1d6dd 34%,#f4f5f7 85%);
+      background-clip:text;
+      color:transparent;
+      text-shadow:none;
+      filter:drop-shadow(0 -1px 0 #000) drop-shadow(0 1px 0 rgba(255,255,255,.23));
+    }
+  }
+}
 /* Os ícones dentro dos botões ficam gravados da mesma maneira. */
 .btn svg,
+.price-item .price-icon,
 .mobile-booking-sticky .sticky-icone{
   filter:drop-shadow(0 -1px 0 rgba(0,0,0,.7)) drop-shadow(0 1px 0 rgba(255,255,255,.14));
 }
