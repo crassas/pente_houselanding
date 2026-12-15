@@ -865,3 +865,131 @@ html.scroll-cadeira-on body{padding-top:0!important}
 @media (prefers-reduced-motion:reduce){
   .avaliacao{transition:none;filter:none;transform:none}
 }
+
+/* =====================================================================
+   BARBEIROS — os três lado a lado, do mesmo tamanho, todos à vista:
+   ninguém fica escondido num carrossel nem «escolhido» por defeito.
+   Cartões compactos em vidro escuro com grão (textura de tinta mate),
+   aresta de luz em cima e o halo do LED por trás.
+   ===================================================================== */
+.barbers,
+.barbers.shell{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:10px!important;
+  height:auto!important;
+  overflow:visible!important;
+  padding:0!important;
+  width:var(--shell)!important;
+  margin:14px auto 0!important;
+  scroll-snap-type:none!important;
+}
+.barber{
+  flex:none!important;
+  height:auto!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:8px!important;
+  padding:14px 10px 12px!important;
+  border-radius:16px!important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 60% at 50% 0,rgba(255,255,255,.07),transparent 60%),
+    linear-gradient(180deg,#1b1e24,#0e1014 70%,#121418)!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+}
+.barber.arcade-focus{border-color:rgba(255,255,255,.09)!important;transform:none!important}
+.barber.arcade-focus::after,.barber::after{content:none!important}
+.barber>div{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}
+.barber img.profile-photo,
+.barber img{
+  width:72px!important;height:72px!important;
+  border-radius:50%;
+  box-shadow:0 0 0 2px rgba(255,255,255,.12),0 0 0 5px rgba(0,0,0,.35),0 8px 18px -6px rgba(0,0,0,.8);
+}
+.barber h3{font-size:22px!important;line-height:.9!important;margin:0 0 4px!important}
+.barber p{
+  margin:0 0 6px!important;
+  font:500 10px/1.35 Inter,sans-serif!important;
+  letter-spacing:.04em!important;
+  color:#aab0b9!important;
+}
+.barber p br,.barber .barber-phone{display:none}
+.barber-instagram{font-size:11px!important;margin-bottom:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barber .btn,
+.barber .btn.light.book{
+  width:100%!important;
+  min-width:0!important;
+  min-height:38px!important;
+  height:38px!important;
+  padding:0 10px!important;
+  font-size:13px!important;
+  margin-top:auto;
+}
+.barber-videos{min-height:30px;margin:0 0 6px;font-size:12px}
+.barber-videos::before{width:18px;height:18px;background-size:7px 8px,auto,auto}
+
+/* «Qualquer barbeiro»: uma linha compacta, não um cartão gigante. */
+.any-barber-choice{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  gap:12px!important;padding:12px 14px!important;border-radius:16px!important;
+}
+.any-barber-choice strong{font-size:19px!important}
+.any-barber-choice span:not(.estrelas){font-size:11px!important;line-height:1.35}
+.any-barber-choice .btn{flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:38px!important;height:38px!important;padding:0 16px!important;font-size:13px!important}
+
+@media (min-width:900px){
+  .barber{flex-direction:row!important;text-align:left;align-items:center;padding:14px!important;gap:14px!important}
+  .barber>div{align-items:flex-start}
+  .barber img.profile-photo,.barber img{width:84px!important;height:84px!important;flex:0 0 auto}
+  .barber .btn{width:auto!important;padding:0 18px!important}
+}
+@media (max-width:380px){
+  .barbers{gap:7px!important}
+  .barber{padding:12px 7px 10px!important}
+  .barber img.profile-photo,.barber img{width:62px!important;height:62px!important}
+  .barber h3{font-size:19px!important}
+}
+
+/* Telemóvel: três retângulos iguais, um por baixo do outro —
+   foto | nome, função, Instagram | Escolher. */
+@media (max-width:899px){
+  .barbers,.barbers.shell{grid-template-columns:1fr!important;gap:10px!important}
+  .barber{
+    display:grid!important;
+    grid-template-columns:60px minmax(0,1fr) auto;
+    grid-auto-rows:auto;
+    align-items:center;
+    column-gap:12px!important;row-gap:2px!important;
+    text-align:left!important;
+    padding:12px 12px!important;
+  }
+  .barber>div{display:contents}
+  .barber img.profile-photo,.barber img{grid-column:1;grid-row:1/span 4;width:60px!important;height:60px!important;align-self:center}
+  .barber h3{grid-column:2;font-size:21px!important;margin:0!important}
+  .barber p{grid-column:2;margin:0!important}
+  .barber-instagram{grid-column:2;margin:0!important;font-size:11px!important}
+  .barber-videos{grid-column:2;justify-self:start;margin:2px 0 0!important}
+  .barber .btn,.barber .btn.light.book{grid-column:3;grid-row:1/span 4;align-self:center;width:auto!important;padding:0 14px!important;margin:0!important}
+}
+/* Mesma oportunidade: sem destaque rotativo e todos da mesma altura. */
+.barbers,.barbers.shell{grid-auto-rows:1fr!important}
+.barber,
+.barber.arcade-focus,
+.barber:focus-within{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 -1px 0 rgba(0,0,0,.55),
+    0 22px 44px -26px rgba(0,0,0,.9),
+    0 0 34px -14px rgba(var(--sala-led-azul),.14)!important;
+}
+@media (hover:hover){
+  .barber:hover{
+    border-color:rgba(var(--sala-led-azul),.45)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 46px -26px rgba(0,0,0,.9),0 0 46px -12px rgba(var(--sala-led-azul),.42)!important;
+  }
+}
+@media (max-width:899px){.barber{align-content:center!important}}
