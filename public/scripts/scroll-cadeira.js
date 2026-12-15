@@ -33,6 +33,16 @@
     return Math.min(1, Math.max(0, -r.top / percurso));
   }
 
+  /* Caminho sem cauda lenta: o momento da cadeira virada
+     chega aos 92% do percurso e assenta nos últimos 8%,
+     em vez de arrastar devagar até ao fim. Curva suave de
+     saída (expoente 1.3) para a aproximação ser contínua
+     e a chegada decidida, reversível ao subir. */
+  function caminho(p) {
+    var q = Math.min(1, Math.max(0, p / 0.92));
+    return 1 - Math.pow(1 - q, 1.3);
+  }
+
   /* Header: surge de cima ao chegar aos serviços (#precos),
      recolhe ao voltar acima deles. Sem saltos: é fixed e só
      muda transform. Foco de teclado mostra-o via CSS. */
@@ -148,9 +158,9 @@
       var inicio = window.scrollY;
       var distancia = destino - inicio;
       if (Math.abs(distancia) < 4) return;
-      /* 7s desde o hero; se já estiver a meio, proporcional. */
+      /* 6s desde o hero; se já estiver a meio, proporcional. */
       var percurso = seccao.offsetHeight;
-      var duracao = Math.max(1800, Math.min(7000, 7000 * Math.abs(distancia) / Math.max(1, percurso)));
+      var duracao = Math.max(1600, Math.min(6000, 6000 * Math.abs(distancia) / Math.max(1, percurso)));
       var t0 = null;
       aEntrar = true;
       document.documentElement.classList.add("entrar-a-correr");
@@ -163,7 +173,10 @@
         if (!aEntrar) return;
         if (t0 === null) t0 = agora;
         var t = Math.min(1, (agora - t0) / duracao);
-        var e = t * t * t * (t * (t * 6 - 15) + 10); // smootherstep
+        /* Quase linear com pontas suaves: sem arranque nem
+           chegada a arrastar como o smootherstep fazia. */
+        var suave = t * t * t * (t * (t * 6 - 15) + 10);
+        var e = t * 0.68 + suave * 0.32;
         window.scrollTo(0, inicio + distancia * e);
         if (t < 1) {
           entrarRaf = requestAnimationFrame(passoEntrada);
@@ -229,7 +242,7 @@
           frameSeguinte.src = urls[j];
           seguinteAtual = j;
         }
-        frameSeguinte.style.opacity = frac.toFixed(3);
+        frameSeguinte.style.opacity = (frac * frac * (3 - 2 * frac)).toFixed(3);
       } else {
         frameSeguinte.style.opacity = "0";
       }
@@ -238,9 +251,9 @@
     function passoFrames() {
       var p = progresso();
       letras(p);
-      pAtual += (p - pAtual) * 0.18;
-      if (Math.abs(p - pAtual) < 0.001) pAtual = p;
-      mostrar(pAtual);
+      pAtual += (p - pAtual) * 0.32;
+      if (Math.abs(p - pAtual) < 0.002) pAtual = p;
+      mostrar(caminho(pAtual));
       if (Math.abs(p - pAtual) > 0.001 || (p > 0 && p < 1)) {
         requestAnimationFrame(passoFrames);
       } else {
@@ -282,10 +295,10 @@
     var p = progresso();
     letras(p);
     if (pronto && video.duration) {
-      alvo = p * Math.max(0, video.duration - 0.05);
-      atual += (alvo - atual) * 0.22;
+      alvo = caminho(p) * Math.max(0, video.duration - 0.05);
+      atual += (alvo - atual) * 0.34;
       if (Math.abs(alvo - atual) < 0.01) atual = alvo;
-      if (!video.seeking && Math.abs(video.currentTime - atual) > 0.015) {
+      if (!video.seeking && Math.abs(video.currentTime - atual) > 0.01) {
         try { video.currentTime = atual; } catch (e) {}
       }
     }
