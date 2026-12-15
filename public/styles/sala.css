@@ -731,3 +731,41 @@ html.scroll-cadeira-on .final{
   .btn:active,.instant-contact-link:active,.mobile-booking-sticky>a:active,
   .price-item:active,.video-teaser:active,.grenha-video-card:active,.faq-link-card:active{transform:none!important}
 }
+
+/* =====================================================================
+   ENTRADA NA EQUIPA — a cadeira não acaba num corte: a imagem dissolve-
+   -se na sala por baixo e a secção da equipa sobe por cima dela,
+   enquanto a cadeira recua e escurece (o motor controla o recuo).
+   ===================================================================== */
+.scroll-cadeira-palco{
+  -webkit-mask-image:linear-gradient(180deg,#000 68%,rgba(0,0,0,.6) 84%,transparent);
+  mask-image:linear-gradient(180deg,#000 68%,rgba(0,0,0,.6) 84%,transparent);
+  background:transparent;
+}
+.scroll-cadeira-palco-dentro{position:absolute;inset:0;will-change:transform,opacity;transform-origin:50% 40%}
+html.scroll-cadeira-on .about{
+  position:relative;
+  z-index:2;
+  margin-top:-34svh;
+  padding-top:12svh;
+}
+/* Uma sombra suave por cima da equipa, como a luz do teto a cair. */
+html.scroll-cadeira-on .about::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:22svh;
+  pointer-events:none;
+  background:radial-gradient(80% 100% at 50% 0,rgba(220,232,255,.05),transparent 70%);
+}
+
+/* «Próximo» mais pequeno, parado, a condizer com os outros botões. */
+.hero-copy .btn.proximo-casa{
+  min-height:44px!important;
+  padding:4px 5px 4px 18px!important;
+  gap:10px!important;
+  font-size:13px!important;
+  animation:none!important;
+}
+.proximo-casa,.proximo-casa *{animation:none!important}
+.proximo-casa .proximo-seta{width:34px!important;height:34px!important;font-size:17px!important}

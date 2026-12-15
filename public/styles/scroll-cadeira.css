@@ -143,7 +143,8 @@ html.entrar-a-correr{scroll-behavior:auto!important}
   object-position:center;
   display:block;
 }
-.scroll-cadeira-frame-seguinte{opacity:0}
+.scroll-cadeira-tela{opacity:0}
+.scroll-cadeira-tela.pronta{opacity:1}
 /* Luz da sala por cima das imagens + saída a fundir na parede. */
 .scroll-cadeira-palco::after{
   content:"";
