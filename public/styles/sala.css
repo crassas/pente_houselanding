@@ -622,3 +622,112 @@ html.scroll-cadeira-on .final{
   text-shadow:0 1px 0 rgba(120,0,16,.5);
   box-shadow:inset 0 1px 0 rgba(255,220,224,.75),inset 0 -2px 4px rgba(110,0,18,.5),0 6px 16px rgba(217,43,56,.4);
 }
+
+/* =====================================================================
+   LETRAS CRAVADAS — a letra parece gravada no próprio botão: a parede
+   de cima do sulco faz sombra e a aresta de baixo apanha a luz do teto.
+   Desvio de 1px (fino nos ecrãs de telemóvel), sem contornos grossos:
+   sulco limpo, não buraco de jogo de 8 bits.
+   ===================================================================== */
+.btn,
+.instant-contact-link,
+.mobile-booking-sticky>a{
+  color:#e6e8ec;
+  text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.14);
+}
+.btn.light{
+  color:#262a31;
+  text-shadow:0 -1px 0 rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.95);
+}
+.btn.red,
+.instant-contact-link,
+.depois-cadeira .instant-contact-link,
+.mobile-booking-sticky>a:last-child,
+.proximo-casa .proximo-seta{
+  color:#fff1f3;
+  text-shadow:0 -1px 0 rgba(105,0,18,.7),0 1px 0 rgba(255,196,204,.5);
+}
+.hero-copy .btn.proximo-casa .proximo-texto{
+  color:#e9edf3;
+  text-shadow:0 -1px 0 rgba(0,0,0,.9),0 1px 0 rgba(150,190,255,.18);
+}
+/* Os ícones dentro dos botões ficam gravados da mesma maneira. */
+.btn svg,
+.mobile-booking-sticky .sticky-icone{
+  filter:drop-shadow(0 -1px 0 rgba(0,0,0,.7)) drop-shadow(0 1px 0 rgba(255,255,255,.14));
+}
+.btn.light svg{filter:drop-shadow(0 -1px 0 rgba(0,0,0,.25)) drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+
+/* =====================================================================
+   CARREGAR = EMBUTIR — ao tocar, a tecla afunda na faixa: perde a
+   sombra no chão, ganha sombra por dentro, o verniz apaga-se e a
+   letra fica mais funda. Entra rápido (80 ms) e sai suave (220 ms),
+   como uma tecla com mola.
+   ===================================================================== */
+.btn,
+.instant-contact-link,
+.mobile-booking-sticky>a,
+.proximo-casa .proximo-seta{
+  transition:
+    transform .22s cubic-bezier(.23,1,.32,1),
+    box-shadow .22s cubic-bezier(.23,1,.32,1),
+    filter .22s cubic-bezier(.23,1,.32,1);
+}
+.btn::before,.instant-contact-link::before{transition:opacity .22s cubic-bezier(.23,1,.32,1)}
+
+.btn:active,
+.btn.light:active,
+.btn.red:active,
+.instant-contact-link:active,
+.mobile-booking-sticky>a:active,
+.mobile-booking-sticky>a:not(:last-child):active,
+.hero-copy .btn.proximo-casa:active{
+  transition-duration:.08s;
+  transform:translateY(1.5px) scale(.975)!important;
+  filter:brightness(.93);
+  box-shadow:
+    inset 0 3px 6px rgba(0,0,0,.6),
+    inset 0 1px 2px rgba(0,0,0,.55),
+    inset 0 0 0 1px rgba(0,0,0,.35),
+    0 0 0 rgba(0,0,0,0)!important;
+}
+.btn.light:active{
+  box-shadow:
+    inset 0 3px 6px rgba(40,46,58,.45),
+    inset 0 1px 2px rgba(40,46,58,.4),
+    inset 0 0 0 1px rgba(0,0,0,.12)!important;
+}
+.btn:active::before,.instant-contact-link:active::before{opacity:.12;transition-duration:.08s}
+.btn.light:active{text-shadow:0 -1px 0 rgba(0,0,0,.38),0 1px 0 rgba(255,255,255,.8)}
+.proximo-casa:active .proximo-seta{
+  transition-duration:.08s;
+  transform:scale(.92);
+  box-shadow:inset 0 2px 5px rgba(90,0,14,.7),inset 0 0 0 1px rgba(90,0,14,.4);
+}
+
+/* Cartões e miniaturas também se mexem ao toque: afundam um nadinha. */
+.price-item,
+.video-teaser,
+.grenha-video-card,
+.faq-link-card,
+.barber,
+.local-card{
+  transition:
+    transform .24s cubic-bezier(.23,1,.32,1),
+    box-shadow .24s cubic-bezier(.23,1,.32,1),
+    border-color .24s ease,
+    background .24s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.price-item:active,
+.video-teaser:active,
+.grenha-video-card:active,
+.faq-link-card:active{
+  transition-duration:.08s;
+  transform:translateY(1px) scale(.985)!important;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.3)!important;
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.instant-contact-link:active,.mobile-booking-sticky>a:active,
+  .price-item:active,.video-teaser:active,.grenha-video-card:active,.faq-link-card:active{transform:none!important}
+}

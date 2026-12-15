@@ -287,6 +287,10 @@
     }, { passive: true });
   }
 
+  /* O Safari do iPhone só mostra o estado «a carregar» (:active)
+     se a página escutar toques; sem isto, os botões não afundavam. */
+  document.addEventListener("touchstart", function () {}, { passive: true });
+
   /* «PRÓXIMO»: auto-scroll cinemático pela animação até ao fim
      dela, já a ver a equipa a seguir. Para ao primeiro toque,
      scroll, roda ou tecla. */
