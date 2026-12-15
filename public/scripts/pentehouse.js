@@ -376,38 +376,21 @@ function startHeroTitleCycle(){
   },2400);
 }
 const heroFeatureItems=[...document.querySelectorAll(".hero-features .feature")];
-const barberCards=[...document.querySelectorAll(".barber")];
-let heroFeatureIndex=0,barberIndex=0;
-function rotateArcadeFocus(items,index){
-  items.forEach((el,i)=>el.classList.toggle("arcade-focus",i===index));
-}
 if(!reduceMotion){
-  if(heroFeatureItems.length){
-    rotateArcadeFocus(heroFeatureItems,heroFeatureIndex);
-    setInterval(()=>{heroFeatureIndex=(heroFeatureIndex+1)%heroFeatureItems.length;rotateArcadeFocus(heroFeatureItems,heroFeatureIndex)},1450);
-  }
-
-}
-
-
-// First-entry scroll reveals are handled by progressive-media.js.
-
-if(!reduceMotion){
-  const motionGroups=[
-    [...document.querySelectorAll(".price-item")],
-    [...document.querySelectorAll(".gallery-card")],
-    [...document.querySelectorAll(".local-card")]
-  ].filter(group=>group.length);
-  const motionIndexes=motionGroups.map(()=>0);
-  motionGroups.forEach((group,g)=>{
-    group[0]?.classList.add("motion-active");
+  function rotateHighlight(items,className,delay){
+    if(!items.length)return;
+    let index=0;
+    items[index].classList.add(className);
+    if(items.length===1)return;
     setInterval(()=>{
-      group[motionIndexes[g]]?.classList.remove("motion-active");
-      motionIndexes[g]=(motionIndexes[g]+1)%group.length;
-      group[motionIndexes[g]]?.classList.add("motion-active");
-    },g===1?2100:2600+(g*350));
-  });
-
+      items[index].classList.remove(className);
+      index=(index+1)%items.length;
+      items[index].classList.add(className);
+    },delay);
+  }
+  rotateHighlight(heroFeatureItems,"arcade-focus",1450);
+  rotateHighlight(document.querySelectorAll(".price-item"),"motion-active",2600);
+  rotateHighlight(document.querySelectorAll(".gallery-card"),"motion-active",2100);
 }
 
 let galleryAutoTimer=null, galleryVisible=false;
