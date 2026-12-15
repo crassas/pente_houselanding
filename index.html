@@ -227,7 +227,7 @@
       <h2 class="title about-title" data-ph-depth="mid"><span class="about-red">A NOSSA</span> <span class="about-white">EQUIPA</span></h2>
       <p class="body">O <b>Rascal</b>, o <b>Grenha</b> e o <b>Bruno Waya</b> cortam na Pente House, junto ao Marquês. Vê os cortes da equipa e escolhe quem te vai atender.</p>
       <p class="stay">STAY CLEAN.</p>
-      <a class="btn neve-botao" href="#galeria">VER OS CORTES<i class="neve-acumulada" aria-hidden="true"></i></a>
+      <a class="btn neve-botao" href="#marcar">ESCOLHER O MEU BARBEIRO<i class="neve-acumulada" aria-hidden="true"></i></a>
     </div>
     <figure class="about-photo reveal" aria-label="Vídeo de apresentação da Pente House">
       <video class="about-video" id="aboutVideoPreview" muted loop playsinline preload="none" data-progressive-preview poster="/images/pentehouse-tour-poster.webp">
@@ -246,15 +246,34 @@
 </section>
 
 
+<section class="booking" id="marcar" tabindex="-1">
+  <div class="booking-head shell reveal">
+    <div><p class="kicker">A EQUIPA</p><h2 class="title" data-ph-depth="mid">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe quem te corta e a seguir o serviço. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine" aria-live="polite">O SERVIÇO ESCOLHES A SEGUIR</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>Google</b><span>Ver avaliações ↗</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
+    <div class="payment-rule">
+      <div><span class="pi">▣</span><span>PEDIDO POR WHATSAPP<br><b>CONFIRMAÇÃO DE DISPONIBILIDADE</b></span></div><i></i>
+      <div><span class="pi">▰</span><span>NA BARBEARIA<br><b>PAGAS NO DIA DA MARCAÇÃO</b></span></div>
+    </div>
+  </div>
+  <div class="any-barber-choice shell reveal" data-ph-depth="close">
+    <div><p class="kicker">SEM PREFERÊNCIA?</p><strong>QUALQUER BARBEIRO</strong><span>Envia o pedido por WhatsApp e confirmamos quem tem disponibilidade.</span></div>
+    <button type="button" class="btn light book" data-barber="Qualquer barbeiro" data-phone="+351 916 605 673">PEDIR DISPONIBILIDADE</button>
+  </div>
+  <div class="barbers shell reveal">
+    <article class="barber"><img class="profile-photo" src="/images/rascal-marcacao.webp" alt="Rascal" loading="lazy" decoding="async"><div><h3>RASCAL</h3><p>CEO · BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Rascal (abre num novo separador)">Instagram · @rascal_na <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">ESCOLHER RASCAL</button></div></article>
+    <article class="barber" id="grenha"><img class="profile-photo" src="/images/grenha-marcacao.webp" alt="Grenha" loading="lazy" decoding="async"><div><h3>GRENHA</h3><p>BARBEIRO PENTE HOUSE · FOLGA À TERÇA-FEIRA<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Grenha (abre num novo separador)">Instagram · @filip3grenha <span aria-hidden="true">↗</span></a><button type="button" class="barber-videos" data-grenha-video="0">Ver os 4 vídeos do Grenha</button><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">ESCOLHER GRENHA</button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya" loading="lazy" decoding="async"><div><h3>BRUNO WAYA</h3><p>BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Bruno Waya (abre num novo separador)">Instagram · @wayawaya_99 <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">ESCOLHER BRUNO</button></div></article>
+  </div>
+</section>
+
 <section class="prices" id="precos" tabindex="-1">
   <div class="shell">
     <div class="prices-head reveal">
       <div><p class="kicker">SERVIÇOS</p><h2 class="title" data-ph-depth="mid">ESCOLHE O TEU CORTE</h2></div>
-      <p id="serviceHint" aria-live="polite">Toca no serviço que queres. A seguir escolhes o barbeiro e fazes o pedido de marcação.</p>
+      <p id="serviceHint" aria-live="polite">Toca no serviço que queres e o pedido segue para o barbeiro que escolheste.</p>
     </div>
-    <div class="booking-flow reveal" data-ph-depth="close" aria-label="Etapas da marcação">
-      <span class="active" data-flow-step="service"><b>01</b> SERVIÇO</span><i></i>
-      <span data-flow-step="barber"><b>02</b> BARBEIRO</span><i></i>
+    <div class="booking-flow reveal" data-ph-depth="close" data-ordem="barbeiro" aria-label="Etapas da marcação">
+      <span data-flow-step="barber"><b>01</b> BARBEIRO</span><i></i>
+      <span class="active" data-flow-step="service"><b>02</b> SERVIÇO</span><i></i>
       <span data-flow-step="reserve"><b>03</b> RESERVA</span>
     </div>
     <div class="price-grid reveal" aria-label="Escolher serviço na Pente House">
@@ -267,6 +286,14 @@
       <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Relaxamento capilar — 6 €" data-service-id="relaxamento-capilar"><span class="price-icon" aria-hidden="true">R</span><span class="price-copy"><strong>Relaxamento capilar</strong><small>serviço capilar</small></span><b>6 €</b></button></h3>
       <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Contornos — 5 €" data-service-id="contornos"><span class="price-icon" aria-hidden="true">C</span><span class="price-copy"><strong>Contornos</strong><small>linha e acabamento</small></span><b>5 €</b></button></h3>
     </div>
+  </div>
+</section>
+
+<section class="depois-cadeira shell" data-ph-depth="close" id="depois-cadeira" tabindex="-1" aria-label="Reservar corte ou perguntar por vagas">
+  <a class="btn light" href="#precos">RESERVAR O MEU CORTE</a>
+  <div class="instant-contact" aria-label="Contactar a Pente House pelo WhatsApp">
+    <div class="instant-contact-text"><b>VAGAS PARA CORTE</b><span>Queres cortar o cabelo? Pergunta diretamente à equipa, sem preencher o formulário.</span></div>
+    <a class="instant-contact-link" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">PERGUNTAR POR VAGAS</a>
   </div>
 </section>
 
@@ -287,22 +314,7 @@
       <button class="video-teaser" type="button" data-video-index="1"><video muted loop playsinline preload="none" data-progressive-preview aria-hidden="true" poster="/media/reels/Da_OkRyq9kg.jpg"><source data-src="/media/reels/Da_OkRyq9kg.mp4" type="video/mp4"></video><span class="video-play" aria-hidden="true"><span></span></span><small>Corte clássico</small></button>
       <button class="video-teaser" type="button" data-video-index="2"><video muted loop playsinline preload="none" data-progressive-preview aria-hidden="true" poster="/media/reels/DOQ9OXLiKMI.jpg"><source data-src="/media/reels/DOQ9OXLiKMI.mp4" type="video/mp4"></video><span class="video-play" aria-hidden="true"><span></span></span><small>Taper</small></button>
     </div>
-    <a class="btn media-page-link" href="/galeria/#videos">Ver os 16 vídeos <span aria-hidden="true">›</span></a>
-  </div>
-  <div class="grenha-strip shell reveal" id="grenha" aria-label="Grenha">
-    <div class="grenha-strip-intro">
-      <img src="/images/grenha-marcacao.webp" alt="Grenha, barbeiro da Pente House" loading="lazy" decoding="async">
-      <div>
-        <p class="kicker">4 vídeos</p>
-        <h3>GRENHA</h3>
-      </div>
-    </div>
-    <div class="grenha-video-row">
-      <button class="grenha-video-card" type="button" data-grenha-video="0" aria-label="Processo · Ver vídeo do Grenha"><img src="/media/grenha/DPFGBodDJqU.jpg" alt="" loading="lazy" decoding="async"><b>Processo</b><span class="grenha-play" aria-hidden="true">▶</span></button>
-      <button class="grenha-video-card" type="button" data-grenha-video="1" aria-label="Resultado · Ver vídeo do Grenha"><img src="/media/grenha/DPHpCGqiIrh.jpg" alt="" loading="lazy" decoding="async"><b>Resultado</b><span class="grenha-play" aria-hidden="true">▶</span></button>
-      <button class="grenha-video-card" type="button" data-grenha-video="2" aria-label="Transformação · Ver vídeo do Grenha"><img src="/media/grenha/DPUUDg1iFr8.jpg" alt="" loading="lazy" decoding="async"><b>Transformação</b><span class="grenha-play" aria-hidden="true">▶</span></button>
-      <button class="grenha-video-card" type="button" data-grenha-video="3" aria-label="Desenho · Ver vídeo do Grenha"><img src="/media/grenha/DQklNBaiLWh.jpg" alt="" loading="lazy" decoding="async"><b>Desenho</b><span class="grenha-play" aria-hidden="true">▶</span></button>
-    </div>
+    <a class="btn media-page-link" href="/galeria/#videos">Ver os 16 vídeos</a>
   </div>
   <!-- Waya stays hidden until his uploaded videos are available. -->
   <div class="grenha-strip shell" id="waya" aria-label="Waya" hidden><h3>WAYA</h3><div class="grenha-video-row"></div></div>
@@ -318,7 +330,34 @@
     </div>
     <button class="arrow next" id="next" aria-label="Fotos seguintes">›</button>
   </div>
+  <div class="trabalho-marcar shell reveal">
+    <p>Gostaste de um corte? Escolhe quem to faz.</p>
+    <a class="btn red" href="#marcar">MARCAR O MEU CORTE</a>
+  </div>
   
+</section>
+
+<section class="avaliacoes" id="avaliacoes" aria-label="Avaliações no Google">
+  <div class="shell avaliacoes-shell reveal">
+    <div class="avaliacoes-head">
+      <p class="kicker">NO GOOGLE</p>
+      <h2 class="title">O QUE DIZEM DE NÓS</h2>
+    </div>
+    <div class="avaliacoes-palco" aria-live="off">
+      <figure class="avaliacao"><blockquote>Qualidade dos cortes acima da médiae sobretudo consistentes, malta impecável…</blockquote><figcaption><span class="estrelas" aria-label="5 estrelas em 5">★★★★★</span> Daniel Ferreira</figcaption></figure>
+      <figure class="avaliacao"><blockquote>Desde o atendimento ao serviço,5 estrelas.!! Não ficam desiludidos com o resultado e são bem aconselhados no processo do corte.</blockquote><figcaption><span class="estrelas" aria-label="5 estrelas em 5">★★★★★</span> João Pedro Lima</figcaption></figure>
+      <figure class="avaliacao"><blockquote>Atendimento impecável o serviço é ótimo e o Bruno sempre pontual.</blockquote><figcaption><span class="estrelas" aria-label="5 estrelas em 5">★★★★★</span> Leonardo Paixão Cardoso</figcaption></figure>
+      <figure class="avaliacao"><blockquote lang="en">Great crew, amazing cuts if you need something fresh. And good prices . Highly recommend , great group of barbers</blockquote><figcaption><span class="estrelas" aria-label="5 estrelas em 5">★★★★★</span> Jacob Magalhaes</figcaption></figure>
+      <figure class="avaliacao"><blockquote>Entro feio, saio bonito. Serviço sempre impecável!…</blockquote><figcaption><span class="estrelas" aria-label="5 estrelas em 5">★★★★★</span> Gonçalo Lopes</figcaption></figure>
+      <figure class="avaliacao"><blockquote>Serviços fantásticos, excelente ambiente e muito boas pessoas. Atendimento rápido e consistente, os melhores barbeiros do Porto, na minha opinião.O meu cabelo é muito grosso, volumoso e desobediente e eles cortam facilmente …</blockquote><figcaption><span class="estrelas" aria-label="5 estrelas em 5">★★★★★</span> Orlando Gaspar</figcaption></figure>
+      <figure class="avaliacao"><blockquote>Corte 5 estrelas, ótimo barbeiro e ambiente incrível</blockquote><figcaption><span class="estrelas" aria-label="5 estrelas em 5">★★★★★</span> Francisco Carvalho</figcaption></figure>
+      <figure class="avaliacao"><blockquote>Melhor barbeiro do Porto de longe serviço de qualidade</blockquote><figcaption><span class="estrelas" aria-label="5 estrelas em 5">★★★★★</span> JUAN PINTO</figcaption></figure>
+    </div>
+    <div class="avaliacoes-links">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Pentehouse%20Porto&amp;query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">Ler todas no Google</a>
+      <a href="https://search.google.com/local/writereview?placeid=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">Deixar a minha avaliação</a>
+    </div>
+  </div>
 </section>
 
 <dialog class="video-modal" id="videoModal" aria-label="Galeria de vídeos Pente House">
@@ -350,37 +389,6 @@
     <div class="grenha-modal-stage" id="grenhaStage"><div class="grenha-modal-empty">ESCOLHE UM VÍDEO</div></div>
   </div>
 </dialog>
-
-<section class="booking" id="marcar" tabindex="-1">
-  <div class="booking-head shell reveal">
-    <div><p class="kicker">MARCAR HORÁRIO</p><h2 class="title" data-ph-depth="mid">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine" aria-live="polite">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>Google</b><span>Ver avaliações ↗</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
-    <div class="payment-rule">
-      <div><span class="pi">▣</span><span>PEDIDO POR WHATSAPP<br><b>CONFIRMAÇÃO DE DISPONIBILIDADE</b></span></div><i></i>
-      <div><span class="pi">▰</span><span>NA BARBEARIA<br><b>PAGAS NO DIA DA MARCAÇÃO</b></span></div>
-    </div>
-  </div>
-  <div class="any-barber-choice shell reveal" data-ph-depth="close">
-    <div><p class="kicker">SEM PREFERÊNCIA?</p><strong>QUALQUER BARBEIRO</strong><span>Envia o pedido por WhatsApp e confirmamos quem tem disponibilidade.</span></div>
-    <button type="button" class="btn light book" data-barber="Qualquer barbeiro" data-phone="+351 916 605 673">PEDIR DISPONIBILIDADE</button>
-  </div>
-  <div class="barbers shell reveal">
-    <article class="barber"><img class="profile-photo" src="/images/rascal-marcacao.webp" alt="Rascal" loading="lazy" decoding="async"><div><h3>RASCAL</h3><p>CEO · BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Rascal (abre num novo separador)">Instagram · @rascal_na <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">ESCOLHER RASCAL</button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/grenha-marcacao.webp" alt="Grenha" loading="lazy" decoding="async"><div><h3>GRENHA</h3><p>BARBEIRO PENTE HOUSE · FOLGA À TERÇA-FEIRA<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Grenha (abre num novo separador)">Instagram · @filip3grenha <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">ESCOLHER GRENHA</button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya" loading="lazy" decoding="async"><div><h3>BRUNO WAYA</h3><p>BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Bruno Waya (abre num novo separador)">Instagram · @wayawaya_99 <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">ESCOLHER BRUNO</button></div></article>
-  </div>
-  <div class="review-bridge shell reveal">
-    <span>Como ficou o corte? Conta-nos no Google.</span>
-    <a href="https://search.google.com/local/writereview?placeid=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">AVALIAR NO GOOGLE ↗</a>
-  </div>
-</section>
-
-<section class="depois-cadeira shell" data-ph-depth="close" id="depois-cadeira" tabindex="-1" aria-label="Reservar corte ou perguntar por vagas">
-  <a class="btn light" href="#precos">RESERVAR O MEU CORTE</a>
-  <div class="instant-contact" aria-label="Contactar a Pente House pelo WhatsApp">
-    <div class="instant-contact-text"><b>VAGAS PARA CORTE</b><span>Queres cortar o cabelo? Pergunta diretamente à equipa, sem preencher o formulário.</span></div>
-    <a class="instant-contact-link" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">PERGUNTAR POR VAGAS</a>
-  </div>
-</section>
 
 <section class="local-info" id="contactos">
   <div class="local-intro shell reveal">

@@ -345,6 +345,32 @@
      se a página escutar toques; sem isto, os botões não afundavam. */
   document.addEventListener("touchstart", function () {}, { passive: true });
 
+  /* Avaliações do Google: uma de cada vez, a desvanecer. Só rodam
+     quando estão à vista; tocar passa à seguinte. */
+  (function () {
+    var palco = document.querySelector(".avaliacoes-palco");
+    if (!palco) return;
+    var itens = palco.querySelectorAll(".avaliacao");
+    if (!itens.length) return;
+    var atual = 0, relogio = 0, visivel = false;
+    itens[0].classList.add("ativa");
+    function mostrar(n) {
+      itens[atual].classList.remove("ativa");
+      atual = (n + itens.length) % itens.length;
+      itens[atual].classList.add("ativa");
+    }
+    function parar() { clearInterval(relogio); relogio = 0; }
+    function andar() {
+      parar();
+      if (visivel && !reduzido && !document.hidden) relogio = setInterval(function () { mostrar(atual + 1); }, 5200);
+    }
+    palco.addEventListener("click", function () { mostrar(atual + 1); andar(); });
+    document.addEventListener("visibilitychange", andar);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; andar(); }, { threshold: 0.3 }).observe(palco);
+    } else { visivel = true; andar(); }
+  })();
+
   /* «PRÓXIMO»: auto-scroll cinemático pela animação até ao fim
      dela, já a ver a equipa a seguir. Para ao primeiro toque,
      scroll, roda ou tecla. */

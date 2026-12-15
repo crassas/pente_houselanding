@@ -145,7 +145,17 @@
       else step.removeAttribute("aria-current");
     });
   }
-  showStep("service");
+  /* Na página portuguesa escolhe-se primeiro o barbeiro (data-ordem). */
+  const barbeiroPrimeiro=!!document.querySelector('.booking-flow[data-ordem="barbeiro"]');
+  function etapaAtual(){
+    if(bookingDialog.open)return "reserve";
+    if(barbeiroPrimeiro){
+      if(!pendingBarber&&!bookingBarber.value)return "barber";
+      return bookingService.value?"reserve":"service";
+    }
+    return bookingService.value?"barber":"service";
+  }
+  showStep(barbeiroPrimeiro?"barber":"service");
 
   function syncService(){
     const value=bookingService.value;
@@ -156,7 +166,7 @@
     }
     selectedServiceLine.textContent=value?"✓ "+value.toUpperCase():servicePlaceholder;
     selectedServiceLine.classList.toggle("ready",!!value);
-    showStep(bookingDialog.open?"reserve":value?"barber":"service");
+    showStep(etapaAtual());
   }
   bookingService.addEventListener("change",syncService);
 
@@ -198,11 +208,13 @@
         bookingBarber.value=pendingBarber;
         openBooking(card);
       }else{
+        if(barbeiroPrimeiro)serviceHint.textContent=english?"Now choose your barber.":"Agora escolhe o teu barbeiro.";
         goToStep("marcar");
       }
     });
   }
   document.querySelector(".start-booking").addEventListener("click",()=>{
+    if(barbeiroPrimeiro){showStep(etapaAtual());goToStep("marcar");return}
     showStep("service");
     goToStep("precos");
   });
@@ -213,7 +225,7 @@
   });
   bookingDialog.addEventListener("close",()=>{
     document.documentElement.classList.remove("booking-open");
-    showStep(bookingService.value?"barber":"service");
+    showStep(etapaAtual());
     opener?.focus({preventScroll:true});
     opener=null;
   });
