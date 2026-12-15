@@ -370,7 +370,7 @@ html.scroll-cadeira-on .final{
 .btn,
 .instant-contact-link,
 .mobile-booking-sticky>a{transition:transform .16s cubic-bezier(.4,0,.2,1),box-shadow .16s cubic-bezier(.4,0,.2,1),filter .16s}
-.btn:active,
+.btn:where(:not(.proximo-casa)):active,
 .instant-contact-link:active,
 .mobile-booking-sticky>a:active{transform:translateY(1px) scale(.97);filter:brightness(.96)}
 @media (hover:hover){
@@ -630,13 +630,12 @@ html.scroll-cadeira-on .final{
 }
 .btn::before,.instant-contact-link::before{transition:opacity .22s cubic-bezier(.23,1,.32,1)}
 
-.btn:active,
+.btn:where(:not(.proximo-casa)):active,
 .btn.light:active,
 .btn.red:active,
 .instant-contact-link:active,
 .mobile-booking-sticky>a:active,
-.mobile-booking-sticky>a:not(:last-child):active,
-.hero-copy .btn.proximo-casa:active{
+.mobile-booking-sticky>a:not(:last-child):active{
   transition-duration:.08s;
   transform:translateY(1.5px) scale(.975)!important;
   filter:brightness(.93);
@@ -648,11 +647,8 @@ html.scroll-cadeira-on .final{
 }
 .btn:active::before,.instant-contact-link:active::before{opacity:.12;transition-duration:.08s}
 .btn.light:active{text-shadow:0 -1px 0 rgba(0,0,0,.38),0 1px 0 rgba(255,255,255,.8)}
-.proximo-casa:active .proximo-seta{
-  transition-duration:.08s;
-  transform:scale(.92);
-}
 .proximo-casa:active .proximo-seta::before{
+  transform:scale(.92);
   box-shadow:inset 0 2px 5px rgba(90,0,14,.7),inset 0 0 0 1px rgba(90,0,14,.4);
 }
 
