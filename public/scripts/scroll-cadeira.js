@@ -1,26 +1,36 @@
-/* Scroll da cadeira — simulação (branch scroll-cadeira-simulacao)
-   Entrar pelo caminho, a cadeira roda no sítio e surge
-   «Bem-vindo» em letras transparentes (HTML, nunca na imagem).
-   Desktop: scrub de vídeo. Telemóvel: sequência de 24
-   fotogramas WebP — o scrub de vídeo travava no aparelho dele.
-   Header escondido durante hero/animação; surge de cima
-   quando chega à secção dos serviços. */
+/* Scroll da cadeira + sala da Pente House
+   Um só motor para tudo o que mexe com o scroll:
+   - entrar pelo caminho (fotogramas WebP, telemóvel e computador);
+   - «Bem-vindo» em letras transparentes (HTML, nunca na imagem);
+   - profundidade longe / meio / perto;
+   - teto da sala a passar por cima;
+   - header que surge ao chegar aos serviços.
+   Regras de desempenho:
+   - as medidas da página são lidas só ao carregar e ao mudar de
+     tamanho; em cada fotograma só se lê window.scrollY;
+   - só se escreve transform / opacity, e só quando o valor muda;
+   - o ciclo para sozinho quando tudo assenta (nada corre parado). */
 (function () {
+  var raiz = document.documentElement;
   var seccao = document.querySelector(".scroll-cadeira");
-  if (!seccao) return;
-  var video = seccao.querySelector(".scroll-cadeira-video");
-  var frameBase = seccao.querySelector(".scroll-cadeira-frame");
-  var frameSeguinte = seccao.querySelector(".scroll-cadeira-frame-seguinte");
-  if (!video || !frameBase || !frameSeguinte) return;
+  var frameBase = seccao && seccao.querySelector(".scroll-cadeira-frame");
+  var frameSeguinte = seccao && seccao.querySelector(".scroll-cadeira-frame-seguinte");
+  var letrasEl = seccao && seccao.querySelector(".scroll-cadeira-letras");
+  var veuEl = seccao && seccao.querySelector(".scroll-cadeira-veu");
+  var fundoEl = seccao && seccao.querySelector(".scroll-cadeira-fundo");
+  var temCadeira = !!(seccao && frameBase && frameSeguinte);
+  var tetoEl = document.querySelector(".sala-teto-faixa");
+  var grafitiEl = document.querySelector(".sala-grafiti");
+  var vidroEl = document.querySelector(".vidro-ecra");
+  var servicos = document.querySelector("#precos");
 
-  document.documentElement.classList.add("scroll-cadeira-on");
+  if (temCadeira) raiz.classList.add("scroll-cadeira-on");
 
-  var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var telemovel = window.matchMedia("(max-width: 899px)").matches;
+  var mqReduzido = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mqTelemovel = window.matchMedia("(max-width: 899px)");
+  var reduzido = mqReduzido.matches;
 
-  /* Easing de assinatura premium: cubic-bezier(0.4,0,0.2,1),
-     sem overshoot. Uma só curva para letras, profundidade e
-     entrada — craft coerente, nada de truque de prateleira. */
+  /* Easing de assinatura: cubic-bezier(0.4,0,0.2,1), sem overshoot. */
   function assinatura(x) {
     x = Math.min(1, Math.max(0, x));
     var t = x;
@@ -35,118 +45,258 @@
     return 3 * v * t * t + t * t * t;
   }
 
-  function letras(progresso) {
-    // Último terço: reveal premium com a easing de assinatura.
-    var t = Math.min(1, Math.max(0, (progresso - 0.66) / 0.34));
-    t = assinatura(t);
-    seccao.style.setProperty("--ph-progress", progresso.toFixed(4));
-    seccao.style.setProperty("--ph-letras", t.toFixed(4));
-  }
-
-  function progresso() {
-    var r = seccao.getBoundingClientRect();
-    var percurso = r.height - window.innerHeight;
-    if (percurso <= 0) return 0;
-    return Math.min(1, Math.max(0, -r.top / percurso));
-  }
-
-  /* Caminho sem cauda lenta: o momento da cadeira virada
-     chega aos 92% do percurso e assenta nos últimos 8%,
-     em vez de arrastar devagar até ao fim. Curva suave de
-     saída (expoente 1.3) para a aproximação ser contínua
-     e a chegada decidida, reversível ao subir. */
+  /* Caminho sem cauda lenta: chega aos 92 % e assenta no resto. */
   function caminho(p) {
     var q = Math.min(1, Math.max(0, p / 0.92));
     return 1 - Math.pow(1 - q, 1.3);
   }
 
-  /* Header: surge de cima ao chegar aos serviços (#precos),
-     recolhe ao voltar acima deles. Sem saltos: é fixed e só
-     muda transform. Foco de teclado mostra-o via CSS. */
-  var servicos = document.querySelector("#precos");
-  function header() {
-    if (!servicos) return;
-    var chegou = servicos.getBoundingClientRect().top <= 96;
-    document.documentElement.classList.toggle("header-visivel", chegou);
+  /* Escritas só quando o valor muda (evita trabalho do browser). */
+  var cache = new WeakMap();
+  function escrever(el, prop, valor) {
+    if (!el) return;
+    var c = cache.get(el);
+    if (!c) { c = {}; cache.set(el, c); }
+    if (c[prop] === valor) return;
+    c[prop] = valor;
+    el.style[prop] = valor;
   }
-  window.addEventListener("scroll", header, { passive: true });
-  window.addEventListener("resize", header);
-  header();
 
-  /* Profundidade far / mid / close: camadas a ritmos
-     diferentes no scroll, reversível ao subir. Só transform
-     em rAF, sem blur novo; telemóvel com amplitudes menores.
-     far lento (fundo), mid intermédio, close mais depressa
-     em sentido contrário. Reduced-motion: sem parallax. */
-  if (!reduzido) {
-    var fatorDepth = telemovel ? 0.55 : 1;
-    var amplitudes = { far: 18, mid: 8, close: -12 };
-    var camadas = Array.prototype.map.call(
-      document.querySelectorAll("[data-ph-depth]"),
-      function (el) {
-        return {
-          el: el,
-          amp: (amplitudes[el.dataset.phDepth] || 0) * fatorDepth,
-          atual: 0,
-          alvo: 0
-        };
+  /* ---------- medidas (só ao carregar / redimensionar) ---------- */
+  var m = { vh: 1, cadTopo: 0, cadPercurso: 1, servicosTopo: Infinity, maxScroll: 1 };
+  var camadas = [];
+  var amplitudes = { far: 18, mid: 8, close: -12 };
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ph-depth]"), function (el) {
+    camadas.push({ el: el, tipo: el.dataset.phDepth, topo: 0, altura: 0, atual: 0, reveal: el.classList.contains("reveal") });
+  });
+
+  function topoAbsoluto(el, deslocado) {
+    return el.getBoundingClientRect().top + window.scrollY - (deslocado || 0);
+  }
+
+  function medir() {
+    m.vh = window.innerHeight || 1;
+    m.maxScroll = Math.max(1, raiz.scrollHeight - m.vh);
+    if (temCadeira) {
+      m.cadTopo = topoAbsoluto(seccao);
+      m.cadPercurso = Math.max(1, seccao.offsetHeight - m.vh);
+    }
+    m.servicosTopo = servicos ? topoAbsoluto(servicos) : Infinity;
+    camadas.forEach(function (c) {
+      c.topo = topoAbsoluto(c.el, c.atual);
+      c.altura = c.el.offsetHeight;
+    });
+  }
+
+  /* ---------- fotogramas da cadeira ---------- */
+  var seq = { total: 0, urls: [], carregados: [], base: -1, seguinte: -1 };
+
+  function prepararFotogramas() {
+    if (!temCadeira) return;
+    var tele = mqTelemovel.matches;
+    var pasta = tele ? "/videos/frames-mobile/frame-" : "/videos/frames-desktop/frame-";
+    var total = tele ? 24 : 48;
+    if (seq.total === total && seq.urls[0] && seq.urls[0].indexOf(pasta) === 0) return;
+    seq = { total: total, urls: [], carregados: new Array(total).fill(false), base: -1, seguinte: -1 };
+    for (var n = 1; n <= total; n++) seq.urls.push(pasta + (n < 10 ? "0" : "") + n + ".webp");
+    var lote = seq;
+
+    if (reduzido) {
+      var final = new Image();
+      final.onload = function () { frameBase.src = lote.urls[total - 1]; };
+      final.src = lote.urls[total - 1];
+      return;
+    }
+    /* Primeiro e último primeiro, depois a sequência, dois a dois. */
+    var fila = [0, total - 1];
+    for (var i = 1; i < total - 1; i++) fila.push(i);
+    function carregar() {
+      if (lote !== seq || !fila.length) return;
+      var idx = fila.shift();
+      var img = new Image();
+      img.decoding = "async";
+      img.onload = function () {
+        (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () {
+          lote.carregados[idx] = true;
+          carregar();
+          acordar();
+        });
+      };
+      img.onerror = carregar;
+      img.src = lote.urls[idx];
+    }
+    carregar();
+    carregar();
+  }
+
+  function mostrarFotograma(p) {
+    var total = seq.total;
+    if (!total) return;
+    var pos = p * (total - 1);
+    var i = Math.min(total - 2, Math.floor(pos));
+    var frac = Math.min(1, Math.max(0, pos - i));
+    if (p >= 1) { i = total - 1; frac = 0; }
+    /* Se o fotograma certo ainda não chegou, usa o carregado mais perto abaixo. */
+    var b = i;
+    while (b > 0 && !seq.carregados[b]) b--;
+    if (seq.carregados[b] && seq.base !== b) { frameBase.src = seq.urls[b]; seq.base = b; }
+    var j = Math.min(total - 1, i + 1);
+    if (b === i && frac > 0 && seq.carregados[j]) {
+      if (seq.seguinte !== j) { frameSeguinte.src = seq.urls[j]; seq.seguinte = j; }
+      escrever(frameSeguinte, "opacity", assinatura(frac).toFixed(3));
+    } else {
+      escrever(frameSeguinte, "opacity", "0");
+    }
+  }
+
+  /* ---------- motor ---------- */
+  var estado = { cad: 0, far: 0 };
+  var aCorrer = false;
+  var headerVisivel = null;
+
+  function lerp(a, b, k, eps) {
+    var n = a + (b - a) * k;
+    return Math.abs(b - n) < eps ? b : n;
+  }
+
+  function passo() {
+    var y = window.scrollY;
+    var vh = m.vh;
+    var aMover = false;
+
+    /* Header: surge ao chegar aos serviços. */
+    var chegou = y + 96 >= m.servicosTopo;
+    if (chegou !== headerVisivel) {
+      headerVisivel = chegou;
+      raiz.classList.toggle("header-visivel", chegou);
+    }
+
+    /* Cadeira */
+    if (temCadeira) {
+      var p = Math.min(1, Math.max(0, (y - m.cadTopo) / m.cadPercurso));
+      var perto = y + vh > m.cadTopo - vh && y < m.cadTopo + m.cadPercurso + vh;
+      if (reduzido) {
+        p = 1;
       }
-    );
-    var farAtual = 0;
-    var depthACorrer = false;
+      estado.cad = reduzido ? 1 : lerp(estado.cad, p, 0.3, 0.0015);
+      if (estado.cad !== p) aMover = true;
+      if (perto || reduzido) {
+        var t = assinatura((estado.cad - 0.66) / 0.34);
+        escrever(letrasEl, "opacity", t.toFixed(3));
+        escrever(letrasEl, "transform", "translate3d(0," + ((1 - t) * 18).toFixed(1) + "px,0) scale(" + (0.985 + t * 0.015).toFixed(4) + ")");
+        escrever(veuEl, "opacity", t.toFixed(3));
+        var zoom = mqTelemovel.matches ? 0.04 : 0.12;
+        escrever(fundoEl, "transform", "scale(" + (1 + estado.cad * zoom).toFixed(4) + ")");
+        if (!reduzido) mostrarFotograma(caminho(estado.cad));
+      }
+    }
 
-    function passoDepth() {
-      var vh = window.innerHeight || 1;
-      var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-      var farAlvo = (Math.min(1, Math.max(0, window.scrollY / maxScroll)) - 0.5) * 36 * fatorDepth;
-      farAtual += (farAlvo - farAtual) * 0.07;
-      if (Math.abs(farAlvo - farAtual) < 0.05) farAtual = farAlvo;
-      document.documentElement.style.setProperty("--ph-far-y", farAtual.toFixed(2) + "px");
+    if (!reduzido) {
+      var fator = mqTelemovel.matches ? 0.55 : 1;
 
-      var aMover = Math.abs(farAlvo - farAtual) > 0.05;
-      camadas.forEach(function (c) {
-        var r = c.el.getBoundingClientRect();
-        if (r.bottom < -80 || r.top > vh + 80) {
-          c.alvo = 0;
-        } else if (c.el.classList.contains("reveal") && r.top > vh * 0.85) {
-          /* Não lutar com a entrada reveal: só depois de entrar. */
-          c.alvo = 0;
+      /* Longe: grafiti da parede, muito lento. */
+      var farAlvo = (Math.min(1, y / m.maxScroll) - 0.5) * 36 * fator;
+      estado.far = lerp(estado.far, farAlvo, 0.12, 0.05);
+      if (estado.far !== farAlvo) aMover = true;
+      escrever(grafitiEl, "transform", "translate3d(0," + estado.far.toFixed(1) + "px,0)");
+
+      /* Teto: calhas de luz a passar por cima, como quem anda na sala.
+         Período em px = altura de um painel na faixa (ver CSS). */
+      if (tetoEl) {
+        var periodo = vh * 0.6;
+        var desl = -((y * 0.35) % periodo);
+        escrever(tetoEl, "transform", "translate3d(0," + desl.toFixed(1) + "px,0)");
+      }
+
+      /* Perto: o reflexo do vidro do ecrã passa mais depressa que tudo. */
+      if (vidroEl) {
+        var dv = -((y * 0.5) % vh);
+        escrever(vidroEl, "transform", "translate3d(0," + dv.toFixed(1) + "px,0)");
+      }
+
+      /* Meio / perto: cada camada ao seu ritmo, a partir das medidas guardadas. */
+      for (var k = 0; k < camadas.length; k++) {
+        var c = camadas[k];
+        var topo = c.topo - y;
+        var alvo = 0;
+        if (topo + c.altura < -80 || topo > vh + 80) {
+          alvo = 0;
+        } else if (c.reveal && topo > vh * 0.85) {
+          alvo = 0;
         } else {
-          var centro = (r.top + r.height / 2 - vh / 2) / vh;
-          c.alvo = Math.max(-1, Math.min(1, centro)) * -c.amp;
+          var centro = (topo + c.altura / 2 - vh / 2) / vh;
+          alvo = Math.max(-1, Math.min(1, centro)) * -(amplitudes[c.tipo] || 0) * fator;
         }
-        c.atual += (c.alvo - c.atual) * 0.07;
-        if (Math.abs(c.alvo - c.atual) < 0.05) c.atual = c.alvo;
-        if (Math.abs(c.alvo - c.atual) > 0.05) aMover = true;
-        c.el.style.transform = "translate3d(0," + c.atual.toFixed(2) + "px,0)";
-      });
-
-      if (aMover) {
-        requestAnimationFrame(passoDepth);
-      } else {
-        depthACorrer = false;
+        c.atual = lerp(c.atual, alvo, 0.12, 0.05);
+        if (c.atual !== alvo) aMover = true;
+        escrever(c.el, "transform", c.atual === 0 ? "" : "translate3d(0," + c.atual.toFixed(2) + "px,0)");
       }
     }
 
-    function acordarDepth() {
-      if (!depthACorrer) { depthACorrer = true; requestAnimationFrame(passoDepth); }
+    if (aMover) {
+      requestAnimationFrame(passo);
+    } else {
+      aCorrer = false;
     }
+  }
 
-    window.addEventListener("scroll", acordarDepth, { passive: true });
-    window.addEventListener("resize", acordarDepth);
-    acordarDepth();
+  function acordar() {
+    if (!aCorrer) { aCorrer = true; requestAnimationFrame(passo); }
+  }
+
+  var remedirPendente = false;
+  function remedir() {
+    if (remedirPendente) return;
+    remedirPendente = true;
+    requestAnimationFrame(function () {
+      remedirPendente = false;
+      medir();
+      acordar();
+    });
+  }
+
+  window.addEventListener("scroll", acordar, { passive: true });
+  window.addEventListener("resize", remedir);
+  window.addEventListener("load", remedir);
+  if ("ResizeObserver" in window) new ResizeObserver(remedir).observe(document.body);
+  var aoMudarEcra = function () { prepararFotogramas(); remedir(); };
+  if (mqTelemovel.addEventListener) mqTelemovel.addEventListener("change", aoMudarEcra);
+  if (mqReduzido.addEventListener) mqReduzido.addEventListener("change", function () { reduzido = mqReduzido.matches; remedir(); });
+
+  prepararFotogramas();
+  medir();
+  acordar();
+
+  /* Animações em loop (botões, ícones) param fora do ecrã. */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { e.target.classList.toggle("fora-do-ecra", !e.isIntersecting); });
+    }, { rootMargin: "120px 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("main > section, main > .hero, .mobile-booking-sticky"), function (s) { io.observe(s); });
+  }
+
+  /* Tato: um toque curtinho ao carregar num botão (Android; o iPhone
+     não deixa vibrar a partir de páginas). Nada se não quiser movimento. */
+  if (navigator.vibrate) {
+    document.addEventListener("pointerdown", function (ev) {
+      if (reduzido || ev.pointerType === "mouse") return;
+      if (ev.target.closest && ev.target.closest(".btn, .price-item, .instant-contact-link, .mobile-booking-sticky a")) {
+        try { navigator.vibrate(9); } catch (e) {}
+      }
+    }, { passive: true });
   }
 
   /* «PRÓXIMO»: auto-scroll cinemático pela animação até ao fim
      dela, já a ver a equipa a seguir. Para ao primeiro toque,
-     scroll, roda ou tecla. À mão, o scrub continua igual. */
+     scroll, roda ou tecla. */
   var entrar = document.querySelector("[data-entrar-casa]");
   var depois = document.querySelector(".about");
   var aEntrar = false;
   var entrarRaf = 0;
 
   function destinoEntrada() {
-    if (!depois) return seccao.offsetTop + seccao.offsetHeight - window.innerHeight;
+    if (!depois) return m.cadTopo + m.cadPercurso;
     return depois.getBoundingClientRect().top + window.scrollY - 76;
   }
 
@@ -154,15 +304,13 @@
     if (!aEntrar) return;
     aEntrar = false;
     cancelAnimationFrame(entrarRaf);
-    document.documentElement.classList.remove("entrar-a-correr");
-    window.removeEventListener("wheel", pararEntrada);
-    window.removeEventListener("touchstart", pararEntrada);
-    window.removeEventListener("touchmove", pararEntrada);
-    window.removeEventListener("pointerdown", pararEntrada);
-    window.removeEventListener("keydown", pararEntrada);
+    raiz.classList.remove("entrar-a-correr");
+    ["wheel", "touchstart", "touchmove", "pointerdown", "keydown"].forEach(function (ev) {
+      window.removeEventListener(ev, pararEntrada);
+    });
   }
 
-  if (entrar) {
+  if (entrar && temCadeira) {
     entrar.addEventListener("click", function (ev) {
       ev.preventDefault();
       if (aEntrar) return;
@@ -175,23 +323,18 @@
       var inicio = window.scrollY;
       var distancia = destino - inicio;
       if (Math.abs(distancia) < 4) return;
-      /* 6s desde o hero; se já estiver a meio, proporcional. */
-      var percurso = seccao.offsetHeight;
-      var duracao = Math.max(1600, Math.min(6000, 6000 * Math.abs(distancia) / Math.max(1, percurso)));
+      var duracao = Math.max(1600, Math.min(6000, 6000 * Math.abs(distancia) / Math.max(1, seccao.offsetHeight)));
       var t0 = null;
       aEntrar = true;
-      document.documentElement.classList.add("entrar-a-correr");
-      window.addEventListener("wheel", pararEntrada, { passive: true });
-      window.addEventListener("touchstart", pararEntrada, { passive: true });
-      window.addEventListener("touchmove", pararEntrada, { passive: true });
-      window.addEventListener("pointerdown", pararEntrada, { passive: true });
+      raiz.classList.add("entrar-a-correr");
+      ["wheel", "touchstart", "touchmove", "pointerdown"].forEach(function (ev) {
+        window.addEventListener(ev, pararEntrada, { passive: true });
+      });
       window.addEventListener("keydown", pararEntrada);
       function passoEntrada(agora) {
         if (!aEntrar) return;
         if (t0 === null) t0 = agora;
         var t = Math.min(1, (agora - t0) / duracao);
-        /* Assinatura premium misturada com linear: arranque
-           e chegada suaves, meio decidido, sem cauda lenta. */
         var e = t * 0.55 + assinatura(t) * 0.45;
         window.scrollTo(0, inicio + distancia * e);
         if (t < 1) {
@@ -204,132 +347,4 @@
       entrarRaf = requestAnimationFrame(passoEntrada);
     });
   }
-
-  /* ---- Telemóvel: 24 fotogramas WebP, sem vídeo ---- */
-  if (telemovel) {
-    var TOTAL = 24;
-    var urls = [];
-    for (var n = 1; n <= TOTAL; n++) {
-      urls.push("/videos/frames-mobile/frame-" + (n < 10 ? "0" : "") + n + ".webp");
-    }
-    var carregados = new Array(TOTAL).fill(false);
-
-    if (reduzido) {
-      // Estado final parado: último fotograma + letras visíveis.
-      // Se ainda não tiver entrado, fica o poster (fallback).
-      letras(1);
-      var final = new Image();
-      final.onload = function () { frameBase.src = urls[TOTAL - 1]; };
-      final.src = urls[TOTAL - 1];
-      return;
-    }
-
-    /* Pré-carregar progressivamente, um a um, sem bloquear:
-       primeiro e último primeiro, depois a sequência. */
-    var fila = [0, TOTAL - 1];
-    for (var i = 1; i < TOTAL - 1; i++) fila.push(i);
-    (function carregar() {
-      if (!fila.length) return;
-      var idx = fila.shift();
-      var img = new Image();
-      img.decoding = "async";
-      img.onload = function () { carregados[idx] = true; carregar(); };
-      img.onerror = function () { carregar(); };
-      img.src = urls[idx];
-    })();
-
-    var pAtual = 0;
-    var baseAtual = -1;
-    var seguinteAtual = -1;
-    var aCorrerFrames = false;
-
-    function mostrar(p) {
-      var pos = p * (TOTAL - 1);
-      var i = Math.min(TOTAL - 2, Math.floor(pos));
-      var frac = Math.min(1, Math.max(0, pos - i));
-      if (p >= 1) { i = TOTAL - 1; frac = 0; }
-      if (carregados[i] && baseAtual !== i) {
-        frameBase.src = urls[i];
-        baseAtual = i;
-      }
-      var j = Math.min(TOTAL - 1, i + 1);
-      if (frac > 0 && carregados[j]) {
-        if (seguinteAtual !== j) {
-          frameSeguinte.src = urls[j];
-          seguinteAtual = j;
-        }
-        frameSeguinte.style.opacity = assinatura(frac).toFixed(3);
-      } else {
-        frameSeguinte.style.opacity = "0";
-      }
-    }
-
-    function passoFrames() {
-      var p = progresso();
-      letras(p);
-      pAtual += (p - pAtual) * 0.32;
-      if (Math.abs(p - pAtual) < 0.002) pAtual = p;
-      mostrar(caminho(pAtual));
-      if (Math.abs(p - pAtual) > 0.001 || (p > 0 && p < 1)) {
-        requestAnimationFrame(passoFrames);
-      } else {
-        aCorrerFrames = false;
-      }
-    }
-
-    function acordarFrames() {
-      if (!aCorrerFrames) { aCorrerFrames = true; requestAnimationFrame(passoFrames); }
-    }
-
-    window.addEventListener("scroll", acordarFrames, { passive: true });
-    window.addEventListener("resize", acordarFrames);
-    acordarFrames();
-    return;
-  }
-
-  /* ---- Desktop: scrub de vídeo como estava ---- */
-  video.preload = "auto";
-  video.src = video.dataset.videoDesktop;
-
-  if (reduzido) {
-    letras(1);
-    video.addEventListener("loadedmetadata", function () {
-      try { video.currentTime = Math.max(0, video.duration - 0.05); } catch (e) {}
-    });
-    return;
-  }
-
-  var alvo = 0;
-  var atual = 0;
-  var aCorrer = false;
-  var pronto = false;
-
-  video.addEventListener("loadedmetadata", function () { pronto = true; });
-  video.addEventListener("error", function () { letras(1); }, true);
-
-  function passo() {
-    var p = progresso();
-    letras(p);
-    if (pronto && video.duration) {
-      alvo = caminho(p) * Math.max(0, video.duration - 0.05);
-      atual += (alvo - atual) * 0.34;
-      if (Math.abs(alvo - atual) < 0.01) atual = alvo;
-      if (!video.seeking && Math.abs(video.currentTime - atual) > 0.01) {
-        try { video.currentTime = atual; } catch (e) {}
-      }
-    }
-    if (Math.abs(alvo - atual) > 0.01 || (p > 0 && p < 1)) {
-      requestAnimationFrame(passo);
-    } else {
-      aCorrer = false;
-    }
-  }
-
-  function acordar() {
-    if (!aCorrer) { aCorrer = true; requestAnimationFrame(passo); }
-  }
-
-  window.addEventListener("scroll", acordar, { passive: true });
-  window.addEventListener("resize", acordar);
-  acordar();
 })();

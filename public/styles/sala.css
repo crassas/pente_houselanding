@@ -1,0 +1,531 @@
+/* A SALA — depois de entrar, o site continua dentro da Pente House.
+   Em vez de caixas azul-marinho empilhadas, uma só sala escura:
+   parede preta mate com grão, o grafiti da casa ao longe, as calhas
+   de luz do teto a passar por cima, o LED vermelho à esquerda e o
+   azul à direita (como na fotografia do interior). O conteúdo pousa
+   em cima disto como os espelhos da casa: vidro escuro com a luz
+   do LED por trás.
+   Desempenho: camadas fixas e estáticas; só o teto e o grafiti mexem,
+   e só com transform (o motor está em scroll-cadeira.js). */
+
+:root{
+  --sala-parede:#07080a;
+  --sala-led-vermelho:232,36,64;
+  --sala-led-azul:44,112,255;
+  --sala-led-ciano:60,190,255;
+}
+
+/* Fundo: a sala vê-se por trás de tudo (o body não pode tapar). */
+html{background:var(--sala-parede)}
+body{background:transparent}
+
+.sala{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+  background:
+    radial-gradient(120% 70% at 50% 120%,rgba(255,255,255,.025),transparent 60%),
+    var(--sala-parede);
+}
+
+/* Longe: o grafiti «Pente House» da parede do fundo, quase só sugerido. */
+.sala-grafiti{
+  position:absolute;
+  left:50%;
+  top:18vh;
+  width:min(1400px,135vw);
+  aspect-ratio:1200/578;
+  margin-left:calc(min(1400px,135vw) / -2);
+  background:url("/images/sala-grafiti.webp") center/cover no-repeat;
+  opacity:.1;
+  -webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent 100%);
+  mask-image:radial-gradient(closest-side,#000 35%,transparent 100%);
+  will-change:transform;
+}
+
+/* Teto: calhas de luz como as da casa, a passar por cima com o scroll.
+   A faixa tem 60vh de período; o JS desloca-a com transform. */
+.sala-teto{
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:46vh;
+  overflow:hidden;
+  opacity:.32;
+  -webkit-mask-image:linear-gradient(180deg,#000 10%,rgba(0,0,0,.4) 50%,transparent);
+  mask-image:linear-gradient(180deg,#000 10%,rgba(0,0,0,.4) 50%,transparent);
+}
+.sala-teto-faixa{
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:calc(46vh + 60vh);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b' x='-50%25' y='-300%25' width='200%25' height='700%25'%3E%3CfeGaussianBlur stdDeviation='16'/%3E%3C/filter%3E%3Cfilter id='c' x='-20%25' y='-200%25' width='140%25' height='500%25'%3E%3CfeGaussianBlur stdDeviation='2.2'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='%23dce8ff' filter='url%28%23b%29' opacity='.38'%3E%3Cellipse cx='300' cy='72' rx='170' ry='30'/%3E%3Cellipse cx='720' cy='372' rx='170' ry='30'/%3E%3C/g%3E%3Cg fill='%23f4f8ff' filter='url%28%23c%29' opacity='.7'%3E%3Crect x='200' y='64' width='200' height='10' rx='5'/%3E%3Crect x='620' y='364' width='200' height='10' rx='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:100% 60vh;
+  background-repeat:repeat-y;
+  will-change:transform;
+}
+
+/* LED da casa: vermelho a lavar a parede à esquerda, azul à direita. */
+.sala-led{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:46vw;
+}
+.sala-led-esq{
+  left:0;
+  background:
+    radial-gradient(70% 46% at 0% 22%,rgba(var(--sala-led-vermelho),.2),transparent 72%),
+    linear-gradient(90deg,rgba(var(--sala-led-vermelho),.09),transparent 34%);
+}
+.sala-led-dir{
+  right:0;
+  background:
+    radial-gradient(70% 50% at 100% 62%,rgba(var(--sala-led-azul),.22),transparent 72%),
+    radial-gradient(40% 24% at 100% 30%,rgba(var(--sala-led-ciano),.08),transparent 70%),
+    linear-gradient(270deg,rgba(var(--sala-led-azul),.09),transparent 34%);
+}
+
+/* Grão da tinta mate: estático, desenhado uma vez. */
+.sala-grao{
+  position:absolute;
+  inset:0;
+  opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:220px 220px;
+}
+
+@media (max-width:899px){
+  .sala-led{width:70vw}
+  .sala-teto{opacity:.2}
+  .sala-grafiti{opacity:.08;top:24vh}
+}
+
+/* ---------- Secções sem costuras: tudo pousa na mesma sala ---------- */
+.hero,
+.about,
+.house-tour,
+.prices,
+.gallery,
+.video-reel,
+.booking,
+.depois-cadeira,
+.local-info,
+.local-faq,
+.final,
+html.scroll-cadeira-on .about,
+html.scroll-cadeira-on .prices,
+html.scroll-cadeira-on .gallery,
+html.scroll-cadeira-on .booking,
+html.scroll-cadeira-on .local-info,
+html.scroll-cadeira-on .local-faq,
+html.scroll-cadeira-on .final{
+  background:transparent;
+  border-top:0;
+  border-bottom:0;
+}
+.hero-features{background:transparent;border-top:0}
+.media-preview,
+.grenha-strip{border-top:0}
+.final footer{border-top:0}
+
+/* ---------- Espelhos retroiluminados (cartões) ----------
+   Vidro escuro, aresta de cima a apanhar a luz do teto, aresta de
+   baixo escura (espessura) e, atrás, o halo do LED — como os
+   espelhos da casa. Azul por defeito; vermelho no que é destaque. */
+.price-item,
+.barber,
+.local-card,
+.faq-link-card,
+.instant-contact,
+.any-barber-choice,
+.about-info,
+.google-proof{
+  --led:var(--sala-led-azul);
+  background:linear-gradient(180deg,rgba(24,27,33,.82),rgba(11,13,16,.86));
+  border:1px solid rgba(255,255,255,.075);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 -1px 0 rgba(0,0,0,.55),
+    0 22px 44px -26px rgba(0,0,0,.9),
+    0 0 34px -14px rgba(var(--led),.14);
+}
+.price-item.popular{
+  --led:var(--sala-led-vermelho);
+  animation:none;
+  border-color:rgba(var(--sala-led-vermelho),.5);
+  background:
+    radial-gradient(90% 120% at 85% 0,rgba(var(--sala-led-vermelho),.16),transparent 55%),
+    linear-gradient(180deg,rgba(28,22,26,.86),rgba(12,11,14,.88));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.1),
+    inset 0 -1px 0 rgba(0,0,0,.55),
+    0 22px 44px -26px rgba(0,0,0,.9),
+    0 0 40px -12px rgba(var(--sala-led-vermelho),.38);
+}
+/* A luz acende quando escolhes (ou passas por cima no computador). */
+.price-item.selected,
+.price-item[aria-pressed="true"]{
+  border-color:rgba(var(--led),.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(0,0,0,.55),
+    0 0 0 1px rgba(var(--led),.35),
+    0 0 46px -10px rgba(var(--led),.55);
+}
+@media (hover:hover){
+  .price-item:hover,
+  .barber:hover,
+  .local-card:hover,
+  .faq-link-card:hover{
+    border-color:rgba(var(--led),.45);
+    background:linear-gradient(180deg,rgba(28,32,39,.86),rgba(12,14,18,.9));
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.12),
+      inset 0 -1px 0 rgba(0,0,0,.55),
+      0 24px 46px -26px rgba(0,0,0,.9),
+      0 0 46px -12px rgba(var(--led),.42);
+  }
+}
+
+/* Numeração decorativa nos cartões: fora. */
+.price-item:before{content:none!important}
+
+/* ---------- Desempenho no telemóvel ---------- */
+@media (max-width:899px){
+  /* backdrop-filter em barras fixas obriga a redesenhar o que passa
+     por baixo em cada pixel de scroll: fundo quase opaco chega. */
+  .topbar,
+  .mobile-booking-sticky,
+  .hero-conversion-bar .hero-hours,
+  .hero-rating,
+  .about-photo figcaption,
+  .video-play span{
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  .topbar{background:rgba(7,8,10,.97)}
+}
+
+/* Animações em loop param quando a secção sai do ecrã. */
+.fora-do-ecra,
+.fora-do-ecra *,
+.fora-do-ecra::before,
+.fora-do-ecra::after{animation-play-state:paused!important}
+.hero-tint{will-change:auto}
+
+@media (prefers-reduced-motion:reduce){
+  .sala-teto-faixa,
+  .sala-grafiti{transform:none!important}
+}
+
+/* =====================================================================
+   PERTO — a moldura de LED do próprio ecrã e o vidro por cima.
+   As fitas de LED estão dentro de uma calha de plástico fosco nas
+   bordas do ecrã (vermelho à esquerda, azul à direita, como os
+   espelhos da casa). Vê-se o núcleo quente, os pontos dos LED quase
+   apagados pelo difusor, e a luz a derramar para dentro do ecrã.
+   Está à frente do conteúdo, mas não apanha toques.
+   ===================================================================== */
+.moldura-led{
+  position:fixed;
+  inset:0;
+  z-index:1050;
+  pointer-events:none;
+}
+.led-calha{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:var(--calha,6px);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);
+}
+/* Derrame da luz para dentro do ecrã */
+.led-calha::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:var(--derrame,90px);
+}
+/* Pontos dos LED atrás do difusor (quase não se notam) */
+.led-calha::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.22) 0 2px,rgba(255,255,255,0) 2px 9px);
+  opacity:.5;
+}
+.led-calha-esq{
+  left:0;
+  background:
+    linear-gradient(90deg,rgba(40,8,14,.9) 0,rgba(40,8,14,.9) 1px,transparent 1px),
+    linear-gradient(90deg,#ffd9de 8%,#ff5c74 34%,rgba(var(--sala-led-vermelho),.7) 70%,rgba(var(--sala-led-vermelho),.15));
+  box-shadow:0 0 12px 2px rgba(var(--sala-led-vermelho),.55),0 0 34px 6px rgba(var(--sala-led-vermelho),.22);
+}
+.led-calha-esq::before{
+  left:100%;
+  background:linear-gradient(90deg,rgba(var(--sala-led-vermelho),.2),rgba(var(--sala-led-vermelho),.06) 40%,transparent);
+}
+.led-calha-dir{
+  right:0;
+  background:
+    linear-gradient(270deg,rgba(6,14,40,.9) 0,rgba(6,14,40,.9) 1px,transparent 1px),
+    linear-gradient(270deg,#dbe8ff 8%,#5c9bff 34%,rgba(var(--sala-led-azul),.7) 70%,rgba(var(--sala-led-azul),.15));
+  box-shadow:0 0 12px 2px rgba(var(--sala-led-azul),.55),0 0 34px 6px rgba(var(--sala-led-azul),.24);
+}
+.led-calha-dir::before{
+  right:100%;
+  background:linear-gradient(270deg,rgba(var(--sala-led-azul),.22),rgba(var(--sala-led-azul),.07) 40%,transparent);
+}
+@media (max-width:899px){
+  .moldura-led{--calha:4px;--derrame:46px}
+}
+
+/* Vidro do ecrã: um reflexo diagonal muito leve que desliza mais
+   depressa do que o conteúdo (é a camada mais perto). */
+.vidro-ecra{
+  position:absolute;
+  left:-20%;
+  right:-20%;
+  top:0;
+  height:200vh;
+  opacity:.05;
+  background:
+    linear-gradient(115deg,transparent 18%,rgba(255,255,255,.9) 24%,transparent 31%,transparent 62%,rgba(255,255,255,.5) 66%,transparent 70%);
+  background-size:100% 100vh;
+  background-repeat:repeat-y;
+  will-change:transform;
+}
+
+/* =====================================================================
+   BOTÕES — laca brilhante em vez de baço. As mesmas cores, com
+   relevo, um brilho de verniz no topo e o reflexo do LED da sala
+   nas pontas (vermelho à esquerda, azul à direita). Letra da casa.
+   ===================================================================== */
+.btn,
+.instant-contact-link,
+.mobile-booking-sticky>a{
+  font-family:"Barlow Condensed",Arial,sans-serif;
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:.07em;
+  line-height:1;
+  text-box:trim-both cap alphabetic;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn{min-height:46px}
+/* Brilho de verniz: um reflexo nítido na metade de cima */
+.btn::before,
+.instant-contact-link::before{
+  content:"";
+  position:absolute;
+  left:9%;
+  right:9%;
+  top:2px;
+  height:44%;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08));
+  pointer-events:none;
+  z-index:0;
+}
+.btn>*,.instant-contact-link>*{position:relative;z-index:1}
+
+/* Escuro lacado (contorno): vidro preto com o LED a refletir nas pontas */
+.btn{
+  color:#f4f5f7;
+  border:1px solid rgba(255,255,255,.26);
+  background:
+    radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.1),transparent 60%),
+    linear-gradient(180deg,#22262d,#0d0f13 58%,#14171c);
+  box-shadow:
+    inset 12px 0 14px -12px rgba(var(--sala-led-vermelho),.75),
+    inset -12px 0 14px -12px rgba(var(--sala-led-azul),.8),
+    inset 0 -2px 3px rgba(0,0,0,.6),
+    0 1px 1px rgba(0,0,0,.6),
+    0 10px 20px -10px rgba(0,0,0,.8);
+}
+.btn::before{opacity:.45}
+
+/* Branco: porcelana vidrada (a cor fica, deixa de ser baça) */
+.btn.light{
+  color:#101216;
+  border:1px solid rgba(255,255,255,.9);
+  background:
+    linear-gradient(180deg,#ffffff 0%,#f6f7f9 46%,#e2e5ea 54%,#f2f4f7 100%);
+  box-shadow:
+    inset 14px 0 16px -12px rgba(var(--sala-led-vermelho),.42),
+    inset -14px 0 16px -12px rgba(var(--sala-led-azul),.48),
+    inset 0 -3px 4px rgba(60,66,78,.28),
+    inset 0 1px 0 #fff,
+    0 1px 1px rgba(0,0,0,.5),
+    0 12px 24px -12px rgba(0,0,0,.85),
+    0 0 26px -10px rgba(255,255,255,.35);
+}
+.btn.light::before{opacity:1;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.2))}
+
+/* Vermelho: laca de doce, viva, com luz própria */
+.btn.red,
+.instant-contact-link,
+.depois-cadeira .instant-contact-link,
+.mobile-booking-sticky>a:last-child{
+  color:#fff;
+  border:1px solid rgba(255,140,150,.65);
+  background:linear-gradient(180deg,#ff6676 0%,#f03a4e 46%,#d01f35 54%,#e42a40 100%);
+  text-shadow:0 1px 0 rgba(120,0,16,.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255,220,224,.75),
+    inset 0 -3px 5px rgba(110,0,18,.5),
+    inset -12px 0 14px -12px rgba(var(--sala-led-azul),.55),
+    0 1px 1px rgba(0,0,0,.5),
+    0 12px 26px -10px rgba(var(--sala-led-vermelho),.6);
+}
+.instant-contact-link{position:relative;overflow:hidden;border-radius:999px}
+.btn.red::before,.instant-contact-link::before{opacity:.85}
+
+/* Toque: afunda como uma tecla (Emil Kowalski: 160 ms, sem salto) */
+.btn,
+.instant-contact-link,
+.mobile-booking-sticky>a{transition:transform .16s cubic-bezier(.4,0,.2,1),box-shadow .16s cubic-bezier(.4,0,.2,1),filter .16s}
+.btn:active,
+.instant-contact-link:active,
+.mobile-booking-sticky>a:active{transform:translateY(1px) scale(.97);filter:brightness(.96)}
+@media (hover:hover){
+  .btn:hover,.instant-contact-link:hover{filter:brightness(1.06);transform:translateY(-1px)}
+}
+
+/* Barra de baixo no telemóvel: teclas escuras lacadas */
+@media (max-width:760px){
+  .mobile-booking-sticky>a{font-size:13px;letter-spacing:.05em}
+  .mobile-booking-sticky>a:not(:last-child){
+    color:#f4f5f7;
+    border:1px solid rgba(255,255,255,.2);
+    background:linear-gradient(180deg,#262a31,#0e1014 58%,#16191e);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.16),
+      inset 10px 0 12px -10px rgba(var(--sala-led-vermelho),.6),
+      inset -10px 0 12px -10px rgba(var(--sala-led-azul),.65),
+      0 2px 8px rgba(0,0,0,.4);
+  }
+}
+
+/* Botões do topo pequenos, mas com o mesmo acabamento */
+.top-call,.top-wa,.top-cta{font-size:13px}
+
+/* Computador: barra de cima sem desfoque ao vivo (pesava no scroll) */
+.topbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(7,8,10,.97)}
+
+@media (prefers-reduced-motion:reduce){
+  .vidro-ecra{transform:none!important}
+}
+
+/* ---------- Acertos dos botões ---------- */
+/* A neve do Natal continua pousada por cima (não entra no fluxo). */
+.btn>.neve-acumulada{position:absolute;z-index:2}
+/* Tamanho de letra igual em todos (havia regras antigas a encolher). */
+.btn,
+.btn.book,
+.btn.light,
+.btn.red,
+.instant-contact-link{font-size:15px!important;letter-spacing:.07em!important;justify-content:center!important}
+.top-call,.top-wa,.top-cta{font-size:13px!important}
+.hero-copy .btn.proximo-casa{font-size:15px!important;justify-content:center!important}
+/* Verniz mais suave: brilho sim, «pílula de brinquedo» não. */
+.btn.light{background:linear-gradient(180deg,#ffffff 0%,#f5f6f8 50%,#e9ecf0 100%)}
+.btn.light::before{height:40%;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0))}
+.btn.red,.instant-contact-link{background:linear-gradient(180deg,#ff5c6d 0%,#ec3448 52%,#d42238 100%)!important}
+/* «Ver os 16 vídeos» é um link, não um botão. */
+.btn.media-page-link{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  min-height:44px;
+  padding:0;
+  justify-content:flex-start!important;
+  font:600 16px/1.2 Inter,sans-serif!important;
+  letter-spacing:0!important;
+  text-decoration:underline;
+  text-decoration-color:rgba(var(--sala-led-vermelho),.8);
+  text-underline-offset:6px;
+}
+.btn.media-page-link::before,.btn.media-page-link::after{content:none}
+
+/* ---------- Vídeos: menos quadrados, play suave e centrado ----------
+   Miniaturas com cantos macios e sem molduras; o play é uma pastilha
+   de vidro redonda ao centro, com o triângulo centrado pelo peso
+   (ligeiramente à direita, como deve ser), e só ganha força ao tocar
+   ou passar por cima. */
+.media-preview .video-teaser,
+.grenha-video-card{
+  border:0!important;
+  border-radius:12px!important;
+  overflow:hidden;
+  box-shadow:0 14px 28px -18px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.media-preview .video-teasers{gap:10px}
+.media-preview .video-teaser small,
+.grenha-video-card b{
+  background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72))!important;
+  padding:30px 10px 9px!important;
+  text-align:left;
+  font:600 14px/1.1 Inter,sans-serif!important;
+}
+.media-preview .video-play span,
+.grenha-video-card .grenha-play{
+  position:absolute!important;
+  inset:50% auto auto 50%!important;
+  translate:-50% -62%;
+  width:40px!important;
+  height:40px!important;
+  margin:0;
+  padding:0;
+  display:grid!important;
+  place-items:center;
+  font-size:0!important;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.4)!important;
+  background:radial-gradient(100% 100% at 50% 0,rgba(255,255,255,.22),rgba(255,255,255,.04) 60%),rgba(8,10,14,.34)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.35);
+  opacity:.82;
+  transition:opacity .2s ease,transform .2s cubic-bezier(.4,0,.2,1);
+}
+.media-preview .video-play span::after,
+.grenha-play::after{
+  content:""!important;
+  width:13px;
+  height:15px;
+  margin:0 0 0 3px!important;
+  border:0!important;
+  background:#fff;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 15'%3E%3Cpath d='M2.2 1.1C1.2.5 0 1.2 0 2.4v10.2c0 1.2 1.2 1.9 2.2 1.3l9.6-5.1c1-.6 1-2 0-2.6z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 15'%3E%3Cpath d='M2.2 1.1C1.2.5 0 1.2 0 2.4v10.2c0 1.2 1.2 1.9 2.2 1.3l9.6-5.1c1-.6 1-2 0-2.6z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (hover:hover){
+  .video-teaser:hover .video-play span,
+  .grenha-video-card:hover .grenha-play{opacity:1;transform:scale(1.06)}
+}
+.video-teaser:active .video-play span,
+.grenha-video-card:active .grenha-play{transform:scale(.94)}
+@media (max-width:899px){
+  .media-preview .video-play span,
+  .grenha-video-card .grenha-play{width:34px!important;height:34px!important}
+}
+
+/* Topo: as teclas pequenas continuam pequenas (o logótipo não parte). */
+.topbar .btn{min-height:0!important;font-size:12px!important;letter-spacing:.06em!important;padding:0 13px}
+.topbar .btn::before{left:14%;right:14%;height:38%}
+/* Verniz do vermelho: reflexo que se funde, sem «pílula dentro da pílula». */
+.btn.red::before,.instant-contact-link::before{opacity:.5;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
+/* No telemóvel as luzes da sala são a moldura de LED; o teto sai
+   (entre os cartões parecia um risco perdido). */
+@media (max-width:899px){.sala-teto{display:none}}
+@media (max-width:899px){
+  .topbar .btn{font-size:11px!important;padding:0 10px;letter-spacing:.04em!important}
+  .topbar .brand,.topbar .brand-core,.topbar a:first-child{white-space:nowrap}
+}

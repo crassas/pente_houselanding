@@ -148,8 +148,21 @@
 <link rel="stylesheet" href="/styles/pentehouse-pt.css">
 <link rel="stylesheet" href="/natal-pentehouse.css">
 <link rel="stylesheet" href="/styles/scroll-cadeira.css">
+<link rel="stylesheet" href="/styles/sala.css">
 </head>
 <body>
+<div class="sala" aria-hidden="true">
+  <div class="sala-grafiti"></div>
+  <div class="sala-teto"><div class="sala-teto-faixa"></div></div>
+  <div class="sala-led sala-led-esq"></div>
+  <div class="sala-led sala-led-dir"></div>
+  <div class="sala-grao"></div>
+</div>
+<div class="moldura-led" aria-hidden="true">
+  <div class="vidro-ecra"></div>
+  <div class="led-calha led-calha-esq"></div>
+  <div class="led-calha led-calha-dir"></div>
+</div>
 <div class="intro" id="intro">
   <div class="intro-word">STAY CLEAN</div>
 </div>
@@ -163,7 +176,7 @@
     <div class="top-actions">
       <a class="btn top-call" href="tel:+351916605673">☎ LIGAR</a>
       <a class="btn top-wa" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">WHATSAPP</a>
-      <a class="btn top-cta" href="#precos">▣ RESERVAR CORTE</a>
+      <a class="btn top-cta" href="#precos">RESERVAR CORTE</a>
     </div>
     <button class="menu" id="menu" aria-label="Abrir menu" aria-controls="mobileNav" aria-expanded="false">☰</button>
   </header>
@@ -197,7 +210,7 @@
 
 <section class="scroll-cadeira" aria-label="Entrar na Pente House">
   <div class="scroll-cadeira-palco">
-    <video class="scroll-cadeira-video" muted playsinline preload="metadata" poster="/videos/poster-cadeira.jpg" aria-hidden="true" tabindex="-1" data-video-desktop="/videos/pente-house-entrar-cadeira.mp4"></video>
+    <div class="scroll-cadeira-fundo" aria-hidden="true"></div>
     <img class="scroll-cadeira-frame" src="/videos/poster-cadeira.jpg" alt="" aria-hidden="true" decoding="async">
     <img class="scroll-cadeira-frame scroll-cadeira-frame-seguinte" src="/videos/poster-cadeira.jpg" alt="" aria-hidden="true" decoding="async">
     <div class="scroll-cadeira-veu" aria-hidden="true"></div>
@@ -212,7 +225,7 @@
       <h2 class="title about-title" data-ph-depth="mid"><span class="about-red">A NOSSA</span> <span class="about-white">EQUIPA</span></h2>
       <p class="body">O <b>Rascal</b>, o <b>Grenha</b> e o <b>Bruno Waya</b> cortam na Pente House, junto ao Marquês. Vê os cortes da equipa e escolhe quem te vai atender.</p>
       <p class="stay">STAY CLEAN.</p>
-      <a class="btn neve-botao" href="#galeria">VER OS CORTES <span>›</span><i class="neve-acumulada" aria-hidden="true"></i></a>
+      <a class="btn neve-botao" href="#galeria">VER OS CORTES<i class="neve-acumulada" aria-hidden="true"></i></a>
     </div>
     <figure class="about-photo reveal" aria-label="Vídeo de apresentação da Pente House">
       <video class="about-video" id="aboutVideoPreview" muted loop playsinline preload="none" data-progressive-preview poster="/images/pentehouse-tour-poster.webp">
@@ -234,7 +247,7 @@
 <section class="prices" id="precos" tabindex="-1">
   <div class="shell">
     <div class="prices-head reveal">
-      <div><p class="kicker">SERVIÇOS · 01</p><h2 class="title" data-ph-depth="mid">ESCOLHE O TEU CORTE</h2></div>
+      <div><p class="kicker">SERVIÇOS</p><h2 class="title" data-ph-depth="mid">ESCOLHE O TEU CORTE</h2></div>
       <p id="serviceHint" aria-live="polite">Toca no serviço que queres. A seguir escolhes o barbeiro e fazes o pedido de marcação.</p>
     </div>
     <div class="booking-flow reveal" data-ph-depth="close" aria-label="Etapas da marcação">
@@ -257,9 +270,9 @@
 
 <section class="gallery" id="galeria">
   <div class="gallery-head shell reveal">
-    <div><p class="kicker">TRABALHOS · 02</p><h2 class="title" data-ph-depth="mid">O NOSSO TRABALHO</h2></div>
+    <div><p class="kicker">TRABALHOS</p><h2 class="title" data-ph-depth="mid">O NOSSO TRABALHO</h2></div>
     <p class="copy">Queres ver mais? <a class="gallery-instagram" href="https://www.instagram.com/pentehouse_barbearia/" target="_blank" rel="noopener noreferrer" aria-label="Segue a Pente House no Instagram (abre num novo separador)">Segue a Pente House <span aria-hidden="true">↗</span></a></p>
-    <a class="btn neve-botao" id="allPhotos" href="/galeria/">VER GALERIA COMPLETA <span>›</span><i class="neve-acumulada" aria-hidden="true"></i></a>
+    <a class="btn neve-botao" id="allPhotos" href="/galeria/">VER GALERIA COMPLETA<i class="neve-acumulada" aria-hidden="true"></i></a>
   </div>
   <div class="media-preview shell reveal" data-ph-depth="close">
     <div>
@@ -338,7 +351,7 @@
 
 <section class="booking" id="marcar" tabindex="-1">
   <div class="booking-head shell reveal">
-    <div><p class="kicker">MARCAR HORÁRIO · 03</p><h2 class="title" data-ph-depth="mid">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine" aria-live="polite">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>Google</b><span>Ver avaliações ↗</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
+    <div><p class="kicker">MARCAR HORÁRIO</p><h2 class="title" data-ph-depth="mid">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine" aria-live="polite">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>Google</b><span>Ver avaliações ↗</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
     <div class="payment-rule">
       <div><span class="pi">▣</span><span>PEDIDO POR WHATSAPP<br><b>CONFIRMAÇÃO DE DISPONIBILIDADE</b></span></div><i></i>
       <div><span class="pi">▰</span><span>NA BARBEARIA<br><b>PAGAS NO DIA DA MARCAÇÃO</b></span></div>
@@ -346,12 +359,12 @@
   </div>
   <div class="any-barber-choice shell reveal" data-ph-depth="close">
     <div><p class="kicker">SEM PREFERÊNCIA?</p><strong>QUALQUER BARBEIRO</strong><span>Envia o pedido por WhatsApp e confirmamos quem tem disponibilidade.</span></div>
-    <button type="button" class="btn light book" data-barber="Qualquer barbeiro" data-phone="+351 916 605 673">PEDIR DISPONIBILIDADE <span>›</span></button>
+    <button type="button" class="btn light book" data-barber="Qualquer barbeiro" data-phone="+351 916 605 673">PEDIR DISPONIBILIDADE</button>
   </div>
   <div class="barbers shell reveal">
-    <article class="barber"><img class="profile-photo" src="/images/rascal-marcacao.webp" alt="Rascal" loading="lazy" decoding="async"><div><h3>RASCAL</h3><p>CEO · BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Rascal (abre num novo separador)">Instagram · @rascal_na <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">ESCOLHER RASCAL <span>›</span></button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/grenha-marcacao.webp" alt="Grenha" loading="lazy" decoding="async"><div><h3>GRENHA</h3><p>BARBEIRO PENTE HOUSE · FOLGA À TERÇA-FEIRA<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Grenha (abre num novo separador)">Instagram · @filip3grenha <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">ESCOLHER GRENHA <span>›</span></button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya" loading="lazy" decoding="async"><div><h3>BRUNO WAYA</h3><p>BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Bruno Waya (abre num novo separador)">Instagram · @wayawaya_99 <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">ESCOLHER BRUNO <span>›</span></button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/rascal-marcacao.webp" alt="Rascal" loading="lazy" decoding="async"><div><h3>RASCAL</h3><p>CEO · BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Rascal (abre num novo separador)">Instagram · @rascal_na <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Rascal" data-phone="+351 910 079 539">ESCOLHER RASCAL</button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/grenha-marcacao.webp" alt="Grenha" loading="lazy" decoding="async"><div><h3>GRENHA</h3><p>BARBEIRO PENTE HOUSE · FOLGA À TERÇA-FEIRA<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Grenha (abre num novo separador)">Instagram · @filip3grenha <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Grenha" data-phone="+351 919 779 208">ESCOLHER GRENHA</button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya" loading="lazy" decoding="async"><div><h3>BRUNO WAYA</h3><p>BARBEIRO PENTE HOUSE<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Bruno Waya (abre num novo separador)">Instagram · @wayawaya_99 <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" data-barber="Bruno Waya" data-phone="+351 916 605 673">ESCOLHER BRUNO</button></div></article>
   </div>
   <div class="review-bridge shell reveal">
     <span>Como ficou o corte? Conta-nos no Google.</span>
@@ -360,10 +373,10 @@
 </section>
 
 <section class="depois-cadeira shell" data-ph-depth="close" id="depois-cadeira" tabindex="-1" aria-label="Reservar corte ou perguntar por vagas">
-  <a class="btn light" href="#precos">▣ RESERVAR O MEU CORTE <span>›</span></a>
+  <a class="btn light" href="#precos">RESERVAR O MEU CORTE</a>
   <div class="instant-contact" aria-label="Contactar a Pente House pelo WhatsApp">
     <div class="instant-contact-text"><b>VAGAS PARA CORTE</b><span>Queres cortar o cabelo? Pergunta diretamente à equipa, sem preencher o formulário.</span></div>
-    <a class="instant-contact-link" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">PERGUNTAR POR VAGAS ↗</a>
+    <a class="instant-contact-link" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">PERGUNTAR POR VAGAS</a>
   </div>
 </section>
 
@@ -374,8 +387,8 @@
       <h2>RUA DA CONSTITUIÇÃO, 656 · LOJA 20</h2>
       <p class="body">Estamos a poucos minutos a pé do Metro do Marquês, perto da Praça do Marquês e da Rua de Costa Cabral. A Pente House está no Porto desde 2018.</p>
       <div class="local-home-actions">
-        <a class="btn light" href="https://www.google.com/maps/dir/?api=1&destination=Rua+da+Constitui%C3%A7%C3%A3o+656%2C+Loja+20%2C+4200-194+Porto%2C+Portugal&destination_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">ABRIR DIREÇÕES ↗</a>
-        <a class="btn" href="/todos-os-caminhos-pente-house/">COMO CHEGAR <span>›</span></a>
+        <a class="btn light" href="https://www.google.com/maps/dir/?api=1&destination=Rua+da+Constitui%C3%A7%C3%A3o+656%2C+Loja+20%2C+4200-194+Porto%2C+Portugal&destination_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer">ABRIR DIREÇÕES</a>
+        <a class="btn" href="/todos-os-caminhos-pente-house/">COMO CHEGAR</a>
       </div>
     </div>
     <div class="local-points" aria-label="Guias da zona da Pente House">
@@ -392,7 +405,7 @@
       <h3>HORÁRIO E CONTACTO</h3>
       <p><strong>Pente House · Rua da Constituição 656, Loja 20 · 4200-194 Porto.</strong><br>Seg–Sex 10h00–20h00 · Sáb 10h00–18h00 · Domingo encerrado<br><a href="tel:+351916605673">+351 916 605 673</a></p>
     </div>
-    <a class="btn" href="/todos-os-caminhos-pente-house/">ABRIR GUIA LOCAL <span>›</span></a>
+    <a class="btn" href="/todos-os-caminhos-pente-house/">ABRIR GUIA LOCAL</a>
   </div>
 </section>
 
@@ -417,7 +430,7 @@
       </a>
     </div>
     <div class="faq-page-cta reveal">
-      <a class="btn light neve-botao" href="/perguntas/">VER TODAS AS PERGUNTAS <span>›</span><i class="neve-acumulada" aria-hidden="true"></i></a>
+      <a class="btn light neve-botao" href="/perguntas/">VER TODAS AS PERGUNTAS<i class="neve-acumulada" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
@@ -427,7 +440,7 @@
 <section class="final" id="final">
   <div class="stripe left"></div><div class="stripe right"></div>
   <div class="final-grid shell reveal">
-    <div class="final-copy"><p class="kicker" style="margin-bottom:9px">STAY CLEAN</p><h2>PRONTO PARA O TEU PRÓXIMO CORTE?</h2><button type="button" class="btn red start-booking">▣ RESERVAR AGORA <span>›</span></button></div>
+    <div class="final-copy"><p class="kicker" style="margin-bottom:9px">STAY CLEAN</p><h2>PRONTO PARA O TEU PRÓXIMO CORTE?</h2><button type="button" class="btn red start-booking">RESERVAR AGORA</button></div>
     <div class="values">ESTILO<br>CONFIANÇA<br>DISCIPLINA<br>SEMPRE</div>
   </div>
   <footer>
@@ -499,7 +512,7 @@
     <p class="booking-time-note">Confirmamos a hora pelo WhatsApp. Pagas na barbearia.</p>
     <p class="booking-time-note">Os dados que preenches são usados para preparar o pedido de marcação no teu dispositivo. Só serão partilhados com a Pente House através do WhatsApp se enviares a mensagem nessa aplicação. Não incluas dados sensíveis. <a href="/privacidade/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Como tratamos os teus dados</a>.</p>
     <label class="terms-check"><input id="bookingTerms" type="checkbox" required><span>Li e aceito as condições de reserva e cancelamento.</span></label>
-    <button class="btn red" id="bookingSubmit" type="button">PEDIR RESERVA NO WHATSAPP <span>›</span></button>
+    <button class="btn red" id="bookingSubmit" type="button">PEDIR RESERVA NO WHATSAPP</button>
   </div>
 </dialog>
 

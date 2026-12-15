@@ -105,12 +105,10 @@ html.entrar-a-correr{scroll-behavior:auto!important}
 }
 
 .scroll-cadeira{
-  --ph-progress:0;
-  --ph-letras:0;
   position:relative;
   height:300svh;
   margin-top:-1px;
-  background:#070809;
+  background:transparent;
 }
 .scroll-cadeira-palco{
   position:sticky;
@@ -118,38 +116,23 @@ html.entrar-a-correr{scroll-behavior:auto!important}
   height:100svh;
   overflow:hidden;
   isolation:isolate;
-  background:#070809;
+  background:#07080a;
 }
-/* Background do site em camada própria: ambiente escuro com a
-   fotografia interior, a fazer zoom lento com o scroll/vídeo. */
-.scroll-cadeira-palco::before{
-  content:"";
+/* Fundo: a fotografia do interior, a fazer zoom lento com o scroll.
+   O escurecimento vem do gradiente (nada de filter a recalcular). */
+.scroll-cadeira-fundo{
   position:absolute;
   inset:-4%;
   z-index:0;
   background:
-    linear-gradient(180deg,rgba(10,28,56,.52),rgba(7,8,9,.34) 42%,rgba(7,8,9,.68)),
+    linear-gradient(180deg,rgba(7,8,10,.62),rgba(7,8,10,.48) 42%,rgba(7,8,10,.74)),
     url("/images/pentehouse-interior.webp") center/cover no-repeat,
     #070809;
-  filter:brightness(.72) saturate(.88);
-  transform:scale(calc(1 + var(--ph-progress) * .04));
   transform-origin:center;
   will-change:transform;
 }
-.scroll-cadeira-video{
-  position:absolute;
-  inset:0;
-  z-index:1;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  display:block;
-  /* Grade leve em telemóvel: casa reconhecível, luzes acesas */
-  filter:saturate(.92) contrast(1.02) brightness(.97);
-}
-/* Fotogramas WebP em telemóvel: duas camadas para cruzar um
-   fotograma no seguinte com o progresso, sem seeks de vídeo. */
+/* Fotogramas WebP (telemóvel 24, computador 48): duas camadas
+   para cruzar um fotograma no seguinte, sem seeks de vídeo. */
 .scroll-cadeira-frame{
   position:absolute;
   inset:0;
@@ -158,16 +141,10 @@ html.entrar-a-correr{scroll-behavior:auto!important}
   height:100%;
   object-fit:cover;
   object-position:center;
-  display:none;
-  filter:saturate(.94) contrast(1.01) brightness(.98);
+  display:block;
 }
 .scroll-cadeira-frame-seguinte{opacity:0}
-@media (max-width:899px){
-  .scroll-cadeira-video{display:none}
-  .scroll-cadeira-frame{display:block}
-}
-/* Filtro da cor do hero sobre o vídeo: azul-marinho da marca
-   a misturar o vídeo com o background do site. */
+/* Luz da sala por cima das imagens + saída a fundir na parede. */
 .scroll-cadeira-palco::after{
   content:"";
   position:absolute;
@@ -175,10 +152,10 @@ html.entrar-a-correr{scroll-behavior:auto!important}
   z-index:2;
   pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(7,8,9,.62),transparent 30svh),
-    linear-gradient(180deg,rgba(10,28,56,.18),rgba(20,51,94,.07) 38%,rgba(7,8,9,.05) 62%,rgba(10,28,56,.2)),
-    radial-gradient(70% 46% at 50% 30%,rgba(120,170,255,calc(.05 + var(--ph-progress) * .05)),transparent 70%),
-    radial-gradient(130% 100% at 50% 42%,transparent 62%,rgba(7,8,9,.18));
+    linear-gradient(180deg,rgba(7,8,10,.62),transparent 30svh),
+    linear-gradient(0deg,#07080a,rgba(7,8,10,0) 22svh),
+    linear-gradient(90deg,rgba(214,32,60,.14),transparent 22%,transparent 78%,rgba(40,110,255,.16)),
+    radial-gradient(130% 100% at 50% 42%,transparent 62%,rgba(7,8,10,.3));
 }
 /* Véu só o suficiente para as letras se lerem no último terço */
 .scroll-cadeira-veu{
@@ -186,8 +163,8 @@ html.entrar-a-correr{scroll-behavior:auto!important}
   inset:0;
   z-index:3;
   pointer-events:none;
-  background:linear-gradient(180deg,rgba(10,28,56,.2),transparent 38%,transparent 62%,rgba(7,8,9,.26));
-  opacity:var(--ph-letras);
+  background:linear-gradient(180deg,rgba(7,8,10,.34),transparent 38%,transparent 62%,rgba(7,8,10,.3));
+  opacity:0;
 }
 .scroll-cadeira-letras{
   position:absolute;
@@ -198,35 +175,27 @@ html.entrar-a-correr{scroll-behavior:auto!important}
   margin:0;
   padding:0 20px;
   text-align:center;
-  /* Texto normal e caloroso, contido: o hero já diz Pente House */
   font:800 clamp(34px,9vw,58px)/1.05 "Barlow Condensed",Arial,sans-serif;
-  letter-spacing:calc(.16em - var(--ph-letras) * .13em);
+  letter-spacing:.04em;
   /* Letras transparentes tipo vidro: contorno claro e
-     preenchimento translúcido sobre a casa, legível sem tapar. */
+     preenchimento translúcido sobre a casa. */
   color:rgba(244,244,241,.1);
   -webkit-text-stroke:1.2px rgba(244,244,241,.92);
-  text-shadow:0 6px 30px rgba(10,28,56,.35);
-  opacity:var(--ph-letras);
-  transform:translateY(calc((1 - var(--ph-letras)) * 18px)) scale(calc(.985 + var(--ph-letras) * .015));
+  text-shadow:0 6px 30px rgba(7,8,10,.45);
+  opacity:0;
+  will-change:transform,opacity;
   pointer-events:none;
 }
 .scroll-cadeira-letras span{display:block}
 
-/* Desktop recomposto: vídeo vertical a nascer do background,
-   arestas fundidas, grade e zoom lateral mais fortes */
+/* Computador: imagem vertical a nascer do fundo, arestas fundidas. */
 @media (min-width:900px){
   .scroll-cadeira{height:280vh}
-  .scroll-cadeira-palco::before{
-    filter:brightness(.7) saturate(.88) blur(2px);
-    transform:scale(calc(1 + var(--ph-progress) * .12));
-  }
-  .scroll-cadeira-video{
+  .scroll-cadeira-frame{
     left:50%;
     right:auto;
     width:min(56.25svh,520px);
     transform:translateX(-50%);
-    filter:saturate(.9) contrast(1.03) brightness(.96);
-    /* Fundir laterais, topo e fundo no background: sem caixa dura */
     -webkit-mask-image:
       linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),
       linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
@@ -235,13 +204,6 @@ html.entrar-a-correr{scroll-behavior:auto!important}
       linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),
       linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
     mask-composite:intersect;
-  }
-  .scroll-cadeira-palco::after{
-    background:
-      linear-gradient(180deg,rgba(7,8,9,.6),transparent 30svh),
-      linear-gradient(180deg,rgba(10,28,56,.2),rgba(20,51,94,.08) 38%,rgba(7,8,9,.05) 62%,rgba(10,28,56,.22)),
-      radial-gradient(60% 44% at 50% 30%,rgba(120,170,255,calc(.05 + var(--ph-progress) * .05)),transparent 70%),
-      radial-gradient(110% 100% at 50% 42%,transparent 56%,rgba(7,8,9,.24));
   }
   .scroll-cadeira-letras{top:14svh;font-size:clamp(44px,4.5vw,68px)}
 }
@@ -297,33 +259,11 @@ html.entrar-a-correr{scroll-behavior:auto!important}
   .depois-cadeira .instant-contact-link{width:100%;min-height:50px}
 }
 
-/* Ambiente escuro do início atrás das secções seguintes.
-   Só com JS ativo (classe posta pelo módulo), véu forte p/ leitura. */
-html.scroll-cadeira-on body::before{
-  content:"";
-  position:fixed;
-  inset:-6% 0;
-  z-index:-1;
-  transform:translate3d(0,var(--ph-far-y,0px),0);
-  background:
-    linear-gradient(180deg,rgba(10,28,56,.8),rgba(7,8,9,.86) 55%,rgba(7,8,9,.92)),
-    url("/images/pentehouse-interior.webp") center/cover no-repeat;
-}
-html.scroll-cadeira-on .about,
-html.scroll-cadeira-on .prices,
-html.scroll-cadeira-on .gallery,
-html.scroll-cadeira-on .booking,
-html.scroll-cadeira-on .local-info,
-html.scroll-cadeira-on .local-faq,
-html.scroll-cadeira-on .final{
-  background:linear-gradient(180deg,rgba(10,28,56,.72),rgba(7,9,11,.84));
-}
-
 /* Sem movimento: estado final parado, filtro aplicado, sem zoom */
 @media (prefers-reduced-motion:reduce){
   .scroll-cadeira{height:100svh}
   .scroll-cadeira-palco{position:relative}
-  .scroll-cadeira-palco::before{transform:none}
+  .scroll-cadeira-fundo{transform:none}
   .scroll-cadeira-letras{opacity:1;transform:none}
   .scroll-cadeira-veu{opacity:1}
 }
@@ -419,5 +359,4 @@ html.scroll-cadeira-on .final{
 .hero-photo[data-ph-depth="far"]{scale:1.09}
 @media (prefers-reduced-motion:reduce){
   [data-ph-depth]{will-change:auto}
-  html.scroll-cadeira-on body::before{transform:none}
 }
