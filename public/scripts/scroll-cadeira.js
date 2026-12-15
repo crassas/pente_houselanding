@@ -111,7 +111,7 @@
     if (!temCadeira) return;
     var tele = mqTelemovel.matches;
     var pasta = tele ? "/videos/frames-mobile/frame-" : "/videos/frames-desktop/frame-";
-    var total = tele ? 24 : 48;
+    var total = 48;
     if (seq.total === total && seq.urls[0] && seq.urls[0].indexOf(pasta) === 0) return;
     seq = { total: total, urls: [], imgs: new Array(total).fill(null) };
     desenhado = "";
@@ -182,8 +182,8 @@
     while (b > 0 && !seq.imgs[b]) b--;
     if (!seq.imgs[b]) return;
     var j = Math.min(total - 1, i + 1);
-    var mistura = (b === i && frac > 0 && seq.imgs[j]) ? assinatura(frac) : 0;
-    var chave = b + ":" + mistura.toFixed(2) + ":" + tela.width;
+    var mistura = (b === i && frac > 0 && seq.imgs[j]) ? frac : 0;
+    var chave = b + ":" + mistura.toFixed(3) + ":" + tela.width;
     if (chave === desenhado) return;
     desenhado = chave;
     ctx.clearRect(0, 0, tela.width, tela.height);
@@ -228,7 +228,7 @@
       if (reduzido) {
         p = 1;
       }
-      estado.cad = reduzido ? 1 : lerp(estado.cad, p, 0.3, 0.0015);
+      estado.cad = reduzido ? 1 : lerp(estado.cad, p, 0.2, 0.0008);
       if (estado.cad !== p) aMover = true;
       if (perto || reduzido) {
         var t = assinatura((estado.cad - 0.66) / 0.34);
@@ -407,7 +407,8 @@
       var inicio = window.scrollY;
       var distancia = destino - inicio;
       if (Math.abs(distancia) < 4) return;
-      var duracao = Math.max(1600, Math.min(6000, 6000 * Math.abs(distancia) / Math.max(1, seccao.offsetHeight)));
+      /* Mais rápido do que antes: 4,2 s desde o herói, proporcional a meio. */
+      var duracao = Math.max(1100, Math.min(4200, 4200 * Math.abs(distancia) / Math.max(1, seccao.offsetHeight)));
       var t0 = null;
       aEntrar = true;
       raiz.classList.add("entrar-a-correr");
@@ -419,7 +420,7 @@
         if (!aEntrar) return;
         if (t0 === null) t0 = agora;
         var t = Math.min(1, (agora - t0) / duracao);
-        var e = t * 0.55 + assinatura(t) * 0.45;
+        var e = Math.sin(t * Math.PI / 2);
         window.scrollTo(0, inicio + distancia * e);
         if (t < 1) {
           entrarRaf = requestAnimationFrame(passoEntrada);
