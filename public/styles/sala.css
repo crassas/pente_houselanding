@@ -1114,3 +1114,39 @@ html.scroll-cadeira-on body{padding-top:0!important}
 }
 .barber-videos{grid-column:auto!important;grid-row:auto!important;justify-self:auto!important}
 @media (max-width:899px){.barber-videos{left:40px!important;top:calc(50% + 4px)!important}}
+
+/* =====================================================================
+   LIGAR O ECRÃ — as fitas de LED dos lados só acendem quando a faixa
+   de cima desce: escorrem dos cantos da faixa até ao fundo do ecrã.
+   Antes disso (herói e entrada) o ecrã não tem moldura.
+   ===================================================================== */
+html.scroll-cadeira-on .led-calha{
+  transform:scaleY(0);
+  transform-origin:50% 0;
+  opacity:0;
+  transition:transform .9s cubic-bezier(.65,0,.35,1) .25s,opacity .35s ease .25s;
+  will-change:transform;
+}
+html.scroll-cadeira-on.header-visivel .led-calha{transform:scaleY(1);opacity:1}
+html.scroll-cadeira-on:not(.header-visivel) .led-calha{transition:transform .45s cubic-bezier(.65,0,.35,1),opacity .3s ease .15s}
+@media (prefers-reduced-motion:reduce){
+  html.scroll-cadeira-on .led-calha{transition:opacity .2s linear}
+  html.scroll-cadeira-on .led-calha{transform:none}
+}
+
+/* Passagem para a equipa: a cadeira apaga-se por completo na parede
+   e o texto pousa sobre a sala, sem fantasma nem aresta. */
+html.scroll-cadeira-on .about::before{
+  height:46svh!important;
+  top:-12svh!important;
+  background:linear-gradient(180deg,rgba(7,8,10,0) 0%,rgba(7,8,10,.72) 45%,rgba(7,8,10,.9) 100%)!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);
+  mask-image:linear-gradient(180deg,#000 70%,transparent);
+  z-index:-1;
+}
+/* Selo «Mais pedido»: contraste AA (branco sobre vermelho mais fundo). */
+.price-badge{background:#c41d2c!important;font-size:9px!important;letter-spacing:.08em!important;padding:3px 7px!important}
+/* Entrada da marca mais leve: sem filtro sobre a foto inteira e sem
+   sombra de 45 px a desfocar (o escurecimento já vem do gradiente). */
+.intro:before{filter:none!important}
+.intro-word{text-shadow:0 8px 22px rgba(0,0,0,.85)!important;will-change:transform,opacity!important}

@@ -3,15 +3,14 @@ const galleryImages=["/images/gallery-01.webp","/images/gallery-02.webp","/image
 
 const intro=document.getElementById("intro");
 let entered=false;
-const reduceMotion=!window.gsap||!window.ScrollTrigger||window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion=!window.gsap||window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobileEntry=window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
 document.documentElement.classList.add("lock");
-if(!reduceMotion){
-  gsap.set("main",{opacity:.82,filter:"blur(7px)",scale:1.006,transformOrigin:"50% 18%"});
-}
+/* Antes desfocava-se a página inteira (filter: blur no <main>) durante a
+   entrada: era o que mais atrasava o primeiro ecrã no telemóvel.
+   A entrada mantém-se, só com opacidade. */
 function unlockPage(){
   document.documentElement.classList.remove("lock");
-  if(window.gsap&&window.ScrollTrigger)ScrollTrigger.refresh();
   startHeroTitleCycle();
   document.dispatchEvent(new Event("pentehouse:ready"));
 }
@@ -24,21 +23,18 @@ function enter(){
     return;
   }
   const tl=gsap.timeline({onComplete:()=>{
-    gsap.set("main",{clearProps:"filter,opacity,scale,transformOrigin"});
     intro.remove();
     unlockPage();
   }});
   tl.to(".intro-word",{scale:1.035,duration:.18,ease:"power1.out"})
-    .to(".intro-word",{opacity:0,scale:1.055,filter:"blur(5px)",duration:.42,ease:"power2.inOut"},"+=.08")
-    .to("#intro",{opacity:.18,filter:"blur(6px)",duration:.42,ease:"power2.out"},"-=.22")
-    .to("main",{opacity:1,filter:"blur(0px)",scale:1,duration:.60,ease:"power2.out"},"-=.34")
-    .to("#intro",{opacity:0,duration:.28,ease:"power1.out"},"-=.32");
+    .to(".intro-word",{opacity:0,scale:1.055,duration:.38,ease:"power2.inOut"},"+=.06")
+    .to("#intro",{opacity:0,duration:.42,ease:"power2.out"},"-=.24");
 }
 if(reduceMotion){
   enter();
 }else{
   ["wheel","touchstart","keydown","click"].forEach(ev=>intro.addEventListener(ev,enter,{once:true,passive:true}));
-  setTimeout(enter,mobileEntry?1100:1350);
+  setTimeout(enter,mobileEntry?850:1100);
 }
 
 const menu=document.getElementById("menu"),mobileNav=document.getElementById("mobileNav");
@@ -339,7 +335,6 @@ function startHeroTitleCycle(){
     tl.to(lines,{
       opacity:0,
       y:4,
-      filter:"blur(3px)",
       duration:.34,
       ease:"power2.in",
       stagger:.02
@@ -352,18 +347,17 @@ function startHeroTitleCycle(){
       });
     });
 
-    tl.set(lines,{y:-4,filter:"blur(3px)"});
+    tl.set(lines,{y:-4});
 
     tl.to(lines,{
       opacity:1,
       y:0,
-      filter:"blur(0px)",
       duration:.46,
       ease:"power2.out",
       stagger:.02
     });
 
-    tl.call(()=>gsap.set(lines,{clearProps:"opacity,transform,filter"}));
+    tl.call(()=>gsap.set(lines,{clearProps:"opacity,transform"}));
 
     return tl;
   };
@@ -397,13 +391,10 @@ if(!reduceMotion){
     rotateArcadeFocus(heroFeatureItems,heroFeatureIndex);
     setInterval(()=>{heroFeatureIndex=(heroFeatureIndex+1)%heroFeatureItems.length;rotateArcadeFocus(heroFeatureItems,heroFeatureIndex)},1450);
   }
-  if(barberCards.length){
-    rotateArcadeFocus(barberCards,barberIndex);
-    setInterval(()=>{barberIndex=(barberIndex+1)%barberCards.length;rotateArcadeFocus(barberCards,barberIndex)},1900);
-  }
+
 }
 
-if(!reduceMotion)gsap.registerPlugin(ScrollTrigger);
+
 // First-entry scroll reveals are handled by progressive-media.js.
 
 if(!reduceMotion){
@@ -422,17 +413,6 @@ if(!reduceMotion){
     },g===1?2100:2600+(g*350));
   });
 
-  gsap.to(".hero-photo",{
-    scale:1.05,yPercent:2.5,ease:"none",
-    scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.8}
-  });
-
-  const aboutVideo=document.querySelector(".about-video");
-  if(aboutVideo){
-    gsap.fromTo(aboutVideo,{scale:1.015},{scale:1.055,ease:"none",
-      scrollTrigger:{trigger:".about",start:"top bottom",end:"bottom top",scrub:.9}
-    });
-  }
 }
 
 let galleryAutoTimer=null, galleryVisible=false;

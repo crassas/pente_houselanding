@@ -117,6 +117,13 @@
     desenhado = "";
     for (var n = 1; n <= total; n++) seq.urls.push(pasta + (n < 10 ? "0" : "") + n + ".webp");
     var lote = seq;
+    lote.iniciar = iniciar;
+    function iniciar() {
+      if (lote.iniciada) return;
+      lote.iniciada = true;
+      carregar();
+      carregar();
+    }
     /* Último e primeiro primeiro (reduzido só precisa do último),
        depois a sequência, dois de cada vez. */
     var fila = reduzido ? [total - 1] : [0, total - 1];
@@ -129,6 +136,7 @@
         (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () {
           if (lote !== seq) return;
           lote.imgs[idx] = img;
+          prontoParaTela(idx);
           desenhado = "";
           carregar();
           acordar();
@@ -137,37 +145,79 @@
       img.onerror = carregar;
       img.src = lote.urls[idx];
     }
-    carregar();
-    carregar();
+    if (cargaPedida) iniciar();
   }
 
-  /* Arestas a fundir na sala, desenhadas na própria tela: uma máscara
-     CSS por cima de uma imagem que muda era refeita a cada fotograma. */
-  function desvanecer() {
-    var cw = tela.width, ch = tela.height, g;
-    ctx.globalCompositeOperation = "destination-out";
-    g = ctx.createLinearGradient(0, ch * 0.68, 0, ch);
+  /* Pede os fotogramas quando a pessoa se aproxima da entrada, carrega
+     em «Próximo», ou ~2,5 s depois de a página acabar de carregar.
+     Assim o primeiro ecrã não disputa a rede com 48 imagens. */
+  var cargaPedida = false;
+  function pedirCarga() {
+    if (cargaPedida) return;
+    cargaPedida = true;
+    if (seq.iniciar) seq.iniciar();
+  }
+  window.addEventListener("load", function () { setTimeout(pedirCarga, 2500); });
+
+  /* Arestas a fundir na sala: a máscara é desenhada UMA vez por tamanho
+     de tela (numa tela escondida) e aplicada com uma só cópia. */
+  var mascara = null, mascaraChave = "";
+  function obterMascara() {
+    var cw = tela.width, ch = tela.height, chave = cw + "x" + ch + (mqTelemovel.matches ? "m" : "d");
+    if (mascara && mascaraChave === chave) return mascara;
+    mascara = document.createElement("canvas");
+    mascara.width = cw; mascara.height = ch;
+    var c = mascara.getContext("2d"), g;
+    g = c.createLinearGradient(0, ch * 0.68, 0, ch);
     g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.5, "rgba(0,0,0,.4)"); g.addColorStop(1, "rgba(0,0,0,1)");
-    ctx.fillStyle = g; ctx.fillRect(0, ch * 0.68, cw, ch * 0.32 + 1);
+    c.fillStyle = g; c.fillRect(0, ch * 0.68, cw, ch * 0.32 + 1);
     if (!mqTelemovel.matches) {
-      g = ctx.createLinearGradient(0, 0, 0, ch * 0.14);
+      g = c.createLinearGradient(0, 0, 0, ch * 0.14);
       g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch * 0.14);
-      g = ctx.createLinearGradient(0, 0, cw, 0);
+      c.fillStyle = g; c.fillRect(0, 0, cw, ch * 0.14);
+      g = c.createLinearGradient(0, 0, cw, 0);
       g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(0.2, "rgba(0,0,0,0)");
       g.addColorStop(0.8, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+      c.fillStyle = g; c.fillRect(0, 0, cw, ch);
     }
+    mascaraChave = chave;
+    return mascara;
+  }
+  function desvanecer() {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.drawImage(obterMascara(), 0, 0);
     ctx.globalCompositeOperation = "source-over";
   }
 
-  /* object-fit: cover, à mão */
-  function pintar(img, alpha) {
+  /* Cada fotograma é redimensionado UMA vez para o tamanho da tela
+     (createImageBitmap); depois cada passo é só uma cópia direta. */
+  function capa(img) {
     var cw = tela.width, ch = tela.height;
-    var s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-    var w = img.naturalWidth * s, h = img.naturalHeight * s;
+    var k = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+    return { w: Math.round(img.naturalWidth * k), h: Math.round(img.naturalHeight * k) };
+  }
+  function prontoParaTela(idx) {
+    var img = seq.imgs[idx];
+    if (!img || !window.createImageBitmap || !tela.width) return null;
+    seq.bmp = seq.bmp || [];
+    var chave = tela.width + "x" + tela.height, e = seq.bmp[idx];
+    if (e && e.chave === chave) return e.bmp;
+    var d = capa(img), lote = seq;
+    seq.bmp[idx] = { chave: chave, bmp: null };
+    createImageBitmap(img, { resizeWidth: d.w, resizeHeight: d.h, resizeQuality: "high" }).then(function (bm) {
+      if (lote === seq && seq.bmp[idx] && seq.bmp[idx].chave === chave) { seq.bmp[idx].bmp = bm; desenhado = ""; acordar(); }
+      else if (bm.close) bm.close();
+    }).catch(function () {});
+    return null;
+  }
+
+  function pintar(idx, alpha) {
+    var cw = tela.width, ch = tela.height;
     ctx.globalAlpha = alpha;
-    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+    var bm = prontoParaTela(idx);
+    if (bm) { ctx.drawImage(bm, (cw - bm.width) / 2, (ch - bm.height) / 2); return; }
+    var img = seq.imgs[idx], d = capa(img);
+    ctx.drawImage(img, (cw - d.w) / 2, (ch - d.h) / 2, d.w, d.h);
   }
 
   function mostrarFotograma(p) {
@@ -187,8 +237,8 @@
     if (chave === desenhado) return;
     desenhado = chave;
     ctx.clearRect(0, 0, tela.width, tela.height);
-    pintar(seq.imgs[b], 1);
-    if (mistura > 0.004) pintar(seq.imgs[j], mistura);
+    pintar(b, 1);
+    if (mistura > 0.004) pintar(j, mistura);
     ctx.globalAlpha = 1;
     desvanecer();
     if (!tela.classList.contains("pronta")) {
@@ -225,6 +275,7 @@
     if (temCadeira) {
       var p = Math.min(1, Math.max(0, (y - m.cadTopo) / m.cadPercurso));
       var perto = y + vh > m.cadTopo - vh && y < m.cadTopo + m.cadPercurso + vh;
+      if (y + vh * 2.5 > m.cadTopo) pedirCarga();
       if (reduzido) {
         p = 1;
       }
@@ -240,8 +291,8 @@
         mostrarFotograma(reduzido ? 1 : caminho(estado.cad));
         /* Saída: depois de assentar, a cadeira recua e escurece
            enquanto a equipa sobe por cima. */
-        var saida = reduzido ? 0 : Math.min(1, Math.max(0, (y - (m.cadTopo + m.cadPercurso) + vh * 0.5) / (vh * 0.8)));
-        escrever(dentroEl, "opacity", (1 - saida * 0.75).toFixed(3));
+        var saida = reduzido ? 0 : Math.min(1, Math.max(0, (y - (m.cadTopo + m.cadPercurso) + vh * 0.45) / (vh * 0.7)));
+        escrever(dentroEl, "opacity", (1 - assinatura(saida)).toFixed(3));
         escrever(dentroEl, "transform", saida ? "translate3d(0," + (saida * -4).toFixed(1) + "vh,0) scale(" + (1 - saida * 0.06).toFixed(4) + ")" : "");
       }
     }
@@ -398,6 +449,7 @@
     entrar.addEventListener("click", function (ev) {
       ev.preventDefault();
       if (aEntrar) return;
+      pedirCarga();
       var destino = destinoEntrada();
       if (reduzido) {
         window.scrollTo(0, destino);
