@@ -105,6 +105,8 @@ body{background:transparent}
   background-size:220px 220px;
 }
 
+.about-info::before{opacity:.035}
+
 @media (max-width:899px){
   .sala-led{width:70vw}
   .sala-teto{opacity:.2}
@@ -143,6 +145,7 @@ html.scroll-cadeira-on .final{
    baixo escura (espessura) e, atrás, o halo do LED — como os
    espelhos da casa. Azul por defeito; vermelho no que é destaque. */
 .price-item,
+.about-info,
 .local-card,
 .faq-link-card,
 .instant-contact,
