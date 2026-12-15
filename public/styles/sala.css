@@ -92,7 +92,12 @@ body{background:transparent}
 }
 
 /* Grão da tinta mate: estático, desenhado uma vez. */
+.about-info{position:relative}
+.about-info::before,
 .sala-grao{
+  content:"";
+  pointer-events:none;
+  border-radius:inherit;
   position:absolute;
   inset:0;
   opacity:.07;
@@ -141,7 +146,6 @@ html.scroll-cadeira-on .final{
 .local-card,
 .faq-link-card,
 .instant-contact,
-.about-info,
 .google-proof{
   --led:var(--sala-led-azul);
   background:linear-gradient(180deg,rgba(24,27,33,.82),rgba(11,13,16,.86));

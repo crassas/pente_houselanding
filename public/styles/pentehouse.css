@@ -219,9 +219,30 @@ body{padding-top:67px}
 .about-photo img,.about-photo video{display:block;width:100%;height:100%}
 .about-photo .about-video{object-fit:cover;object-position:center 42%;background:transparent;cursor:pointer;filter:saturate(1.04) contrast(1.06)}
 .about-photo figcaption{position:absolute;z-index:2;left:14px;bottom:12px;padding:6px 8px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(5,7,9,.68);font-size:6.5px;font-weight:800;letter-spacing:.15em;color:#f2f2ef;backdrop-filter:blur(5px)}
-.about-info{position:relative;padding:34px 0 26px 39px;display:flex;flex-direction:column;justify-content:center;gap:22px;background:radial-gradient(circle at 84% 50%,rgba(255,255,255,.055),transparent 55%)}
-.about-info .feature-icon{font-size:26px}
-.about-note{position:absolute;right:4px;bottom:30px;font:italic 700 16px/1.07 "Barlow Condensed",sans-serif;color:rgba(255,255,255,.37);transform:rotate(-8deg)}
+.about-info{
+  display:grid;
+  align-content:center;
+  margin-left:12px;
+  padding:18px 24px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:12px;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.045),transparent 42%),
+    linear-gradient(180deg,#191c21,#0c0e12);
+  box-shadow:inset 0 1px rgba(255,255,255,.06),0 6px 16px rgba(0,0,0,.24);
+}
+.about-detail{
+  display:grid;
+  gap:3px;
+  padding:13px 0;
+  font-size:13px;
+  line-height:1.2;
+  letter-spacing:.03em;
+}
+.about-detail+.about-detail{border-top:1px solid rgba(255,255,255,.12)}
+.about-detail span{color:#c1c5cb;font-size:.94em}
+.about-note{margin-top:10px;font:italic 700 16px/1.07 "Barlow Condensed",sans-serif;color:#999da4}
+
 
 /* HOUSE TOUR — compact strategic video placement */
 .house-tour{padding:14px 0;background:#080a0c;border-bottom:1px solid var(--line)}
@@ -544,7 +565,6 @@ html.booking-open,html.booking-open body{overflow:hidden}
   .about{height:auto}.about-grid{display:block}
   .about-copy{padding:30px 0 26px}
   .about-photo{height:340px;border-radius:8px}
-  .about-info{padding:27px 0;display:grid;grid-template-columns:1fr 1fr;gap:22px}.about-note{display:none}
   .gallery{height:auto;padding:22px 0 30px}
   .gallery-head{height:auto;display:flex;flex-direction:column;align-items:flex-start;gap:9px}.gallery-head .copy{display:none}.gallery-head .btn{width:100%}
   .gallery-track{height:235px;grid-auto-columns:82%;gap:12px;margin-top:15px}.gallery-card{height:235px}.arrow{display:none}
@@ -893,9 +913,17 @@ section{overflow-x:clip}
   .about-copy .body{font-size:11px;line-height:1.65}
   .about-photo{height:380px}
   .about-info{
-    grid-column:1/-1;padding:22px 0;display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));gap:14px
+    grid-column:1/-1;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    margin:10px 0 0;
+    padding:13px 0;
   }
+  .about-detail{
+    padding:0 12px;
+    text-align:center;
+    font-size:clamp(11px,1.35vw,13px);
+  }
+  .about-detail+.about-detail{border-top:0;border-left:1px solid rgba(255,255,255,.15)}
   .about-note{display:none}
 
   .prices{padding:34px 0}
@@ -976,7 +1004,14 @@ section{overflow-x:clip}
   .about-copy .title{font-size:48px}
   .about-copy .body{font-size:11px}
   .about-photo{width:100%;height:min(420px,112vw);min-height:330px}
-  .about-info{padding:24px 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+  .about-info{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    row-gap:12px;
+    margin-top:8px;
+    padding:12px 0;
+  }
+  .about-detail{font-size:clamp(11px,2.9vw,13px);padding:0 6px}
+  .about-detail:nth-child(odd){border-left:0}
 
   .prices-head{display:block;margin-bottom:18px}
   .prices-head p{margin-top:16px}
@@ -1351,7 +1386,7 @@ html{scroll-padding-top:var(--header-gap)}
 .about,.final,.gallery-head{height:auto}
 .about-title{white-space:normal;line-height:1}
 .feature div b,.feature div span{font-size:clamp(10px,2.9vw,13px);line-height:1.3;letter-spacing:.025em}
-.feature-icon,.about-info .feature-icon{width:24px;flex-shrink:0;font-size:20px;letter-spacing:0}
+.feature-icon{width:24px;flex-shrink:0;font-size:20px;letter-spacing:0}
 .feature{gap:7px}
 .final footer{
   height:auto;position:relative;padding:24px 16px;flex-wrap:nowrap;gap:7px;line-height:1.6;
@@ -1375,7 +1410,7 @@ html{scroll-padding-top:var(--header-gap)}
 }
 @media(max-width:480px){
   .feature{gap:5px}
-  .feature-icon,.about-info .feature-icon{width:18px;font-size:16px}
+  .feature-icon{width:18px;font-size:16px}
   .hero-features .feature{padding-inline:3px}
 }
 
