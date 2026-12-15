@@ -18,10 +18,27 @@
   var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var telemovel = window.matchMedia("(max-width: 899px)").matches;
 
+  /* Easing de assinatura premium: cubic-bezier(0.4,0,0.2,1),
+     sem overshoot. Uma só curva para letras, profundidade e
+     entrada — craft coerente, nada de truque de prateleira. */
+  function assinatura(x) {
+    x = Math.min(1, Math.max(0, x));
+    var t = x;
+    for (var k = 0; k < 5; k++) {
+      var u = 1 - t;
+      var cx = 3 * u * u * t * 0.4 + 3 * u * t * t * 0.2 + t * t * t - x;
+      var dx = 3 * u * u * 0.4 + 6 * u * t * (0.2 - 0.4) + 3 * t * t * (1 - 0.2);
+      if (Math.abs(cx) < 0.0001 || dx === 0) break;
+      t -= cx / dx;
+    }
+    var v = 1 - t;
+    return 3 * v * t * t + t * t * t;
+  }
+
   function letras(progresso) {
-    // Último terço: 0 aos 66% do percurso, 1 no fim.
+    // Último terço: reveal premium com a easing de assinatura.
     var t = Math.min(1, Math.max(0, (progresso - 0.66) / 0.34));
-    t = t * t * (3 - 2 * t); // smoothstep
+    t = assinatura(t);
     seccao.style.setProperty("--ph-progress", progresso.toFixed(4));
     seccao.style.setProperty("--ph-letras", t.toFixed(4));
   }
@@ -63,7 +80,7 @@
      em sentido contrário. Reduced-motion: sem parallax. */
   if (!reduzido) {
     var fatorDepth = telemovel ? 0.55 : 1;
-    var amplitudes = { far: 26, mid: 12, close: -18 };
+    var amplitudes = { far: 18, mid: 8, close: -12 };
     var camadas = Array.prototype.map.call(
       document.querySelectorAll("[data-ph-depth]"),
       function (el) {
@@ -82,7 +99,7 @@
       var vh = window.innerHeight || 1;
       var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
       var farAlvo = (Math.min(1, Math.max(0, window.scrollY / maxScroll)) - 0.5) * 36 * fatorDepth;
-      farAtual += (farAlvo - farAtual) * 0.08;
+      farAtual += (farAlvo - farAtual) * 0.07;
       if (Math.abs(farAlvo - farAtual) < 0.05) farAtual = farAlvo;
       document.documentElement.style.setProperty("--ph-far-y", farAtual.toFixed(2) + "px");
 
@@ -98,7 +115,7 @@
           var centro = (r.top + r.height / 2 - vh / 2) / vh;
           c.alvo = Math.max(-1, Math.min(1, centro)) * -c.amp;
         }
-        c.atual += (c.alvo - c.atual) * 0.09;
+        c.atual += (c.alvo - c.atual) * 0.07;
         if (Math.abs(c.alvo - c.atual) < 0.05) c.atual = c.alvo;
         if (Math.abs(c.alvo - c.atual) > 0.05) aMover = true;
         c.el.style.transform = "translate3d(0," + c.atual.toFixed(2) + "px,0)";
@@ -173,10 +190,9 @@
         if (!aEntrar) return;
         if (t0 === null) t0 = agora;
         var t = Math.min(1, (agora - t0) / duracao);
-        /* Quase linear com pontas suaves: sem arranque nem
-           chegada a arrastar como o smootherstep fazia. */
-        var suave = t * t * t * (t * (t * 6 - 15) + 10);
-        var e = t * 0.68 + suave * 0.32;
+        /* Assinatura premium misturada com linear: arranque
+           e chegada suaves, meio decidido, sem cauda lenta. */
+        var e = t * 0.55 + assinatura(t) * 0.45;
         window.scrollTo(0, inicio + distancia * e);
         if (t < 1) {
           entrarRaf = requestAnimationFrame(passoEntrada);
@@ -242,7 +258,7 @@
           frameSeguinte.src = urls[j];
           seguinteAtual = j;
         }
-        frameSeguinte.style.opacity = (frac * frac * (3 - 2 * frac)).toFixed(3);
+        frameSeguinte.style.opacity = assinatura(frac).toFixed(3);
       } else {
         frameSeguinte.style.opacity = "0";
       }
