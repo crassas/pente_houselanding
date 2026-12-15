@@ -993,3 +993,4 @@ html.scroll-cadeira-on body{padding-top:0!important}
   }
 }
 @media (max-width:899px){.barber{align-content:center!important}}
+.barber img.profile-photo{object-fit:cover!important;clip-path:none!important;background:#111!important}
