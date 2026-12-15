@@ -94,7 +94,7 @@ html.scroll-cadeira-on .topbar:focus-within{
 @media (prefers-reduced-motion:reduce){.proximo-casa{transition:none}}
 html.entrar-a-correr{scroll-behavior:auto!important}
 @media (max-width:900px){
-  .hero-main{min-height:0;padding-bottom:38px}
+  .hero-main{min-height:0;padding-bottom:16px}
 }
 
 .scroll-cadeira{
@@ -293,8 +293,9 @@ html.entrar-a-correr{scroll-behavior:auto!important}
 html.scroll-cadeira-on body::before{
   content:"";
   position:fixed;
-  inset:0;
+  inset:-6% 0;
   z-index:-1;
+  transform:translate3d(0,var(--ph-far-y,0px),0);
   background:
     linear-gradient(180deg,rgba(6,8,10,.9),rgba(6,8,10,.94) 55%,rgba(6,8,10,.97)),
     url("/images/pentehouse-interior.webp") center/cover no-repeat;
@@ -388,4 +389,26 @@ html.scroll-cadeira-on .final{
     height:15px;
     display:block;
   }
+}
+
+
+/* Hero sem «Disciplina também é estilo»: sem retângulo vazio.
+   A grelha perde a terceira coluna que só segurava esse bloco
+   e o hero fecha mais um bocadinho, sobretudo em telemóvel. */
+.hero-main{grid-template-columns:minmax(0,490px) minmax(0,1fr)}
+@media (max-width:900px){
+  .hero-features{padding-top:14px}
+}
+
+/* Profundidade far / mid / close pelo site: camadas a ritmos
+   diferentes no scroll, reversível ao subir. Só transform,
+   sem blur novo em telemóvel; o JS conduz os deslocamentos.
+   far: fundo lento, escuro e com folga para não abrir falhas.
+   mid: títulos e copy intermédios. close: faixas e cartões
+   perto, a passar um pouco mais depressa. */
+[data-ph-depth]{will-change:transform}
+.hero-photo[data-ph-depth="far"]{scale:1.09}
+@media (prefers-reduced-motion:reduce){
+  [data-ph-depth]{will-change:auto}
+  html.scroll-cadeira-on body::before{transform:none}
 }

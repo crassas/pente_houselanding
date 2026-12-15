@@ -169,10 +169,10 @@
   </header>
   <nav class="mobile-nav" id="mobileNav"><a href="#inicio">INÍCIO</a><a href="#sobre">SOBRE</a><a href="#precos">PREÇOS</a><a href="/galeria/">GALERIA</a><a href="/perguntas/">PERGUNTAS</a><a href="#contactos">CONTACTOS</a><a href="#precos">RESERVAR</a><a href="/en/" lang="en">ENGLISH · EN</a><a href="tel:+351916605673">LIGAR · 916 605 673</a></nav>
 <section class="hero" id="inicio">
-  <img class="hero-photo" src="/images/pentehouse-interior.webp" srcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" sizes="100vw" alt="Interior da Pente House" fetchpriority="high" decoding="async">
+  <img class="hero-photo" data-ph-depth="far" src="/images/pentehouse-interior.webp" srcset="/images/pentehouse-interior-720.webp 720w, /images/pentehouse-interior.webp 1400w" sizes="100vw" alt="Interior da Pente House" fetchpriority="high" decoding="async">
   <div class="hero-overlay"></div><div class="hero-tint"></div>
   <div class="hero-main shell">
-    <div class="hero-copy">
+    <div class="hero-copy" data-ph-depth="mid">
       <div class="arcade-title is-message" aria-hidden="true"><span class="arcade-line">ATITUDE</span><span class="arcade-line"></span></div>
       <h1 class="hero-sub">PENTEHOUSE BARBEARIA · MARQUÊS — PORTO</h1>
       <p class="body"><b>Corte de cabelo por 13,50 €.</b> Fazemos fade, cortes em cabelo afro, cortes de criança e barba.</p>
@@ -186,9 +186,8 @@
     </div>
     <div></div>
     <div class="hero-natal" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="hero-script">Disciplina<br>também<br>é estilo</p>
   </div>
-  <div class="hero-features shell" id="servicos">
+  <div class="hero-features shell" id="servicos" data-ph-depth="close">
     <div class="feature"><span class="feature-icon">✂</span><div><b>BARBEARIA</b><span>PROFISSIONAL</span></div></div>
     <div class="feature"><span class="feature-icon">♙</span><div><b>ESTÉTICA</b><span>MASCULINA</span></div></div>
     <div class="feature"><span class="feature-icon">◇</span><div><b>QUALIDADE</b><span>SEMPRE</span></div></div>
@@ -210,7 +209,7 @@
 <section class="about" id="sobre" tabindex="-1">
   <div class="about-grid shell">
     <div class="about-copy reveal">
-      <h2 class="title about-title"><span class="about-red">A NOSSA</span> <span class="about-white">EQUIPA</span></h2>
+      <h2 class="title about-title" data-ph-depth="mid"><span class="about-red">A NOSSA</span> <span class="about-white">EQUIPA</span></h2>
       <p class="body">O <b>Rascal</b>, o <b>Grenha</b> e o <b>Bruno Waya</b> cortam na Pente House, junto ao Marquês. Vê os cortes da equipa e escolhe quem te vai atender.</p>
       <p class="stay">STAY CLEAN.</p>
       <a class="btn neve-botao" href="#galeria">VER OS CORTES <span>›</span><i class="neve-acumulada" aria-hidden="true"></i></a>
@@ -221,7 +220,7 @@
       </video>
       <figcaption>POR DENTRO DA CASA · PORTO</figcaption>
     </figure>
-    <div class="about-info reveal">
+    <div class="about-info reveal" data-ph-depth="close">
       <div class="feature"><span class="feature-icon">♛</span><div><b>AMBIENTE</b><span>DE CONFIANÇA</span></div></div>
       <div class="feature"><span class="feature-icon">♧</span><div><b>ATENDIMENTO</b><span>PERSONALIZADO</span></div></div>
       <div class="feature"><span class="feature-icon">◇</span><div><b>PRODUTOS</b><span>DE QUALIDADE</span></div></div>
@@ -235,10 +234,10 @@
 <section class="prices" id="precos" tabindex="-1">
   <div class="shell">
     <div class="prices-head reveal">
-      <div><p class="kicker">SERVIÇOS · 01</p><h2 class="title">ESCOLHE O TEU CORTE</h2></div>
+      <div><p class="kicker">SERVIÇOS · 01</p><h2 class="title" data-ph-depth="mid">ESCOLHE O TEU CORTE</h2></div>
       <p id="serviceHint" aria-live="polite">Toca no serviço que queres. A seguir escolhes o barbeiro e fazes o pedido de marcação.</p>
     </div>
-    <div class="booking-flow reveal" aria-label="Etapas da marcação">
+    <div class="booking-flow reveal" data-ph-depth="close" aria-label="Etapas da marcação">
       <span class="active" data-flow-step="service"><b>01</b> SERVIÇO</span><i></i>
       <span data-flow-step="barber"><b>02</b> BARBEIRO</span><i></i>
       <span data-flow-step="reserve"><b>03</b> RESERVA</span>
@@ -258,11 +257,11 @@
 
 <section class="gallery" id="galeria">
   <div class="gallery-head shell reveal">
-    <div><p class="kicker">TRABALHOS · 02</p><h2 class="title">O NOSSO TRABALHO</h2></div>
+    <div><p class="kicker">TRABALHOS · 02</p><h2 class="title" data-ph-depth="mid">O NOSSO TRABALHO</h2></div>
     <p class="copy">Queres ver mais? <a class="gallery-instagram" href="https://www.instagram.com/pentehouse_barbearia/" target="_blank" rel="noopener noreferrer" aria-label="Segue a Pente House no Instagram (abre num novo separador)">Segue a Pente House <span aria-hidden="true">↗</span></a></p>
     <a class="btn neve-botao" id="allPhotos" href="/galeria/">VER GALERIA COMPLETA <span>›</span><i class="neve-acumulada" aria-hidden="true"></i></a>
   </div>
-  <div class="media-preview shell reveal">
+  <div class="media-preview shell reveal" data-ph-depth="close">
     <div>
       <p class="kicker">PENTE HOUSE</p>
       <h3>AQUI POMOS TUDO NA LINHA</h3>
@@ -339,13 +338,13 @@
 
 <section class="booking" id="marcar" tabindex="-1">
   <div class="booking-head shell reveal">
-    <div><p class="kicker">MARCAR HORÁRIO · 03</p><h2 class="title">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine" aria-live="polite">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>Google</b><span>Ver avaliações ↗</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
+    <div><p class="kicker">MARCAR HORÁRIO · 03</p><h2 class="title" data-ph-depth="mid">ESCOLHE O TEU BARBEIRO</h2><p class="booking-direct">Escolhe o serviço e o barbeiro. O pedido é enviado pelo WhatsApp e, depois de receber a mensagem, a Pentehouse confirma se existe disponibilidade.</p><p class="selected-service-line" id="selectedServiceLine" aria-live="polite">ESCOLHE PRIMEIRO UM SERVIÇO</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Ver avaliações da Pente House no Google"><b>Google</b><span>Ver avaliações ↗</span></a><span>MARQUÊS · DESDE 2018</span></div><p class="booking-policy-inline"><b>COM MARCAÇÃO:</b> pagas na barbearia. <b>SEM MARCAÇÃO:</b> o atendimento está sujeito a vaga. Marcações de tarde: cancela ou reagenda até 6 horas antes. Marcações de manhã: avisa até às 20h00 do dia anterior.</p></div>
     <div class="payment-rule">
       <div><span class="pi">▣</span><span>PEDIDO POR WHATSAPP<br><b>CONFIRMAÇÃO DE DISPONIBILIDADE</b></span></div><i></i>
       <div><span class="pi">▰</span><span>NA BARBEARIA<br><b>PAGAS NO DIA DA MARCAÇÃO</b></span></div>
     </div>
   </div>
-  <div class="any-barber-choice shell reveal">
+  <div class="any-barber-choice shell reveal" data-ph-depth="close">
     <div><p class="kicker">SEM PREFERÊNCIA?</p><strong>QUALQUER BARBEIRO</strong><span>Envia o pedido por WhatsApp e confirmamos quem tem disponibilidade.</span></div>
     <button type="button" class="btn light book" data-barber="Qualquer barbeiro" data-phone="+351 916 605 673">PEDIR DISPONIBILIDADE <span>›</span></button>
   </div>
@@ -360,7 +359,7 @@
   </div>
 </section>
 
-<section class="depois-cadeira shell" id="depois-cadeira" tabindex="-1" aria-label="Reservar corte ou perguntar por vagas">
+<section class="depois-cadeira shell" data-ph-depth="close" id="depois-cadeira" tabindex="-1" aria-label="Reservar corte ou perguntar por vagas">
   <a class="btn light" href="#precos">▣ RESERVAR O MEU CORTE <span>›</span></a>
   <div class="instant-contact" aria-label="Contactar a Pente House pelo WhatsApp">
     <div class="instant-contact-text"><b>VAGAS PARA CORTE</b><span>Queres cortar o cabelo? Pergunta diretamente à equipa, sem preencher o formulário.</span></div>

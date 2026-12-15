@@ -46,6 +46,70 @@
   window.addEventListener("resize", header);
   header();
 
+  /* Profundidade far / mid / close: camadas a ritmos
+     diferentes no scroll, reversível ao subir. Só transform
+     em rAF, sem blur novo; telemóvel com amplitudes menores.
+     far lento (fundo), mid intermédio, close mais depressa
+     em sentido contrário. Reduced-motion: sem parallax. */
+  if (!reduzido) {
+    var fatorDepth = telemovel ? 0.55 : 1;
+    var amplitudes = { far: 26, mid: 12, close: -18 };
+    var camadas = Array.prototype.map.call(
+      document.querySelectorAll("[data-ph-depth]"),
+      function (el) {
+        return {
+          el: el,
+          amp: (amplitudes[el.dataset.phDepth] || 0) * fatorDepth,
+          atual: 0,
+          alvo: 0
+        };
+      }
+    );
+    var farAtual = 0;
+    var depthACorrer = false;
+
+    function passoDepth() {
+      var vh = window.innerHeight || 1;
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      var farAlvo = (Math.min(1, Math.max(0, window.scrollY / maxScroll)) - 0.5) * 36 * fatorDepth;
+      farAtual += (farAlvo - farAtual) * 0.08;
+      if (Math.abs(farAlvo - farAtual) < 0.05) farAtual = farAlvo;
+      document.documentElement.style.setProperty("--ph-far-y", farAtual.toFixed(2) + "px");
+
+      var aMover = Math.abs(farAlvo - farAtual) > 0.05;
+      camadas.forEach(function (c) {
+        var r = c.el.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) {
+          c.alvo = 0;
+        } else if (c.el.classList.contains("reveal") && r.top > vh * 0.85) {
+          /* Não lutar com a entrada reveal: só depois de entrar. */
+          c.alvo = 0;
+        } else {
+          var centro = (r.top + r.height / 2 - vh / 2) / vh;
+          c.alvo = Math.max(-1, Math.min(1, centro)) * -c.amp;
+        }
+        c.atual += (c.alvo - c.atual) * 0.09;
+        if (Math.abs(c.alvo - c.atual) < 0.05) c.atual = c.alvo;
+        if (Math.abs(c.alvo - c.atual) > 0.05) aMover = true;
+        c.el.style.transform = "translate3d(0," + c.atual.toFixed(2) + "px,0)";
+      });
+
+      if (aMover) {
+        requestAnimationFrame(passoDepth);
+      } else {
+        depthACorrer = false;
+      }
+    }
+
+    function acordarDepth() {
+      if (!depthACorrer) { depthACorrer = true; requestAnimationFrame(passoDepth); }
+    }
+
+    window.addEventListener("scroll", acordarDepth, { passive: true });
+    window.addEventListener("resize", acordarDepth);
+    acordarDepth();
+  }
+
   /* «PRÓXIMO»: auto-scroll cinemático pela animação até ao fim
      dela, já a ver a equipa a seguir. Para ao primeiro toque,
      scroll, roda ou tecla. À mão, o scrub continua igual. */
