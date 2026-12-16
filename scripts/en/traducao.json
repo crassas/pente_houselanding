@@ -292,8 +292,8 @@
 "Haircut + Beard + Facial — 25 €"
 ],
 [
-"Corte júnior (até 12 anos) — 13,50 €",
-"Junior haircut (ages 12 and under) — 13,50 €"
+"Corte júnior (até 11 anos) — 13,50 €",
+"Junior haircut (under 12) — 13,50 €"
 ],
 [
 "Limpeza de pele a vapor — 15 €",
@@ -352,8 +352,8 @@
 "<strong>Haircut + Beard</strong><small>save €5</small>"
 ],
 [
-"<strong>Corte júnior (até 12 anos)</strong><small>a partir dos 13, preço normal</small>",
-"<strong>Junior haircut (ages 12 and under)</strong><small>standard price from age 13</small>"
+"<strong>Corte júnior (até 11 anos)</strong><small>a partir dos 12, preço normal</small>",
+"<strong>Junior haircut (under 12)</strong><small>standard price from age 12</small>"
 ],
 [
 "<strong>Corte clássico</strong><small>todo à tesoura</small>",
