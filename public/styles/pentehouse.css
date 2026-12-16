@@ -1522,7 +1522,7 @@ html{scroll-padding-top:var(--header-gap)}
   .barber h3{grid-column:2;font-size:21px;margin:0}
   .barber p{grid-column:2;margin:0}
   .barber-instagram{grid-column:2;margin:0;font-size:11px}
-  .barber .btn,.barber .btn.light.book{grid-column:3;grid-row:1/span 3;align-self:center;width:auto;padding:0 14px;margin:0}
+  .barber .btn,.barber .btn.light.book{grid-column:3;grid-row:1/span 3;align-self:center;width:6.5em;padding:0 6px;margin:0}
 }
 @media (max-width:899px){.barber{align-content:center}}
 .barber img.profile-photo{object-fit:cover;clip-path:none;background:#111}

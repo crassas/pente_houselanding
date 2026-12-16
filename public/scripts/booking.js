@@ -41,27 +41,70 @@
   }
   bookingBarber.addEventListener("change",syncBarber);
 
-  function lisbonDateISO(offsetDays=0){
-    const now=new Date(Date.now()+offsetDays*86400000);
-    const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
-    const get=t=>parts.find(p=>p.type===t)?.value||"";
-    return get("year")+"-"+get("month")+"-"+get("day");
+  const lisbonCalendar=new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"
+  });
+  const dayMs=86400000;
+  const rascalFirstSaturdayOff=Date.parse("2026-12-26");
+  const weekday=iso=>new Date(iso).getUTCDay();
+  function lisbonDateISO(){
+    const parts=lisbonCalendar.formatToParts(new Date());
+    return ["year","month","day"].map(type=>parts.find(p=>p.type===type).value).join("-");
   }
-  function setBookingDateBounds(){
-    bookingDate.min=lisbonDateISO(0);
-    bookingDate.max=lisbonDateISO(180);
+  // ISO calendar dates at UTC midnight keep the fortnight stable across DST.
+  function isOff(name,iso){
+    if(name==="Grenha")return weekday(iso)===2;
+    if(name==="Bruno Waya")return weekday(iso)===3;
+    if(name==="Rascal")return (Date.parse(iso)-rascalFirstSaturdayOff)%(14*dayMs)===0;
+    return false;
   }
+
+  let today="";
+  function refreshDay(){
+    const date=lisbonDateISO();
+    if(today===date)return;
+    today=date;
+    bookingDate.min=today;
+    bookingDate.max=new Date(Date.parse(today)+180*dayMs).toISOString().slice(0,10);
+    for(const button of barberButtons){
+      const card=button.closest(".barber");
+      if(!card)continue;
+      const name=button.dataset.barber;
+      const off=isOff(name,today);
+      card.classList.toggle("is-off",off);
+      button.disabled=off;
+      button.textContent=off?(english?"OFF TODAY":"DE FOLGA"):(english?"CHOOSE":"ESCOLHER");
+      button.setAttribute("aria-label",off
+        ?name+(english?" is off today":" está de folga hoje")
+        :(english?"Choose ":"Escolher ")+name);
+    }
+    if(isOff(pendingBarber,today)){
+      pendingBarber="";
+      bookingBarber.value="";
+      serviceHint.textContent=initialHint;
+      showStep("barber");
+    }
+    populateBookingTimes();
+  }
+
   function bookingDateConflict(){
-    if(!bookingDate.value)return "";
     if(bookingDate.validity.rangeUnderflow||bookingDate.validity.rangeOverflow)
       return english?"Choose a date between today and 180 days from today.":"Escolhe uma data até 180 dias a contar de hoje.";
-    const day=new Date(bookingDate.value+"T12:00:00").getDay();
-    if(day===0)return english?"The shop is closed on Sundays. Choose a different date.":"A barbearia está fechada ao domingo. Escolhe outra data.";
-    if(day===2&&bookingBarber.value==="Grenha")
-      return english?"Grenha is off on Tuesdays. Choose a different date or barber.":"O Grenha está de folga à terça-feira. Escolhe outra data ou outro barbeiro.";
+    if(bookingDate.value&&weekday(bookingDate.value)===0)
+      return english?"The shop is closed on Sundays. Choose a different date.":"A barbearia está fechada ao domingo. Escolhe outra data.";
+    const name=bookingBarber.value;
+    if(isOff(name,bookingDate.value||today))
+      return english?name+" is off that day. Choose another date or barber.":"O "+name+" está de folga nesse dia. Escolhe outra data ou outro barbeiro.";
     return "";
   }
   function populateBookingTimes(){
+    const date=bookingDate.value||today;
+    for(const option of bookingBarber.options){
+      const off=isOff(option.value,date);
+      if(option.disabled===off)continue;
+      option.disabled=off;
+      option.textContent=option.value+(off?(english?" · Off":" · De folga"):"");
+    }
     const conflict=bookingDateConflict();
     bookingDate.setCustomValidity(conflict);
     bookingDate.setAttribute("aria-invalid",String(!!conflict));
@@ -70,7 +113,7 @@
     const current=bookingTime.value;
     bookingTime.options.length=1;
     if(!bookingDate.value||!bookingDate.validity.valid)return;
-    const day=new Date(bookingDate.value+"T12:00:00").getDay();
+    const day=weekday(bookingDate.value);
     const close=day===6?18:20;
     for(let h=10;h<close;h++){
       for(const m of [0,30]){
@@ -80,6 +123,7 @@
     }
     if([...bookingTime.options].some(o=>o.value===current))bookingTime.value=current;
   }
+  bookingDate.addEventListener("input",populateBookingTimes);
   bookingDate.addEventListener("change",populateBookingTimes);
 
   // Late font swaps and the intro can move anchors underneath the fixed header.
@@ -157,6 +201,15 @@
   }
   showStep(barbeiroPrimeiro?"barber":"service");
 
+  // Midnight in Porto always falls on a UTC hour. Also refresh after sleep.
+  function checkHour(){
+    refreshDay();
+    setTimeout(checkHour,3600000-Date.now()%3600000);
+  }
+  checkHour();
+  window.addEventListener("pageshow",refreshDay);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshDay()});
+
   function syncService(){
     const value=bookingService.value;
     for(const card of serviceChoices){
@@ -174,7 +227,7 @@
     opener=trigger;
     pendingBarber="";
     serviceHint.textContent=initialHint;
-    setBookingDateBounds();
+    refreshDay();
     syncBarber();
     showStep("reserve");
     bookingDialog.showModal();
@@ -185,6 +238,8 @@
 
   for(const button of barberButtons){
     button.addEventListener("click",()=>{
+      refreshDay();
+      if(button.disabled)return;
       bookingBarber.value=button.dataset.barber;
       if(bookingService.value){
         openBooking(button);
@@ -199,6 +254,7 @@
 
   for(const card of serviceChoices){
     card.addEventListener("click",()=>{
+      refreshDay();
       bookingService.value=card.dataset.service;
       syncService();
       if(window.gsap&&!reduced.matches){
@@ -257,6 +313,7 @@
   }
 
   bookingSubmit.addEventListener("click",()=>{
+    refreshDay();
     const barber=bookingBarber.value;
     const name=bookingName.value.trim();
     const phone=bookingPhone.value.trim();

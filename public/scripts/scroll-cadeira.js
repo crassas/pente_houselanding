@@ -386,7 +386,7 @@
   if (navigator.vibrate) {
     document.addEventListener("pointerdown", function (ev) {
       if (reduzido || ev.pointerType === "mouse") return;
-      if (ev.target.closest && ev.target.closest(".btn, .price-item, .instant-contact-link, .mobile-booking-sticky a")) {
+      if (ev.target.closest && ev.target.closest(".btn:not(:disabled), .price-item, .instant-contact-link, .mobile-booking-sticky a")) {
         try { navigator.vibrate(9); } catch (e) {}
       }
     }, { passive: true });
