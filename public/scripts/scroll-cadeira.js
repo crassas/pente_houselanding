@@ -112,8 +112,8 @@
     var tele = mqTelemovel.matches;
     var pasta = tele ? "/videos/frames-mobile/frame-" : "/videos/frames-desktop/frame-";
     var total = 48;
-    if (seq.total === total && seq.urls[0] && seq.urls[0].indexOf(pasta) === 0) return;
-    seq = { total: total, urls: [], imgs: new Array(total).fill(null) };
+    if (seq.reduzido === reduzido && seq.total === total && seq.urls[0] && seq.urls[0].indexOf(pasta) === 0) return;
+    seq = { reduzido: reduzido, total: total, urls: [], imgs: new Array(total).fill(null) };
     desenhado = "";
     for (var n = 1; n <= total; n++) seq.urls.push(pasta + (n < 10 ? "0" : "") + n + ".webp");
     var lote = seq;
@@ -148,16 +148,14 @@
     if (cargaPedida) iniciar();
   }
 
-  /* Pede os fotogramas quando a pessoa se aproxima da entrada, carrega
-     em «Próximo», ou ~2,5 s depois de a página acabar de carregar.
-     Assim o primeiro ecrã não disputa a rede com 48 imagens. */
+  /* A capa serve o primeiro ecrã. Carrega a sequência ao aproximar-se
+     da cadeira ou ao carregar em «Próximo», sem um temporizador. */
   var cargaPedida = false;
   function pedirCarga() {
     if (cargaPedida) return;
     cargaPedida = true;
     if (seq.iniciar) seq.iniciar();
   }
-  window.addEventListener("load", function () { setTimeout(pedirCarga, 2500); });
 
   /* Arestas a fundir na sala: a máscara é desenhada UMA vez por tamanho
      de tela (numa tela escondida) e aplicada com uma só cópia. */
@@ -275,7 +273,11 @@
     if (temCadeira) {
       var p = Math.min(1, Math.max(0, (y - m.cadTopo) / m.cadPercurso));
       var perto = y + vh > m.cadTopo - vh && y < m.cadTopo + m.cadPercurso + vh;
-      if (y + vh * 2.5 > m.cadTopo) pedirCarga();
+      if (!cargaPedida && y < m.cadTopo + m.cadPercurso + vh) {
+        var pouparDados = navigator.connection && navigator.connection.saveData;
+        var antecipacao = pouparDados ? 1 : 2.5;
+        if (y > 0 && y + vh * antecipacao > m.cadTopo) pedirCarga();
+      }
       if (reduzido) {
         p = 1;
       }
@@ -367,7 +369,7 @@
   if ("ResizeObserver" in window) new ResizeObserver(remedir).observe(document.body);
   var aoMudarEcra = function () { prepararFotogramas(); remedir(); };
   if (mqTelemovel.addEventListener) mqTelemovel.addEventListener("change", aoMudarEcra);
-  if (mqReduzido.addEventListener) mqReduzido.addEventListener("change", function () { reduzido = mqReduzido.matches; remedir(); });
+  if (mqReduzido.addEventListener) mqReduzido.addEventListener("change", function () { reduzido = mqReduzido.matches; aoMudarEcra(); });
 
   prepararFotogramas();
   medir();

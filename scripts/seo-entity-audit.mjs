@@ -74,6 +74,65 @@ requireText("index.html", home, '<meta property="og:site_name" content="Pentehou
 requireText("index.html", home, '"latitude":41.1621674', "latitude da entidade");
 requireText("index.html", home, '"longitude":-8.6058802', "longitude da entidade");
 
+// O texto do botão, o valor enviado no WhatsApp e a oferta no Google têm de coincidir.
+function servicePrices(file, html) {
+  const schemas = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), m => JSON.parse(m[1]));
+  const offers = schemas.find(s => s.hasOfferCatalog)?.hasOfferCatalog.itemListElement ?? [];
+  const select = html.match(/<select\b[^>]*id="bookingService"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? "";
+  const options = [...select.matchAll(/<option\b[^>]*value="([^"]+)"[^>]*>([^<]*)<\/option>/g)];
+  const prices = new Map();
+  const names = new Set();
+  for (const [, attrs, id, body] of html.matchAll(/<button\b([^>]*\bdata-service-id="([^"]+)"[^>]*)>([\s\S]*?)<\/button>/g)) {
+    const name = body.match(/<strong>([^<]+)<\/strong>/)?.[1];
+    const label = body.match(/<b>(\d+(?:,\d{2})? €)<\/b>/)?.[1];
+    const amount = Number(label?.replace(" €", "").replace(",", "."));
+    const service = name + " — " + label;
+    const offer = offers.find(o => o.itemOffered?.name === name);
+    if (!name || !label || prices.has(id) || names.has(name) ||
+        attrs.match(/\bdata-service="([^"]+)"/)?.[1] !== service ||
+        !options.some(([, value, text]) => value === service && text === service) ||
+        offer?.priceCurrency !== "EUR" || Number(offer.price) !== amount) {
+      errors.push(file + ": serviço ou preço inconsistente no botão, formulário ou JSON-LD de " + id + ".");
+    }
+    prices.set(id, amount);
+    names.add(name);
+  }
+  if (!prices.size || offers.length !== prices.size || options.length !== prices.size) {
+    errors.push(file + ": número de serviços divergente ou preçário em falta.");
+  }
+  return prices;
+}
+
+const pt = servicePrices("index.html", home);
+const english = read("en/index.html");
+const en = servicePrices("en/index.html", english);
+for (const id of new Set([...pt.keys(), ...en.keys()])) {
+  if (pt.get(id) !== en.get(id)) errors.push("Preço PT/EN divergente ou serviço em falta: " + id + ".");
+}
+
+// Evitar que, numa mudança de tabela, a montra ou a poupança fiquem com o valor anterior.
+function checkHighlights(file, html, prices, isEnglish) {
+  const cut = prices.get("cabelo");
+  const combo = prices.get("cabelo-e-barba");
+  const saving = cut + prices.get("barba") - combo;
+  const euros = amount => {
+    const value = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
+    return isEnglish ? "€" + value : value.replace(".", ",") + " €";
+  };
+  const title = html.match(/<title>(.*?)<\/title>/)?.[1] ?? "";
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+  const intro = html.match(/<div class="hero-copy">([\s\S]*?)<\/p>/)?.[1] ?? "";
+  requireText(file, title, euros(cut), "preço do corte no título");
+  for (const amount of [cut, combo]) {
+    requireText(file, description, euros(amount), "preço na descrição");
+    requireText(file, intro, euros(amount), "preço na introdução");
+  }
+  const savingsLabel = html.match(/<small>(?:poupas|save) ([^<]+)<\/small>/)?.[1];
+  if (savingsLabel && (saving <= 0 || savingsLabel !== euros(saving))) errors.push(file + ": poupança incorreta.");
+}
+checkHighlights("index.html", home, pt, false);
+checkHighlights("en/index.html", english, en, true);
+
 if (errors.length) {
   console.error("\nPENTEHOUSE SEO ENTITY AUDIT — FAIL");
   for (const error of errors) console.error("- " + error);

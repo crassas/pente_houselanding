@@ -1,5 +1,9 @@
 [
 [
+"Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado.",
+"Hi%21%20I%27d%20like%20a%20haircut%20at%20Pente%20House.%20Do%20you%20have%20a%20slot%20today%3F%20If%20not%2C%20when%20is%20your%20next%20opening%3F%20Thanks%21"
+],
+[
 "Os dados que preenches são usados para preparar o pedido de marcação no teu dispositivo. Só serão partilhados com a Pente House através do WhatsApp se enviares a mensagem nessa aplicação. Não incluas dados sensíveis.",
 "Your details are used to prepare the booking request on this device. Pente House only receives them if you send the message on WhatsApp. Don’t include sensitive data."
 ],
@@ -40,12 +44,12 @@
 "PENTEHOUSE BARBERSHOP · MARQUÊS — PORTO"
 ],
 [
-"Corte de cabelo por 13,50 €.",
-"Haircuts for €13.50."
+"Corte 13,50 € · Corte e barba 16 €.",
+"Haircut €13.50 · Haircut and beard €16."
 ],
 [
-"Fazemos fade, cortes em cabelo afro, cortes de criança e barba.",
-"We also do fades, Afro haircuts, kids’ cuts and beard trims."
+"Fazemos fade, cortes em cabelo afro e cortes de criança.",
+"We also do fades, Afro haircuts and kids’ cuts."
 ],
 [
 "aria-label=\"Pente House no Marquês, Porto\"",
@@ -316,8 +320,8 @@
 "Line-up — 5 €"
 ],
 [
-"<strong>Cabelo + Barba</strong><small>combo completo</small>",
-"<strong>Haircut + Beard</strong><small>full combo</small>"
+"<strong>Cabelo + Barba</strong><small>poupas 3,50 €</small>",
+"<strong>Haircut + Beard</strong><small>save €3.50</small>"
 ],
 [
 "<strong>Cabelo</strong><small>corte e acabamento</small>",
