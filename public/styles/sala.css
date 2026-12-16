@@ -540,12 +540,20 @@ html.scroll-cadeira-on .final{
   }
 }
 /* Os ícones dentro dos botões ficam gravados da mesma maneira. */
-.btn svg,
-.price-item .price-icon,
-.mobile-booking-sticky .sticky-icone{
-  filter:drop-shadow(0 -1px 0 rgba(0,0,0,.7)) drop-shadow(0 1px 0 rgba(255,255,255,.14));
+:is(.btn,.menu,.arrow,.close,.video-close,.mobile-booking-sticky a) svg{
+  stroke:none;
+  fill:currentColor;
+  filter:url("#ph-gravura");
 }
-.btn.light svg{filter:drop-shadow(0 -1px 0 rgba(0,0,0,.25)) drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+:is(.top-call,.instant-gallery-sticky,.menu,.arrow,.close,.video-close) .icone{
+  fill:url("#ph-aco") currentColor;
+}
+@media (forced-colors:active){
+  :is(.btn,.menu,.arrow,.close,.video-close,.mobile-booking-sticky a) svg{
+    fill:currentColor;
+    filter:none;
+  }
+}
 
 /* =====================================================================
    Pressão curta e regresso suave. A barra mantém a sua altura.
@@ -682,8 +690,6 @@ html.scroll-cadeira-on:not(.header-visivel) .led-calha{transition:transform .45s
 .top-call .icone{width:14px;height:14px}
 .menu,.arrow,.close,.video-close{padding:0;width:44px;height:44px;flex-shrink:0}
 .close,.video-close{display:grid;place-items:center}
-.arrow .icone,.menu .icone{stroke-width:2.2}
-.price-icon{place-self:center}
 @media (max-width:380px){
   .topbar.shell{padding-inline:10px;gap:6px}
   .topbar .btn{padding-inline:6px}

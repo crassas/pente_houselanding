@@ -280,7 +280,7 @@ body{padding-top:67px}
 .prices-head .title{font-size:48px}
 .prices-head p{margin:0;color:#c7cacf;font-size:9px;line-height:1.55}
 .price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.price-item{position:relative;min-height:86px;padding:14px 14px;border:1px solid rgba(255,255,255,.11);border-radius:9px;background:linear-gradient(145deg,#14171a,#0d0f11);display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;overflow:hidden;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.price-item{position:relative;min-height:86px;padding:14px 14px;border:1px solid rgba(255,255,255,.11);border-radius:9px;background:linear-gradient(145deg,#14171a,#0d0f11);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;overflow:hidden;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
 .price-item:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.34);background:linear-gradient(145deg,#181c20,#101316);box-shadow:0 14px 30px rgba(0,0,0,.28)}
 .price-item.service-choice{cursor:pointer;touch-action:manipulation}
 .price-item.service-choice .price-copy:after{
@@ -330,7 +330,6 @@ body{padding-top:67px}
 .selected-service-line.ready{color:#fff;border-color:rgba(224,53,69,.55);box-shadow:inset 3px 0 0 #d93445}
 .price-item.popular{border-color:rgba(224,53,69,.72);background:radial-gradient(circle at 85% 0,rgba(224,53,69,.22),transparent 45%),linear-gradient(145deg,#181a1d,#0d0f11);box-shadow:0 0 0 1px rgba(224,53,69,.16),0 14px 34px rgba(0,0,0,.3)}
 .price-badge{position:absolute;border-radius:999px;color:#fff;font-weight:900;background:#c41d2c;font-size:9px;letter-spacing:.08em;padding:3px 7px;top:-9px;right:12px;box-shadow:0 0 0 2px #0b0c0f,0 4px 10px rgba(0,0,0,.5);z-index:2}
-.price-icon{width:32px;height:32px;padding:3px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#e9edf3;pointer-events:none}
 .price-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
 .price-copy strong{font:800 18px/.95 "Barlow Condensed",sans-serif}
 .price-copy small{font-size:7px;line-height:1.25;letter-spacing:.04em;color:#9fa3a8}
@@ -384,8 +383,7 @@ a.local-pill:hover{transform:translateY(-1px);border-color:rgba(76,122,206,.58);
   .prices{padding:24px 0}
   .prices-head .title{font-size:43px}
   .price-grid{grid-template-columns:1fr;gap:8px}
-  .price-item{min-height:68px;padding:11px 12px;grid-template-columns:30px 1fr auto;gap:9px}
-  .price-icon{width:29px;height:29px;padding:2px}
+  .price-item{min-height:68px;padding:11px 12px;gap:9px}
   .price-copy strong{font-size:16px}
   .price-copy small{font-size:6.5px}
   .price-item b{font-size:20px}
@@ -1048,16 +1046,14 @@ section{overflow-x:clip}
   .price-item{
     min-height:76px;
     padding:10px 8px;
-    grid-template-columns:25px minmax(0,1fr);
-    grid-template-rows:auto auto;
-    column-gap:7px;row-gap:3px;
+    grid-template-columns:minmax(0,1fr);
+    gap:3px;
     align-content:center;align-items:center
   }
-  .price-icon{grid-row:1/span 2;width:25px;height:25px;padding:1px}
   .price-copy{gap:2px;min-width:0}
   .price-copy strong{font-size:15px;line-height:.9}
   .price-copy small{font-size:5.8px;line-height:1.15;letter-spacing:.015em}
-  .price-item b{grid-column:2;justify-self:start;font-size:19px;line-height:.9}
+  .price-item b{justify-self:start;font-size:19px;line-height:.9}
   .price-item.service-choice .price-copy:after{font-size:4.6px;letter-spacing:.07em;margin-top:1px}
   .price-item.service-choice.selected:after{left:auto;right:5px;bottom:14px;font-size:4.4px;letter-spacing:.07em}
 
@@ -1105,8 +1101,7 @@ section{overflow-x:clip}
 
 @media(max-width:380px){
   .price-grid{gap:6px}
-  .price-item{min-height:74px;padding:9px 7px;grid-template-columns:23px minmax(0,1fr);column-gap:6px}
-  .price-icon{width:23px;height:23px}
+  .price-item{min-height:74px;padding:9px 7px}
   .price-copy strong{font-size:14px}
   .price-copy small{font-size:5.5px}
   .price-item b{font-size:18px}
