@@ -260,12 +260,44 @@
 "<p class=\"kicker\">2027 PRICE LIST</p>"
 ],
 [
+">Ver preços<",
+">View prices<"
+],
+[
+">Fechar<",
+">Close<"
+],
+[
+"<strong>Cortes de cabelo</strong><small>Clássico, júnior e cabelo com barba</small>",
+"<strong>Haircuts</strong><small>Classic cuts, junior cuts and haircut + beard</small>"
+],
+[
+"<optgroup label=\"Cortes de cabelo\">",
+"<optgroup label=\"Haircuts\">"
+],
+[
+"<strong>Barba e contornos</strong><small>Barba, alinhamento, pera e bigode</small>",
+"<strong>Beard & line-ups</strong><small>Beard trims, line-ups, goatee and moustache</small>"
+],
+[
+"<optgroup label=\"Barba e contornos\">",
+"<optgroup label=\"Beard & line-ups\">"
+],
+[
+"<strong>Cuidados</strong><small>Limpeza de pele, sobrancelhas e relaxamento capilar</small>",
+"<strong>Grooming</strong><small>Steam facial, eyebrows and hair relaxing</small>"
+],
+[
+"<optgroup label=\"Cuidados\">",
+"<optgroup label=\"Grooming\">"
+],
+[
 ">ESCOLHE O TEU CORTE<",
 ">CHOOSE YOUR SERVICE<"
 ],
 [
-"Toca no serviço que queres e o pedido segue para o barbeiro que escolheste.",
-"Tap the service you want and the request goes to the barber you chose."
+"Abre uma categoria e toca no serviço que queres.",
+"Open a category and tap the service you want."
 ],
 [
 "aria-label=\"Etapas da marcação\"",

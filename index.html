@@ -306,27 +306,45 @@
   <div class="shell">
     <div class="prices-head reveal">
       <div><p class="kicker">TABELA DE PREÇOS PARA 2027</p><h2 class="title" data-ph-depth="mid">ESCOLHE O TEU CORTE</h2></div>
-      <p id="serviceHint" aria-live="polite">Toca no serviço que queres e o pedido segue para o barbeiro que escolheste.</p>
+      <p id="serviceHint" aria-live="polite">Abre uma categoria e toca no serviço que queres.</p>
     </div>
     <div class="booking-flow reveal" data-ph-depth="close" data-ordem="barbeiro" aria-label="Etapas da marcação">
       <span data-flow-step="barber"><b>01</b> BARBEIRO</span><i></i>
       <span class="active" data-flow-step="service"><b>02</b> SERVIÇO</span><i></i>
       <span data-flow-step="reserve"><b>03</b> RESERVA</span>
     </div>
-    <div class="price-grid reveal" aria-label="Escolher serviço na Pente House">
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Cabelo — 15 €" data-service-id="cabelo"><span class="price-copy"><strong>Cabelo</strong><small>corte e acabamento</small></span><b>15 €</b></button></h3>
-      <h3><button type="button" class="price-item popular service-choice" aria-pressed="false" data-service="Cabelo + Barba — 18 €" data-service-id="cabelo-e-barba"><span class="price-badge">MAIS PEDIDO</span><span class="price-copy"><strong>Cabelo + Barba</strong><small>poupas 5 €</small></span><b>18 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Corte júnior (até 12 anos) — 13,50 €" data-service-id="corte-crianca"><span class="price-copy"><strong>Corte júnior (até 12 anos)</strong><small>a partir dos 13, preço normal</small></span><b>13,50 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Corte clássico — 20 €" data-service-id="corte-classico"><span class="price-copy"><strong>Corte clássico</strong><small>todo à tesoura</small></span><b>20 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Barba — 8 €" data-service-id="barba"><span class="price-copy"><strong>Barba</strong><small>barba e acabamento</small></span><b>8 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Alinhamento — 7 €" data-service-id="alinhamento"><span class="price-copy"><strong>Alinhamento</strong><small>definição das linhas</small></span><b>7 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Barba + Alinhamento — 10 €" data-service-id="barba-e-alinhamento"><span class="price-copy"><strong>Barba + Alinhamento</strong><small>barba e definição das linhas</small></span><b>10 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Limpeza de pele a vapor — 15 €" data-service-id="limpeza-de-pele"><span class="price-copy"><strong>Limpeza de pele a vapor</strong><small>limpeza facial</small></span><b>15 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Cabelo + Barba + Limpeza de pele — 25 €" data-service-id="cabelo-barba-limpeza"><span class="price-copy"><strong>Cabelo + Barba + Limpeza de pele</strong><small>serviço completo</small></span><b>25 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Pera e bigode — 3 €" data-service-id="pera-e-bigode"><span class="price-copy"><strong>Pera e bigode</strong><small>definição e acabamento</small></span><b>3 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Sobrancelhas — 2,50 €" data-service-id="sobrancelhas"><span class="price-copy"><strong>Sobrancelhas</strong><small>acabamento</small></span><b>2,50 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Relaxamento capilar — 6 €" data-service-id="relaxamento-capilar"><span class="price-copy"><strong>Relaxamento capilar</strong><small>serviço capilar</small></span><b>6 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Contornos — 5 €" data-service-id="contornos"><span class="price-copy"><strong>Contornos</strong><small>linha e acabamento</small></span><b>5 €</b></button></h3>
+    <div class="price-grid reveal" role="group" aria-label="Escolher serviço na Pente House">
+      <details class="service-group" name="services" open>
+        <summary>
+          <span><strong>Cortes de cabelo</strong><small>Clássico, júnior e cabelo com barba</small></span>
+          <span class="group-action" aria-hidden="true"><span>Ver preços</span><span>Fechar</span></span>
+        </summary>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Cabelo — 15 €" data-service-id="cabelo"><span class="price-copy"><strong>Cabelo</strong><small>corte e acabamento</small></span><b>15 €</b></button>
+        <button type="button" class="price-item popular service-choice" aria-pressed="false" data-service="Cabelo + Barba — 18 €" data-service-id="cabelo-e-barba"><span class="price-badge">MAIS PEDIDO</span><span class="price-copy"><strong>Cabelo + Barba</strong><small>poupas 5 €</small></span><b>18 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Corte júnior (até 12 anos) — 13,50 €" data-service-id="corte-crianca"><span class="price-copy"><strong>Corte júnior (até 12 anos)</strong><small>a partir dos 13, preço normal</small></span><b>13,50 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Corte clássico — 20 €" data-service-id="corte-classico"><span class="price-copy"><strong>Corte clássico</strong><small>todo à tesoura</small></span><b>20 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Cabelo + Barba + Limpeza de pele — 25 €" data-service-id="cabelo-barba-limpeza"><span class="price-copy"><strong>Cabelo + Barba + Limpeza de pele</strong><small>serviço completo</small></span><b>25 €</b></button>
+      </details>
+      <details class="service-group" name="services">
+        <summary>
+          <span><strong>Barba e contornos</strong><small>Barba, alinhamento, pera e bigode</small></span>
+          <span class="group-action" aria-hidden="true"><span>Ver preços</span><span>Fechar</span></span>
+        </summary>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Barba — 8 €" data-service-id="barba"><span class="price-copy"><strong>Barba</strong><small>barba e acabamento</small></span><b>8 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Barba + Alinhamento — 10 €" data-service-id="barba-e-alinhamento"><span class="price-copy"><strong>Barba + Alinhamento</strong><small>barba e definição das linhas</small></span><b>10 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Alinhamento — 7 €" data-service-id="alinhamento"><span class="price-copy"><strong>Alinhamento</strong><small>definição das linhas</small></span><b>7 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Contornos — 5 €" data-service-id="contornos"><span class="price-copy"><strong>Contornos</strong><small>linha e acabamento</small></span><b>5 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Pera e bigode — 3 €" data-service-id="pera-e-bigode"><span class="price-copy"><strong>Pera e bigode</strong><small>definição e acabamento</small></span><b>3 €</b></button>
+      </details>
+      <details class="service-group" name="services">
+        <summary>
+          <span><strong>Cuidados</strong><small>Limpeza de pele, sobrancelhas e relaxamento capilar</small></span>
+          <span class="group-action" aria-hidden="true"><span>Ver preços</span><span>Fechar</span></span>
+        </summary>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Limpeza de pele a vapor — 15 €" data-service-id="limpeza-de-pele"><span class="price-copy"><strong>Limpeza de pele a vapor</strong><small>limpeza facial</small></span><b>15 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Sobrancelhas — 2,50 €" data-service-id="sobrancelhas"><span class="price-copy"><strong>Sobrancelhas</strong><small>acabamento</small></span><b>2,50 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Relaxamento capilar — 6 €" data-service-id="relaxamento-capilar"><span class="price-copy"><strong>Relaxamento capilar</strong><small>serviço capilar</small></span><b>6 €</b></button>
+      </details>
     </div>
   </div>
 </section>
@@ -546,19 +564,25 @@
     <label>Serviço
       <select id="bookingService" required>
         <option value="">Selecionar serviço</option>
-        <option value="Cabelo — 15 €">Cabelo — 15 €</option>
-        <option value="Cabelo + Barba — 18 €">Cabelo + Barba — 18 €</option>
-        <option value="Corte júnior (até 12 anos) — 13,50 €">Corte júnior (até 12 anos) — 13,50 €</option>
-        <option value="Corte clássico — 20 €">Corte clássico — 20 €</option>
-        <option value="Barba — 8 €">Barba — 8 €</option>
-        <option value="Alinhamento — 7 €">Alinhamento — 7 €</option>
-        <option value="Barba + Alinhamento — 10 €">Barba + Alinhamento — 10 €</option>
-        <option value="Limpeza de pele a vapor — 15 €">Limpeza de pele a vapor — 15 €</option>
-        <option value="Cabelo + Barba + Limpeza de pele — 25 €">Cabelo + Barba + Limpeza de pele — 25 €</option>
-        <option value="Pera e bigode — 3 €">Pera e bigode — 3 €</option>
-        <option value="Sobrancelhas — 2,50 €">Sobrancelhas — 2,50 €</option>
-        <option value="Relaxamento capilar — 6 €">Relaxamento capilar — 6 €</option>
-        <option value="Contornos — 5 €">Contornos — 5 €</option>
+        <optgroup label="Cortes de cabelo">
+          <option value="Cabelo — 15 €">Cabelo — 15 €</option>
+          <option value="Cabelo + Barba — 18 €">Cabelo + Barba — 18 €</option>
+          <option value="Corte júnior (até 12 anos) — 13,50 €">Corte júnior (até 12 anos) — 13,50 €</option>
+          <option value="Corte clássico — 20 €">Corte clássico — 20 €</option>
+          <option value="Cabelo + Barba + Limpeza de pele — 25 €">Cabelo + Barba + Limpeza de pele — 25 €</option>
+        </optgroup>
+        <optgroup label="Barba e contornos">
+          <option value="Barba — 8 €">Barba — 8 €</option>
+          <option value="Barba + Alinhamento — 10 €">Barba + Alinhamento — 10 €</option>
+          <option value="Alinhamento — 7 €">Alinhamento — 7 €</option>
+          <option value="Contornos — 5 €">Contornos — 5 €</option>
+          <option value="Pera e bigode — 3 €">Pera e bigode — 3 €</option>
+        </optgroup>
+        <optgroup label="Cuidados">
+          <option value="Limpeza de pele a vapor — 15 €">Limpeza de pele a vapor — 15 €</option>
+          <option value="Sobrancelhas — 2,50 €">Sobrancelhas — 2,50 €</option>
+          <option value="Relaxamento capilar — 6 €">Relaxamento capilar — 6 €</option>
+        </optgroup>
       </select>
     </label>
     <div class="booking-time-grid">

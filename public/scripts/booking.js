@@ -210,10 +210,37 @@
   window.addEventListener("pageshow",refreshDay);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshDay()});
 
+  // Native summaries also work without scripts. On short screens keep the
+  // opened list between the header and the booking bar after its neighbour closes.
+  const groups = document.querySelectorAll(".service-group");
+  function showGroup(group) {
+    // Older browsers don't support exclusive groups via details[name].
+    if (!("name" in group)) {
+      for (const other of groups) if (other !== group) other.open = false;
+    }
+    if (!group.open) group.open = true;
+  }
+  for (const group of groups) {
+    group.querySelector("summary").addEventListener("click", () => {
+      requestAnimationFrame(() => {
+        if (group.open) showGroup(group);
+        const rect = group.getBoundingClientRect();
+        const top = document.querySelector(".topbar").getBoundingClientRect().bottom + 8;
+        const bar = document.querySelector(".mobile-booking-sticky");
+        const bottom = (bar.getBoundingClientRect().top || innerHeight) - 8;
+        if (rect.top < top || rect.bottom > bottom) {
+          const delta = Math.min(rect.top - top, Math.max(0, rect.bottom - bottom));
+          window.scrollBy({top:delta, behavior:reduced.matches ? "instant" : "smooth"});
+        }
+      });
+    });
+  }
+
   function syncService(){
     const value=bookingService.value;
     for(const card of serviceChoices){
       const active=card.dataset.service===value;
+      if (active) showGroup(card.closest(".service-group"));
       card.classList.toggle("selected",active);
       card.setAttribute("aria-pressed",String(active));
     }
@@ -282,7 +309,13 @@
   bookingDialog.addEventListener("close",()=>{
     document.documentElement.classList.remove("booking-open");
     showStep(etapaAtual());
-    opener?.focus({preventScroll:true});
+    // A different service may have been picked in the booking form.
+    let target = opener;
+    if (opener?.matches(".service-choice")) {
+      target = serviceChoices.find(card => card.dataset.service === bookingService.value) || opener;
+      showGroup(target.closest(".service-group"));
+    }
+    target?.focus({preventScroll:target === opener});
     opener=null;
   });
   // Native modality makes the page inert. Keep Tab inside the form even at the browser chrome boundary.

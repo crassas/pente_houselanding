@@ -1,15 +1,11 @@
 /* Shared landing-page styles; locale strings set by the HTML language. */
 :root {
-  --ph-choose: "TAP TO CHOOSE";
   --ph-chosen: "CHOSEN";
-  --ph-selected: "✓ SELECTED";
   --ph-loading-video: "LOADING VIDEO";
   --ph-loading-availability: "CHECKING AVAILABILITY…";
 }
 html[lang="pt-PT"] {
-  --ph-choose: "TOCAR PARA ESCOLHER";
   --ph-chosen: "ESCOLHIDO";
-  --ph-selected: "✓ SELECIONADO";
   --ph-loading-video: "A CARREGAR VÍDEO";
   --ph-loading-availability: "A CONSULTAR A AGENDA…";
 }
@@ -162,7 +158,7 @@ img{max-width:100%}
   .hero-features .feature{padding:9px 8px}
 }
 @media(prefers-reduced-motion:reduce){
-  .arcade-status i,.prices .title:after,.gallery .title:after,.booking .title:after,.price-item.popular{animation:none!important}
+  .arcade-status i,.prices .title:after,.gallery .title:after,.booking .title:after{animation:none!important}
 }
 
 /* HERO - exact visual proportions of approved reference */
@@ -275,65 +271,127 @@ body{padding-top:67px}
 }
 
 /* PRICES + LOCAL INFO */
-.prices{padding:28px 0 30px;background:#090b0d;border-bottom:1px solid var(--line)}
-.prices-head{display:grid;grid-template-columns:1fr 330px;gap:28px;align-items:end;margin-bottom:18px}
-.prices-head .title{font-size:48px}
-.prices-head p{margin:0;color:#c7cacf;font-size:9px;line-height:1.55}
-.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.price-item{position:relative;min-height:86px;padding:14px 14px;border:1px solid rgba(255,255,255,.11);border-radius:9px;background:linear-gradient(145deg,#14171a,#0d0f11);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;overflow:hidden;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
-.price-item:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.34);background:linear-gradient(145deg,#181c20,#101316);box-shadow:0 14px 30px rgba(0,0,0,.28)}
-.price-item.service-choice{cursor:pointer;touch-action:manipulation}
-.price-item.service-choice .price-copy:after{
-  content:var(--ph-choose);
-  margin-top:1px;
-  color:rgba(215,218,221,.46);
-  font-size:5.5px;
-  font-weight:900;
-  letter-spacing:.12em;
-  transition:color .2s ease,transform .2s ease
+/* One price list at a time. Each full row is the original booking control. */
+.prices{padding:clamp(22px,4vw,56px) 0}
+.prices-head .title{font-size:clamp(38px,10.6vw,48px);line-height:.96}
+.prices-head .kicker{margin:0 0 7px;color:#d4d7de;font-size:10px;letter-spacing:.16em}
+#serviceHint{margin:15px 0 0;font:400 12px/1.45 Inter,Arial,sans-serif;color:#c3c9d2}
+.booking-flow{display:flex;align-items:center;gap:8px;margin:12px 0 17px;max-width:350px}
+.booking-flow span{display:flex;align-items:baseline;gap:4px;color:#9da6b1;font:700 10px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.09em}
+.booking-flow b{font-size:13px;font-weight:800}
+.booking-flow i{flex:1;height:1px;background:#ffffff35}
+.booking-flow .active{color:#fff}
+.booking-flow .active b{color:#ff6374}
+.booking-flow .done{color:#d9dce2}
+.price-grid{
+  --inset:clamp(13px,3.8vw,22px);
+  display:grid;gap:9px;min-width:0;
 }
-.price-item.service-choice:hover .price-copy:after,
-.price-item.service-choice:focus-visible .price-copy:after{
-  color:rgba(126,157,218,.9);
-  transform:translateX(2px)
+.service-group{
+  min-width:0;border:1px solid #ffffff24;border-radius:13px;
+  background:linear-gradient(170deg,rgba(32,36,43,.93),rgba(12,15,20,.96));
+  box-shadow:inset 0 1px 0 #ffffff0f,0 6px 16px -10px #000b;
+  scroll-margin-bottom:72px;
 }
-.price-item.service-choice.selected .price-copy:after{
-  content:var(--ph-chosen);
-  color:rgba(126,157,218,.95)
+.service-group[open]{
+  background:linear-gradient(165deg,rgba(23,26,32,.95),rgba(9,11,15,.95));
+  border-color:#a2b3d043;
+  box-shadow:inset 0 1px 0 #fff1,0 12px 38px -18px #000a;
 }
-.price-item.service-choice:active{transform:translateY(1px) scale(.985)}
-.price-item.service-choice:focus-visible{outline:2px solid var(--steel-hi);outline-offset:3px}
-.price-item.service-choice.selected{
-  border-color:rgba(224,53,69,.9);
-  background:radial-gradient(circle at 88% 0,rgba(224,53,69,.20),transparent 44%),linear-gradient(145deg,#181b1e,#0d0f11);
-  box-shadow:0 0 0 1px rgba(224,53,69,.24),0 14px 32px rgba(0,0,0,.32),inset 3px 0 0 #d93445
+.service-group summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;
+  min-height:58px;padding:12px var(--inset);cursor:pointer;touch-action:manipulation;
+  border-radius:12px;-webkit-tap-highlight-color:transparent;
 }
-.price-item.service-choice.selected:after{
-  content:var(--ph-selected);position:absolute;left:11px;bottom:6px;
-  font-size:5.5px;font-weight:900;letter-spacing:.11em;color:#f4f4f2;opacity:.72
+.service-group summary::-webkit-details-marker{display:none}
+.service-group summary strong{
+  display:block;font:800 21px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.01em;
 }
-.booking-flow{display:flex;align-items:center;gap:10px;margin:-4px 0 16px}
-.booking-flow span{
-  display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;
-  border:1px solid rgba(255,255,255,.11);border-radius:999px;background:#0d1013;
-  color:#858a90;font-size:7px;font-weight:900;letter-spacing:.12em;transition:.22s ease
+.service-group summary small,.price-copy small{
+  display:block;font:400 11px/1.35 Inter,Arial,sans-serif;color:#bac1cb;
 }
-.booking-flow span b{font:900 12px/1 "Barlow Condensed",sans-serif;color:inherit}
-.booking-flow i{width:22px;height:1px;background:rgba(255,255,255,.13)}
-.booking-flow span.active{color:#fff;border-color:var(--steel-mid);box-shadow:inset 3px 0 0 #d93445}
-.booking-flow span.done{color:#d8dadd;border-color:rgba(215,218,221,.25)}
+.service-group summary small{margin-top:4px;text-wrap:pretty}
+.group-action{
+  flex:none;font:700 11px/1.3 Inter,Arial,sans-serif;color:#e3e7ed;
+  text-decoration:underline;text-decoration-color:#cdd5e15c;text-underline-offset:4px;
+}
+.service-group[open] summary{
+  min-height:48px;border-radius:12px 12px 0 0;
+  background:linear-gradient(108deg,#8218273b,transparent 52%,#21498430),linear-gradient(#292d35,#191c23);
+}
+.service-group[open] summary strong{color:#fff}
+.service-group[open] summary small,.service-group[open] .group-action span:first-child,
+.service-group:not([open]) .group-action span:last-child{display:none}
+.service-group summary:focus-visible,.price-item:focus-visible{outline:2px solid #bed7ff;outline-offset:-3px}
+.price-item{
+  position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:54px;
+  padding:9px var(--inset);border:none;background:none;cursor:pointer;touch-action:manipulation;
+  text-align:left;scroll-margin-bottom:72px;-webkit-tap-highlight-color:transparent;
+  transition:background-color .18s ease,box-shadow .18s ease;
+}
+.price-item::before{
+  content:"";position:absolute;top:0;inset-inline:var(--inset);height:1px;
+  background:linear-gradient(90deg,#ffffff22,#ffffff16);
+}
+.service-group summary+.price-item::before{
+  inset-inline:0;background:linear-gradient(90deg,#f33650,#f9c5d142 45%,#4c8cff);
+}
+.price-item:last-child{border-radius:0 0 12px 12px}
+.price-copy{flex:1;order:-1;min-width:0}
+.price-copy strong{display:block;font:700 18px/1.06 "Barlow Condensed",Arial,sans-serif}
+.price-copy small{margin-top:3px}
+.price-item>b{font:800 22px/1 "Barlow Condensed",Arial,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-item .price-badge{
+  font:700 10px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.075em;
+  color:#ff8895;text-shadow:none;
+}
+@media (hover:hover){
+  .price-item:hover,.service-group:not([open]) summary:hover{background-color:#ffffff0b}
+  .service-group summary:hover .group-action{text-decoration-color:#fff}
+}
+.price-item:active,.service-group summary:active{box-shadow:inset 0 2px 6px #0009}
+.price-item[aria-pressed=true]{
+  background:linear-gradient(90deg,#24498555,#182e5044);
+  box-shadow:inset 3px 0 #6da0ff;
+}
+.price-item[aria-pressed=true] small::after{content:" · " var(--ph-chosen);color:#ccddff;font-weight:700}
+@media (max-width:370px){
+  .prices .shell{width:calc(100% - 32px)}
+  .prices-head .title{font-size:clamp(32px,10.5vw,38px)}
+  .price-item{gap:7px}
+  .price-copy strong{font-size:17px}
+  .price-item>b{font-size:20px}
+  .service-group summary small,.price-copy small{font-size:10.5px}
+}
+@media (min-width:761px){
+  .prices .shell{
+    display:grid;grid-template-columns:minmax(0, .8fr) minmax(390px,1.2fr);
+    gap:0 clamp(24px,5vw,72px);align-items:start;grid-template-rows:auto 1fr;
+  }
+  .prices-head .title{font-size:clamp(48px,5vw,72px);text-wrap:balance}
+  .prices-head .kicker{font-size:12px;margin-bottom:12px}
+  .prices-head{padding-top:12px}
+  #serviceHint{margin-top:24px;font-size:15px;max-width:36ch}
+  .booking-flow{margin-top:22px}
+  .booking-flow span{font-size:13px}
+  .booking-flow b{font-size:16px}
+  .price-grid{grid-area:1/2/3/3}
+  .service-group summary{min-height:68px}
+  .service-group[open] summary{min-height:55px}
+  .service-group summary strong{font-size:25px}
+  .price-copy strong{font-size:21px}
+  .price-item>b{font-size:26px}
+  .group-action,.service-group summary small,.price-copy small{font-size:13px}
+  .price-item{min-height:63px}
+  .price-item .price-badge{font-size:12px}
+}
+
 .selected-service-line{
   display:inline-flex;align-items:center;min-height:25px;margin:8px 0 0;padding:0 9px;
   border:1px solid rgba(255,255,255,.12);border-radius:999px;background:#0c0f12;
   color:#9da2a8;font-size:7px;font-weight:800;letter-spacing:.09em
 }
 .selected-service-line.ready{color:#fff;border-color:rgba(224,53,69,.55);box-shadow:inset 3px 0 0 #d93445}
-.price-item.popular{border-color:rgba(224,53,69,.72);background:radial-gradient(circle at 85% 0,rgba(224,53,69,.22),transparent 45%),linear-gradient(145deg,#181a1d,#0d0f11);box-shadow:0 0 0 1px rgba(224,53,69,.16),0 14px 34px rgba(0,0,0,.3)}
-.price-badge{position:absolute;border-radius:999px;color:#fff;font-weight:900;background:#c41d2c;font-size:9px;letter-spacing:.08em;padding:3px 7px;top:-9px;right:12px;box-shadow:0 0 0 2px #0b0c0f,0 4px 10px rgba(0,0,0,.5);z-index:2}
-.price-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
-.price-copy strong{font:800 18px/.95 "Barlow Condensed",sans-serif}
-.price-copy small{font-size:7px;line-height:1.25;letter-spacing:.04em;color:#9fa3a8}
-.price-item b{white-space:nowrap;font:900 24px/.9 "Barlow Condensed",sans-serif;color:#f4f4f2}
 .local-info{padding:28px 0;background:#07090b;border-bottom:1px solid var(--line)}
 .local-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end;margin-bottom:15px}
 .local-intro h2{margin:0;font:900 45px/.86 "Barlow Condensed",sans-serif;letter-spacing:-.015em}
@@ -368,8 +426,6 @@ a.local-pill:hover{transform:translateY(-1px);border-color:rgba(76,122,206,.58);
 .faq-grid details[open] summary:after{content:"–"}
 .faq-grid details p{margin:11px 0 1px;color:#c6c9cd;font-size:9px;line-height:1.55}
 @media(max-width:900px){
-  .prices-head{grid-template-columns:1fr}
-  .price-grid{grid-template-columns:repeat(2,1fr)}
   .local-intro{grid-template-columns:1fr;gap:13px}
   .local-points{justify-content:flex-start}
   .local-grid{grid-template-columns:1fr}
@@ -380,13 +436,6 @@ a.local-pill:hover{transform:translateY(-1px);border-color:rgba(76,122,206,.58);
   .faq-grid{grid-template-columns:1fr}
 }
 @media(max-width:480px){
-  .prices{padding:24px 0}
-  .prices-head .title{font-size:43px}
-  .price-grid{grid-template-columns:1fr;gap:8px}
-  .price-item{min-height:68px;padding:11px 12px;gap:9px}
-  .price-copy strong{font-size:16px}
-  .price-copy small{font-size:6.5px}
-  .price-item b{font-size:20px}
 }
 
 /* VIDEO REEL */
@@ -814,10 +863,6 @@ section{overflow-x:clip}
 .local-pill:nth-child(3){animation-delay:1.1s}
 .local-pill:nth-child(4){animation-delay:1.65s}
 .local-pill:nth-child(5){animation-delay:2.2s}
-.price-item.motion-active{
-  border-color:rgba(76,122,206,.58);
-  box-shadow:0 14px 30px rgba(0,0,0,.30),inset 3px 0 0 rgba(23,70,158,.95),0 0 18px rgba(23,70,158,.16)
-}
 .local-card.motion-active{
   transform:translateY(-4px);
   border-color:rgba(215,218,221,.42);
@@ -897,14 +942,6 @@ section{overflow-x:clip}
   .about-detail+.about-detail{border-top:0;border-left:1px solid rgba(255,255,255,.15)}
   .about-note{display:none}
 
-  .prices{padding:34px 0}
-  .prices-head{grid-template-columns:1fr minmax(260px,360px)}
-  .prices-head p{font-size:10px}
-  .price-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .price-item{min-height:92px}
-  .price-copy strong{font-size:20px}
-  .price-copy small{font-size:8px}
-  .price-item b{font-size:25px}
 
   .gallery{height:auto;padding:26px 0 30px}
   .gallery-head{height:auto;grid-template-columns:1fr auto;gap:14px;align-items:end}
@@ -986,16 +1023,6 @@ section{overflow-x:clip}
   .about-detail span{font-size:clamp(10px,2.6vw,11px)}
   .about-detail:nth-child(odd){border-left:0}
 
-  .prices-head{display:block;margin-bottom:18px}
-  .prices-head p{margin-top:16px}
-  .price-grid{grid-template-columns:1fr}
-  .price-item{min-height:78px;padding:12px}
-  .booking-flow{gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-  .booking-flow::-webkit-scrollbar{display:none}
-  .booking-flow span{flex:0 0 auto;padding:0 8px;font-size:6.5px}
-  .booking-flow i{width:10px;flex:0 0 10px}
-  .price-copy strong{font-size:18px}
-  .price-item b{font-size:22px}
 
   .gallery-head{display:flex;flex-direction:column;align-items:stretch;gap:10px}
   .gallery-head .title{font-size:45px}
@@ -1033,30 +1060,6 @@ section{overflow-x:clip}
 
 /* MOBILE COMPACT FLOW — keep all content, reduce vertical travel */
 @media(max-width:760px){
-  .prices{padding:18px 0 20px}
-  .prices-head{margin-bottom:12px}
-  .prices-head .title{font-size:clamp(38px,11vw,44px);line-height:.86}
-  .prices-head p{margin-top:10px;font-size:8px;line-height:1.4}
-  .booking-flow{margin:0 0 10px;gap:4px}
-  .booking-flow span{min-height:25px;padding:0 7px;font-size:6px}
-  .booking-flow span b{font-size:10px}
-  .booking-flow i{width:7px;flex-basis:7px}
-
-  .price-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  .price-item{
-    min-height:76px;
-    padding:10px 8px;
-    grid-template-columns:minmax(0,1fr);
-    gap:3px;
-    align-content:center;align-items:center
-  }
-  .price-copy{gap:2px;min-width:0}
-  .price-copy strong{font-size:15px;line-height:.9}
-  .price-copy small{font-size:5.8px;line-height:1.15;letter-spacing:.015em}
-  .price-item b{justify-self:start;font-size:19px;line-height:.9}
-  .price-item.service-choice .price-copy:after{font-size:4.6px;letter-spacing:.07em;margin-top:1px}
-  .price-item.service-choice.selected:after{left:auto;right:5px;bottom:14px;font-size:4.4px;letter-spacing:.07em}
-
   .booking{padding:17px 0 19px;min-height:0}
   .booking-head{display:block;min-height:0}
   .booking-head .title{font-size:clamp(39px,11vw,45px);line-height:.86}
@@ -1100,11 +1103,6 @@ section{overflow-x:clip}
 }
 
 @media(max-width:380px){
-  .price-grid{gap:6px}
-  .price-item{min-height:74px;padding:9px 7px}
-  .price-copy strong{font-size:14px}
-  .price-copy small{font-size:5.5px}
-  .price-item b{font-size:18px}
   .payment-rule span{font-size:5.7px}
 }
 
@@ -1380,23 +1378,6 @@ html{scroll-padding-top:var(--header-gap)}
   .hero-features .feature{padding-inline:3px}
 }
 
-/* Original service cards, with native controls for touch and keyboard. */
-.price-grid h3{display:grid;min-width:0;margin:0;font:inherit}
-.price-grid .price-copy small{font-size:10px;line-height:1.25;letter-spacing:.015em}
-.price-grid .price-copy strong{overflow-wrap:normal;line-height:1}
-@media(min-width:1101px){
-  .price-grid:has(h3:nth-child(13):last-child){grid-template-columns:repeat(12,minmax(0,1fr))}
-  .price-grid:has(h3:nth-child(13):last-child) h3{grid-column:span 4}
-  .price-grid:has(h3:nth-child(13):last-child) h3:nth-child(n+10){grid-column:span 3}
-}
-@media(max-width:1100px){
-  .price-grid h3:has([data-service-id="cabelo-barba-limpeza"]){grid-column:1/-1}
-}
-@media(max-width:760px){
-  .price-grid .price-copy small{font-size:9px}
-  .price-grid .price-copy strong{font-size:clamp(14px,4.2vw,18px)}
-}
-.price-item.service-choice{width:100%;text-align:left}
 .booking-dialog input:not([type=checkbox]),.booking-dialog select{font-size:16px;min-width:0;width:100%}
 .booking-dialog label{min-width:0;font-size:13px}
 .booking-dialog .terms-check span,.booking-dialog .booking-time-note,.booking-policy-box{font-size:13px}
@@ -1406,8 +1387,6 @@ html{scroll-padding-top:var(--header-gap)}
 .booking-dialog h2{padding-right:36px}
 .booking-dialog #bookingSubmit{min-width:0;height:auto;min-height:50px;line-height:1.35;font-size:12px;padding:8px 14px}
 .selected-phone[hidden]{display:none}
-.price-item.popular{overflow:visible}
-.price-item.popular .price-copy{padding-right:0}
 /* Equipa */
 .barber-videos{
   display:inline-flex;align-items:center;gap:8px;

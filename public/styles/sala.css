@@ -144,7 +144,6 @@ html.scroll-cadeira-on .final{
    Vidro escuro, aresta de cima a apanhar a luz do teto, aresta de
    baixo escura (espessura) e, atrás, o halo do LED — como os
    espelhos da casa. Azul por defeito; vermelho no que é destaque. */
-.price-item,
 .about-info,
 .local-card,
 .faq-link-card,
@@ -159,31 +158,7 @@ html.scroll-cadeira-on .final{
     0 22px 44px -26px rgba(0,0,0,.9),
     0 0 34px -14px rgba(var(--led),.14);
 }
-.price-item.popular{
-  --led:var(--sala-led-vermelho);
-  animation:none;
-  border-color:rgba(var(--sala-led-vermelho),.5);
-  background:
-    radial-gradient(90% 120% at 85% 0,rgba(var(--sala-led-vermelho),.16),transparent 55%),
-    linear-gradient(180deg,rgba(28,22,26,.86),rgba(12,11,14,.88));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.1),
-    inset 0 -1px 0 rgba(0,0,0,.55),
-    0 22px 44px -26px rgba(0,0,0,.9),
-    0 0 40px -12px rgba(var(--sala-led-vermelho),.38);
-}
-/* A luz acende quando escolhes (ou passas por cima no computador). */
-.price-item.selected,
-.price-item[aria-pressed="true"]{
-  border-color:rgba(var(--led),.7);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.12),
-    inset 0 -1px 0 rgba(0,0,0,.55),
-    0 0 0 1px rgba(var(--led),.35),
-    0 0 46px -10px rgba(var(--led),.55);
-}
 @media (hover:hover){
-  .price-item:hover,
   .local-card:hover,
   .faq-link-card:hover{
     border-color:rgba(var(--led),.45);
@@ -514,7 +489,6 @@ html.scroll-cadeira-on .final{
   color:#e6e8ec;
   text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.14);
 }
-.price-item .price-badge,
 .proximo-casa .proximo-seta{
   color:#fff1f3;
   text-shadow:0 -1px 0 rgba(105,0,18,.7),0 1px 0 rgba(255,196,204,.5);
@@ -566,7 +540,6 @@ html.scroll-cadeira-on .final{
 }
 
 /* Cartões e miniaturas também se mexem ao toque: afundam um nadinha. */
-.price-item,
 .video-teaser,
 .grenha-video-card,
 .faq-link-card,
@@ -579,7 +552,6 @@ html.scroll-cadeira-on .final{
     background .24s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.price-item:active,
 .video-teaser:active,
 .grenha-video-card:active,
 .faq-link-card:active{
@@ -589,7 +561,7 @@ html.scroll-cadeira-on .final{
 }
 @media (prefers-reduced-motion:reduce){
   .btn:active,.instant-contact-link:active,.mobile-booking-sticky>a:active,
-  .price-item:active,.video-teaser:active,.grenha-video-card:active,.faq-link-card:active{transform:none!important}
+  .video-teaser:active,.grenha-video-card:active,.faq-link-card:active{transform:none!important}
 }
 
 /* =====================================================================

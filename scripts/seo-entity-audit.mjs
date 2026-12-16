@@ -80,6 +80,22 @@ function servicePrices(file, html) {
   const offers = schemas.find(s => s.hasOfferCatalog)?.hasOfferCatalog.itemListElement ?? [];
   const select = html.match(/<select\b[^>]*id="bookingService"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? "";
   const options = [...select.matchAll(/<option\b[^>]*value="([^"]+)"[^>]*>([^<]*)<\/option>/g)];
+  // As mesmas categorias e serviços, pela mesma ordem, na lista e na reserva.
+  const groups = [...html.matchAll(/<details\b[^>]*class="service-group"[^>]*>([\s\S]*?)<\/details>/g)];
+  const fields = [...select.matchAll(/<optgroup label="([^"]+)">([\s\S]*?)<\/optgroup>/g)];
+  let grouped = 0;
+  for (const [i, [, group]] of groups.entries()) {
+    const title = group.match(/<summary>[\s\S]*?<strong>([^<]+)<\/strong>/)?.[1];
+    const services = [...group.matchAll(/data-service="([^"]+)"/g)].map(m => m[1]);
+    const values = [...(fields[i]?.[2] ?? "").matchAll(/<option value="([^"]+)"/g)].map(m => m[1]);
+    grouped += services.length;
+    if (!title || title !== fields[i]?.[1] || !services.length || JSON.stringify(services) !== JSON.stringify(values)) {
+      errors.push(file + ": categoria inconsistente entre preçário e reserva na posição " + (i + 1) + ".");
+    }
+  }
+  if (!groups.length || groups.length !== fields.length || grouped !== options.length) {
+    errors.push(file + ": categorias em falta ou serviços sem categoria.");
+  }
   const prices = new Map();
   const names = new Set();
   for (const [, attrs, id, body] of html.matchAll(/<button\b([^>]*\bdata-service-id="([^"]+)"[^>]*)>([\s\S]*?)<\/button>/g)) {

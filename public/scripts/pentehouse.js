@@ -389,7 +389,6 @@ if(!reduceMotion){
     },delay);
   }
   rotateHighlight(heroFeatureItems,"arcade-focus",1450);
-  rotateHighlight(document.querySelectorAll(".price-item"),"motion-active",2600);
   rotateHighlight(document.querySelectorAll(".gallery-card"),"motion-active",2100);
 }
 

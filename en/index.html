@@ -432,27 +432,45 @@
   <div class="shell">
     <div class="prices-head reveal">
       <div><p class="kicker">2027 PRICE LIST</p><h2 class="title" data-ph-depth="mid">CHOOSE YOUR SERVICE</h2></div>
-      <p id="serviceHint" aria-live="polite">Tap the service you want and the request goes to the barber you chose.</p>
+      <p id="serviceHint" aria-live="polite">Open a category and tap the service you want.</p>
     </div>
     <div class="booking-flow reveal" data-ph-depth="close" data-ordem="barbeiro" aria-label="Booking steps">
       <span data-flow-step="barber"><b>01</b> BARBER</span><i></i>
       <span class="active" data-flow-step="service"><b>02</b> SERVICE</span><i></i>
       <span data-flow-step="reserve"><b>03</b> BOOK</span>
     </div>
-    <div class="price-grid reveal" aria-label="Choose a service at Pente House">
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Haircut — 15 €" data-service-id="cabelo"><span class="price-copy"><strong>Haircut</strong><small>cut and finish</small></span><b>15 €</b></button></h3>
-      <h3><button type="button" class="price-item popular service-choice" aria-pressed="false" data-service="Haircut + Beard — 18 €" data-service-id="cabelo-e-barba"><span class="price-badge">MOST BOOKED</span><span class="price-copy"><strong>Haircut + Beard</strong><small>save €5</small></span><b>18 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Junior haircut (ages 12 and under) — 13,50 €" data-service-id="corte-crianca"><span class="price-copy"><strong>Junior haircut (ages 12 and under)</strong><small>standard price from age 13</small></span><b>13,50 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Classic haircut — 20 €" data-service-id="corte-classico"><span class="price-copy"><strong>Classic haircut</strong><small>scissors only</small></span><b>20 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Beard — 8 €" data-service-id="barba"><span class="price-copy"><strong>Beard</strong><small>beard and finish</small></span><b>8 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Line-up — 7 €" data-service-id="alinhamento"><span class="price-copy"><strong>Line-up</strong><small>line definition</small></span><b>7 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Beard + Line-up — 10 €" data-service-id="barba-e-alinhamento"><span class="price-copy"><strong>Beard + Line-up</strong><small>beard trim and line definition</small></span><b>10 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Steam facial — 15 €" data-service-id="limpeza-de-pele"><span class="price-copy"><strong>Steam facial</strong><small>facial cleansing</small></span><b>15 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Haircut + Beard + Facial — 25 €" data-service-id="cabelo-barba-limpeza"><span class="price-copy"><strong>Haircut + Beard + Facial</strong><small>full service</small></span><b>25 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Goatee + Moustache — 3 €" data-service-id="pera-e-bigode"><span class="price-copy"><strong>Goatee + Moustache</strong><small>shape and finish</small></span><b>3 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Eyebrows — 2,50 €" data-service-id="sobrancelhas"><span class="price-copy"><strong>Eyebrows</strong><small>finish</small></span><b>2,50 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Hair Relaxing — 6 €" data-service-id="relaxamento-capilar"><span class="price-copy"><strong>Hair Relaxing</strong><small>hair treatment</small></span><b>6 €</b></button></h3>
-      <h3><button type="button" class="price-item service-choice" aria-pressed="false" data-service="Edge trim — 5 €" data-service-id="contornos"><span class="price-copy"><strong>Edge trim</strong><small>line and finish</small></span><b>5 €</b></button></h3>
+    <div class="price-grid reveal" role="group" aria-label="Choose a service at Pente House">
+      <details class="service-group" name="services" open>
+        <summary>
+          <span><strong>Haircuts</strong><small>Classic cuts, junior cuts and haircut + beard</small></span>
+          <span class="group-action" aria-hidden="true"><span>View prices</span><span>Close</span></span>
+        </summary>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Haircut — 15 €" data-service-id="cabelo"><span class="price-copy"><strong>Haircut</strong><small>cut and finish</small></span><b>15 €</b></button>
+        <button type="button" class="price-item popular service-choice" aria-pressed="false" data-service="Haircut + Beard — 18 €" data-service-id="cabelo-e-barba"><span class="price-badge">MOST BOOKED</span><span class="price-copy"><strong>Haircut + Beard</strong><small>save €5</small></span><b>18 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Junior haircut (ages 12 and under) — 13,50 €" data-service-id="corte-crianca"><span class="price-copy"><strong>Junior haircut (ages 12 and under)</strong><small>standard price from age 13</small></span><b>13,50 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Classic haircut — 20 €" data-service-id="corte-classico"><span class="price-copy"><strong>Classic haircut</strong><small>scissors only</small></span><b>20 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Haircut + Beard + Facial — 25 €" data-service-id="cabelo-barba-limpeza"><span class="price-copy"><strong>Haircut + Beard + Facial</strong><small>full service</small></span><b>25 €</b></button>
+      </details>
+      <details class="service-group" name="services">
+        <summary>
+          <span><strong>Beard & line-ups</strong><small>Beard trims, line-ups, goatee and moustache</small></span>
+          <span class="group-action" aria-hidden="true"><span>View prices</span><span>Close</span></span>
+        </summary>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Beard — 8 €" data-service-id="barba"><span class="price-copy"><strong>Beard</strong><small>beard and finish</small></span><b>8 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Beard + Line-up — 10 €" data-service-id="barba-e-alinhamento"><span class="price-copy"><strong>Beard + Line-up</strong><small>beard trim and line definition</small></span><b>10 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Line-up — 7 €" data-service-id="alinhamento"><span class="price-copy"><strong>Line-up</strong><small>line definition</small></span><b>7 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Edge trim — 5 €" data-service-id="contornos"><span class="price-copy"><strong>Edge trim</strong><small>line and finish</small></span><b>5 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Goatee + Moustache — 3 €" data-service-id="pera-e-bigode"><span class="price-copy"><strong>Goatee + Moustache</strong><small>shape and finish</small></span><b>3 €</b></button>
+      </details>
+      <details class="service-group" name="services">
+        <summary>
+          <span><strong>Grooming</strong><small>Steam facial, eyebrows and hair relaxing</small></span>
+          <span class="group-action" aria-hidden="true"><span>View prices</span><span>Close</span></span>
+        </summary>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Steam facial — 15 €" data-service-id="limpeza-de-pele"><span class="price-copy"><strong>Steam facial</strong><small>facial cleansing</small></span><b>15 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Eyebrows — 2,50 €" data-service-id="sobrancelhas"><span class="price-copy"><strong>Eyebrows</strong><small>finish</small></span><b>2,50 €</b></button>
+        <button type="button" class="price-item service-choice" aria-pressed="false" data-service="Hair Relaxing — 6 €" data-service-id="relaxamento-capilar"><span class="price-copy"><strong>Hair Relaxing</strong><small>hair treatment</small></span><b>6 €</b></button>
+      </details>
     </div>
   </div>
 </section>
@@ -692,19 +710,25 @@
     <label>Service
       <select id="bookingService" required>
         <option value="">Choose a service</option>
-        <option value="Haircut — 15 €">Haircut — 15 €</option>
-        <option value="Haircut + Beard — 18 €">Haircut + Beard — 18 €</option>
-        <option value="Junior haircut (ages 12 and under) — 13,50 €">Junior haircut (ages 12 and under) — 13,50 €</option>
-        <option value="Classic haircut — 20 €">Classic haircut — 20 €</option>
-        <option value="Beard — 8 €">Beard — 8 €</option>
-        <option value="Line-up — 7 €">Line-up — 7 €</option>
-        <option value="Beard + Line-up — 10 €">Beard + Line-up — 10 €</option>
-        <option value="Steam facial — 15 €">Steam facial — 15 €</option>
-        <option value="Haircut + Beard + Facial — 25 €">Haircut + Beard + Facial — 25 €</option>
-        <option value="Goatee + Moustache — 3 €">Goatee + Moustache — 3 €</option>
-        <option value="Eyebrows — 2,50 €">Eyebrows — 2,50 €</option>
-        <option value="Hair Relaxing — 6 €">Hair Relaxing — 6 €</option>
-        <option value="Edge trim — 5 €">Edge trim — 5 €</option>
+        <optgroup label="Haircuts">
+          <option value="Haircut — 15 €">Haircut — 15 €</option>
+          <option value="Haircut + Beard — 18 €">Haircut + Beard — 18 €</option>
+          <option value="Junior haircut (ages 12 and under) — 13,50 €">Junior haircut (ages 12 and under) — 13,50 €</option>
+          <option value="Classic haircut — 20 €">Classic haircut — 20 €</option>
+          <option value="Haircut + Beard + Facial — 25 €">Haircut + Beard + Facial — 25 €</option>
+        </optgroup>
+        <optgroup label="Beard & line-ups">
+          <option value="Beard — 8 €">Beard — 8 €</option>
+          <option value="Beard + Line-up — 10 €">Beard + Line-up — 10 €</option>
+          <option value="Line-up — 7 €">Line-up — 7 €</option>
+          <option value="Edge trim — 5 €">Edge trim — 5 €</option>
+          <option value="Goatee + Moustache — 3 €">Goatee + Moustache — 3 €</option>
+        </optgroup>
+        <optgroup label="Grooming">
+          <option value="Steam facial — 15 €">Steam facial — 15 €</option>
+          <option value="Eyebrows — 2,50 €">Eyebrows — 2,50 €</option>
+          <option value="Hair Relaxing — 6 €">Hair Relaxing — 6 €</option>
+        </optgroup>
       </select>
     </label>
     <div class="booking-time-grid">
