@@ -1,0 +1,82 @@
+/* A barra mantém as medidas mesmo sem acesso ao Google Fonts. */
+@font-face{
+  font-family:"Barlow Condensed";
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url("/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Barlow Condensed";
+  font-style:normal;
+  font-weight:800;
+  font-display:swap;
+  src:url("/fonts/barlow-condensed-latin-800-normal.woff2") format("woff2");
+}
+
+/* Aço acetinado. O grão é estático e neutro. A luz atravessa a face
+   inteira, sem uma linha de brilho a cortar a inscrição. */
+:root{
+  --grao-acetinado:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.12'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h128v128H0z'/%3E%3C/svg%3E");
+  --aco-escuro:linear-gradient(112deg,#191d23,#31363e 34%,#21262d 70%,#181b21);
+  --aco-claro:linear-gradient(112deg,#bcc2ca,#e6e9ed 34%,#d1d6dd 68%,#b5bbc4);
+  --aco-vermelho:linear-gradient(112deg,#a9162b,#cd283d 34%,#bf1f35 70%,#a4172c);
+  --aco-verde:linear-gradient(112deg,#096039,#087c43 34%,#08713f 70%,#085b35);
+
+  --metal:var(--aco-escuro);
+  --tinta:#f5f6f8;
+  --aro:rgba(197,209,224,.35);
+  --gravura:0 -1px 0 rgba(0,0,0,.52),0 .5px 0 rgba(255,255,255,.09);
+}
+.btn.light{
+  --metal:var(--aco-claro);
+  --tinta:#171a1f;
+  --aro:rgba(239,243,250,.72);
+  --gravura:0 1px 0 rgba(255,255,255,.55);
+}
+.btn.red,.pill-btn.red,.instant-contact-link,.mobile-booking-sticky>a:last-child,.proximo-seta::before{
+  --metal:var(--aco-vermelho);
+  --tinta:#fff;
+  --aro:rgba(255,159,168,.48);
+}
+.mobile-booking-sticky>a.instant-whatsapp-sticky{
+  --metal:var(--aco-verde);
+  --tinta:#fff;
+  --aro:rgba(140,238,183,.48);
+}
+.hero-copy .btn.proximo-casa{--metal:linear-gradient(112deg,#0d1b32,#233d60 34%,#132744 70%,#0b172a)}
+:is(.btn:not(.media-page-link),.pill-btn,.instant-contact-link,.mobile-booking-sticky>a,
+    .menu,.arrow,.close,.video-close),.hero-copy .btn.proximo-casa,.proximo-seta::before{
+  color:var(--tinta);
+  border:1px solid var(--aro);
+  background:
+    var(--grao-acetinado) 0 0/78px 78px,
+    linear-gradient(175deg,rgba(255,255,255,.055),transparent 43%,rgba(0,0,0,.09)),
+    var(--metal);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 2px rgba(0,0,0,.14),0 2px 5px rgba(0,0,0,.24);
+  text-shadow:var(--gravura);
+  text-align:center;
+}
+.pill-btn,.actions .btn,.cta .btn,.bottom-cta .btn{
+  min-height:44px;
+  font:700 14px/1.1 "Barlow Condensed",Arial,sans-serif;
+  letter-spacing:.055em;
+}
+@media (max-width:480px){
+  .top-links .pill-btn{white-space:nowrap;padding-inline:10px;font-size:13px}
+}
+.pill-btn:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover){
+  .btn:not(.media-page-link):hover,.pill-btn:hover,.instant-contact-link:hover{filter:brightness(1.05)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn:not(.proximo-casa):active,.pill-btn:active,.instant-contact-link:active,.mobile-booking-sticky>a:active{
+    transform:translateY(1px);
+  }
+}
+.btn:not(.proximo-casa):active,.pill-btn:active,.instant-contact-link:active,.mobile-booking-sticky>a:active,
+.proximo-casa:active .proximo-seta::before,.menu:active,.arrow:active,.close:active,.video-close:active{
+  transition-duration:.08s;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.34),inset 0 1px 1px rgba(0,0,0,.16);
+  filter:brightness(.95);
+}

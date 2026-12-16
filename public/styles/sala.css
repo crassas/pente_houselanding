@@ -305,101 +305,20 @@ html.scroll-cadeira-on .final{
 }
 
 /* =====================================================================
-   BOTÕES — laca brilhante em vez de baço. As mesmas cores, com
-   relevo, um brilho de verniz no topo e o reflexo do LED da sala
-   nas pontas (vermelho à esquerda, azul à direita). Letra da casa.
+   Comandos da página inicial. Materiais comuns em botoes.css.
    ===================================================================== */
-.btn,
-.instant-contact-link,
-.mobile-booking-sticky>a{
+.btn,.instant-contact-link,.mobile-booking-sticky>a{
   font-family:"Barlow Condensed",Arial,sans-serif;
   font-weight:700;
-  font-size:15px;
-  letter-spacing:.07em;
   line-height:1;
   text-box:trim-both cap alphabetic;
   -webkit-tap-highlight-color:transparent;
 }
 .btn{min-height:46px}
-/* Brilho de verniz: um reflexo nítido na metade de cima */
-.btn::before,
-.instant-contact-link::before{
-  content:"";
-  position:absolute;
-  left:9%;
-  right:9%;
-  top:2px;
-  height:44%;
-  border-radius:999px;
-  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08));
-  pointer-events:none;
-  z-index:0;
-}
-.btn>*,.instant-contact-link>*{position:relative;z-index:1}
-
-/* Escuro lacado (contorno): vidro preto com o LED a refletir nas pontas */
-.btn{
-  color:#f4f5f7;
-  border:1px solid rgba(255,255,255,.26);
-  background:
-    radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.1),transparent 60%),
-    linear-gradient(180deg,#22262d,#0d0f13 58%,#14171c);
-  box-shadow:
-    inset 12px 0 14px -12px rgba(var(--sala-led-vermelho),.75),
-    inset -12px 0 14px -12px rgba(var(--sala-led-azul),.8),
-    inset 0 -2px 3px rgba(0,0,0,.6),
-    0 1px 1px rgba(0,0,0,.6),
-    0 10px 20px -10px rgba(0,0,0,.8);
-}
-.btn::before{opacity:.45}
-
-
-/* Vermelho: laca de doce, viva, com luz própria */
-.btn.red,
-.instant-contact-link,
-.depois-cadeira .instant-contact-link,
-.mobile-booking-sticky>a:last-child{
-  color:#fff;
-  border:1px solid rgba(255,140,150,.65);
-  background:linear-gradient(180deg,#ff6676 0%,#f03a4e 46%,#d01f35 54%,#e42a40 100%);
-  text-shadow:0 1px 0 rgba(120,0,16,.45);
-  box-shadow:
-    inset 0 1px 0 rgba(255,220,224,.75),
-    inset 0 -3px 5px rgba(110,0,18,.5),
-    inset -12px 0 14px -12px rgba(var(--sala-led-azul),.55),
-    0 1px 1px rgba(0,0,0,.5),
-    0 12px 26px -10px rgba(var(--sala-led-vermelho),.6);
-}
-.instant-contact-link{position:relative;overflow:hidden;border-radius:999px}
-.btn.red::before,.instant-contact-link::before{opacity:.85}
-
-/* Toque: afunda como uma tecla (Emil Kowalski: 160 ms, sem salto) */
-.btn,
-.instant-contact-link,
-.mobile-booking-sticky>a{transition:transform .16s cubic-bezier(.4,0,.2,1),box-shadow .16s cubic-bezier(.4,0,.2,1),filter .16s}
-.btn:where(:not(.proximo-casa)):active,
-.instant-contact-link:active,
-.mobile-booking-sticky>a:active{transform:translateY(1px) scale(.97);filter:brightness(.96)}
+.instant-contact-link{position:relative;border-radius:999px}
 @media (hover:hover){
-  .btn:hover,.instant-contact-link:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .btn:where(:not(.proximo-casa)):hover,.instant-contact-link:hover{transform:translateY(-1px)}
 }
-
-/* Barra de baixo no telemóvel: teclas escuras lacadas */
-@media (max-width:760px){
-  .mobile-booking-sticky>a{font-size:13px;letter-spacing:.05em}
-  .mobile-booking-sticky>a:not(:last-child){
-    color:#f4f5f7;
-    border:1px solid rgba(255,255,255,.2);
-    background:linear-gradient(180deg,#262a31,#0e1014 58%,#16191e);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.16),
-      inset 10px 0 12px -10px rgba(var(--sala-led-vermelho),.6),
-      inset -10px 0 12px -10px rgba(var(--sala-led-azul),.65),
-      0 2px 8px rgba(0,0,0,.4);
-  }
-}
-
-/* Botões do topo pequenos, mas com o mesmo acabamento */
 
 /* Computador: barra de cima sem desfoque ao vivo (pesava no scroll) */
 .topbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(7,8,10,.97)}
@@ -417,8 +336,6 @@ html.scroll-cadeira-on .final{
 .btn.light,
 .btn.red,
 .instant-contact-link{font-size:15px!important;letter-spacing:.07em!important;justify-content:center!important}
-/* Verniz mais suave: brilho sim, «pílula de brinquedo» não. */
-.btn.red,.instant-contact-link{background:linear-gradient(180deg,#ff5c6d 0%,#ec3448 52%,#d42238 100%)!important}
 /* «Ver os 16 vídeos» é um link, não um botão. */
 .btn.media-page-link{
   background:transparent!important;
@@ -501,15 +418,12 @@ html.scroll-cadeira-on .final{
 }
 
 /* Topo: as teclas pequenas continuam pequenas (o logótipo não parte). */
-.topbar .btn{min-height:0!important;font-size:12px!important;letter-spacing:.06em!important;padding:0 13px}
-.topbar .btn::before{left:14%;right:14%;height:38%}
-/* Verniz do vermelho: reflexo que se funde, sem «pílula dentro da pílula». */
-.btn.red::before,.instant-contact-link::before{opacity:.5;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
+.topbar .btn{min-height:44px;font-size:12px!important;letter-spacing:.06em!important;padding:0 13px}
 /* No telemóvel as luzes da sala são a moldura de LED; o teto sai
    (entre os cartões parecia um risco perdido). */
 @media (max-width:899px){.sala-teto{display:none}}
 @media (max-width:899px){
-  .topbar .btn{font-size:11px!important;padding:0 10px;letter-spacing:.04em!important}
+  .topbar .btn{font-size:11px!important;padding:0 9px;letter-spacing:.04em!important}
   .topbar .brand,.topbar .brand-core,.topbar a:first-child{white-space:nowrap}
 }
 
@@ -595,18 +509,11 @@ html.scroll-cadeira-on .final{
    Desvio de 1px (fino nos ecrãs de telemóvel), sem contornos grossos:
    sulco limpo, não buraco de jogo de 8 bits.
    ===================================================================== */
-.btn,
-.instant-contact-link,
-.mobile-booking-sticky>a,
 .price-item .price-copy strong,
 .price-item>b{
   color:#e6e8ec;
   text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.14);
 }
-.btn.red,
-.instant-contact-link,
-.depois-cadeira .instant-contact-link,
-.mobile-booking-sticky>a:last-child,
 .price-item .price-badge,
 .proximo-casa .proximo-seta{
   color:#fff1f3;
@@ -641,42 +548,13 @@ html.scroll-cadeira-on .final{
 .btn.light svg{filter:drop-shadow(0 -1px 0 rgba(0,0,0,.25)) drop-shadow(0 1px 0 rgba(255,255,255,.9))}
 
 /* =====================================================================
-   CARREGAR = EMBUTIR — ao tocar, a tecla afunda na faixa: perde a
-   sombra no chão, ganha sombra por dentro, o verniz apaga-se e a
-   letra fica mais funda. Entra rápido (80 ms) e sai suave (220 ms),
-   como uma tecla com mola.
+   Pressão curta e regresso suave. A barra mantém a sua altura.
    ===================================================================== */
-.btn,
-.instant-contact-link,
-.mobile-booking-sticky>a,
-.proximo-casa .proximo-seta{
-  transition:
-    transform .22s cubic-bezier(.23,1,.32,1),
-    box-shadow .22s cubic-bezier(.23,1,.32,1),
-    filter .22s cubic-bezier(.23,1,.32,1);
+.btn,.instant-contact-link,.mobile-booking-sticky>a,.proximo-seta::before{
+  transition:transform .22s cubic-bezier(.23,1,.32,1),box-shadow .22s ease,filter .22s ease;
 }
-.btn::before,.instant-contact-link::before{transition:opacity .22s cubic-bezier(.23,1,.32,1)}
-
-.btn:where(:not(.proximo-casa)):active,
-.btn.light:active,
-.btn.red:active,
-.instant-contact-link:active,
-.mobile-booking-sticky>a:active,
-.mobile-booking-sticky>a:not(:last-child):active{
-  transition-duration:.08s;
-  transform:translateY(1.5px) scale(.975)!important;
-  filter:brightness(.93);
-  box-shadow:
-    inset 0 3px 6px rgba(0,0,0,.6),
-    inset 0 1px 2px rgba(0,0,0,.55),
-    inset 0 0 0 1px rgba(0,0,0,.35),
-    0 0 0 rgba(0,0,0,0)!important;
-}
-.btn:active::before,.instant-contact-link:active::before{opacity:.12;transition-duration:.08s}
-.btn.light:active{text-shadow:0 -1px 0 rgba(0,0,0,.38),0 1px 0 rgba(255,255,255,.8)}
-.proximo-casa:active .proximo-seta::before{
-  transform:scale(.92);
-  box-shadow:inset 0 2px 5px rgba(90,0,14,.7),inset 0 0 0 1px rgba(90,0,14,.4);
+@media (prefers-reduced-motion:no-preference){
+  .proximo-casa:active .proximo-seta::before{transform:scale(.92)}
 }
 
 /* Cartões e miniaturas também se mexem ao toque: afundam um nadinha. */
@@ -772,53 +650,6 @@ html.scroll-cadeira-on .final{
 }
 
 /* =====================================================================
-   MATERIAIS DA CASA (v2)
-   - Botão claro = aço acetinado (como as tesouras e as máquinas):
-     sem cores nas pontas, letra gravada a preto.
-   - Botões escuros e vermelhos: sem as pontas coloridas («spray»).
-   - Cartões dos barbeiros = espelhos da barbearia: vidro fumado
-     quase preto, aro fino de aço e luz LED branca por trás.
-   ===================================================================== */
-.btn.light,
-.barber .btn.light.book,
-.any-barber-choice .btn.light{
-  color:#17191d;
-  border:1px solid rgba(255,255,255,.55);
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 1px,rgba(255,255,255,.06) 1px 2px,rgba(0,0,0,.025) 2px 3px),
-    linear-gradient(180deg,#f3f4f6 0%,#dfe2e7 48%,#c9cdd4 52%,#e4e7eb 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.95),
-    inset 0 -2px 3px rgba(40,46,58,.28),
-    0 1px 1px rgba(0,0,0,.55),
-    0 8px 18px -10px rgba(0,0,0,.85);
-  text-shadow:0 -1px 0 rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.85);
-}
-.btn.light::before{opacity:.75;height:38%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
-.btn.light:active,
-.barber .btn.light.book:active{
-  box-shadow:inset 0 2px 5px rgba(30,34,42,.45),inset 0 0 0 1px rgba(0,0,0,.15)!important;
-}
-/* Escuros: lacado preto limpo, sem cores nas pontas. */
-.btn:not(.light):not(.red):not(.media-page-link){
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.14),
-    inset 0 -2px 3px rgba(0,0,0,.6),
-    0 1px 1px rgba(0,0,0,.6),
-    0 10px 20px -10px rgba(0,0,0,.8)!important;
-}
-.mobile-booking-sticky>a:not(:last-child){
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 3px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4)!important;
-}
-.btn.red,.depois-cadeira .instant-contact-link,.instant-contact-link{
-  box-shadow:
-    inset 0 1px 0 rgba(255,220,224,.75),
-    inset 0 -3px 5px rgba(110,0,18,.5),
-    0 1px 1px rgba(0,0,0,.5),
-    0 12px 26px -10px rgba(var(--sala-led-vermelho),.55)!important;
-}
-
-/* =====================================================================
    LIGAR O ECRÃ — as fitas de LED dos lados só acendem quando a faixa
    de cima desce: escorrem dos cantos da faixa até ao fundo do ecrã.
    Antes disso (herói e entrada) o ecrã não tem moldura.
@@ -837,28 +668,28 @@ html.scroll-cadeira-on:not(.header-visivel) .led-calha{transition:transform .45s
   html.scroll-cadeira-on .led-calha{transform:none}
 }
 
-/* Barra de baixo: o botão do WhatsApp em laca verde (cor do WhatsApp),
-   mesmo formato, relevo e letra cravada do vermelho ao lado. */
-@media (max-width:760px){
-  .mobile-booking-sticky>a.instant-whatsapp-sticky{
-    position:relative;overflow:hidden;
-    color:#f3fff7;
-    border:1px solid rgba(150,240,190,.6);
-    background:linear-gradient(180deg,#3fe07f 0%,#25c866 46%,#14a650 54%,#1cb45a 100%);
-    text-shadow:0 -1px 0 rgba(0,70,30,.6),0 1px 0 rgba(190,255,215,.45);
-    box-shadow:
-      inset 0 1px 0 rgba(215,255,230,.75),
-      inset 0 -3px 5px rgba(0,70,30,.45),
-      0 1px 1px rgba(0,0,0,.5),
-      0 10px 22px -10px rgba(37,211,102,.55)!important;
-  }
-  .mobile-booking-sticky>a.instant-whatsapp-sticky::before{
-    content:"";position:absolute;left:9%;right:9%;top:2px;height:42%;border-radius:999px;
-    background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none;
-  }
-  .mobile-booking-sticky>a.instant-whatsapp-sticky .sticky-icone{filter:drop-shadow(0 -1px 0 rgba(0,70,30,.6)) drop-shadow(0 1px 0 rgba(190,255,215,.4))}
-  .mobile-booking-sticky>a.instant-whatsapp-sticky:active{
-    transform:translateY(1.5px) scale(.975);filter:brightness(.95);
-    box-shadow:inset 0 3px 6px rgba(0,60,25,.55),inset 0 0 0 1px rgba(0,60,25,.35)!important;
-  }
+/* Ícones com caixa e centro independentes da fonte e do sistema. */
+.icone{
+  display:block;
+  flex:none;
+  width:20px;height:20px;
+  fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;
+  pointer-events:none;
 }
+.icone.feature-icon,.icone.pi{animation:none}
+.topbar .top-call{gap:4px}
+.top-call .icone{width:14px;height:14px}
+.menu,.arrow,.close,.video-close{padding:0;width:44px;height:44px;flex-shrink:0}
+.close,.video-close{display:grid;place-items:center}
+.arrow .icone,.menu .icone{stroke-width:2.2}
+.price-icon{place-self:center}
+@media (max-width:380px){
+  .topbar.shell{padding-inline:10px;gap:6px}
+  .topbar .btn{padding-inline:6px}
+  .topbar .top-actions{gap:4px}
+  .wordmark b{font-size:clamp(20px,6.1vw,23px)}
+  .wordmark span{font-size:5.5px;letter-spacing:.14em}
+}
+.barber-instagram{display:block;align-content:center}
+.gallery-instagram{white-space:nowrap}

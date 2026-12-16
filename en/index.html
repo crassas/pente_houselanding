@@ -259,6 +259,7 @@
 <link rel="stylesheet" href="/natal-pentehouse.css">
 <link rel="stylesheet" href="/styles/scroll-cadeira.css">
 <link rel="stylesheet" href="/styles/sala.css">
+<link rel="stylesheet" href="/styles/botoes.css">
 <script>/* Marca já no início (sem esperar pelos scripts): evita que a página salte quando a faixa de cima é recolhida. */document.documentElement.classList.add("scroll-cadeira-on")</script>
 </head>
 <body>
@@ -285,11 +286,11 @@
       <a class="active" href="#inicio">HOME</a><a href="#sobre">ABOUT</a><a href="#precos">PRICES</a><a href="#galeria">GALLERY</a><a href="#faq">QUESTIONS</a><a href="/" lang="pt-PT">PT</a>
     </nav>
     <div class="top-actions">
-      <a class="btn top-call" href="tel:+351916605673">☎ CALL</a>
+      <a class="btn top-call" href="tel:+351916605673"><svg class="icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#telefone"/></svg>CALL</a>
       <a class="btn top-wa" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer">WHATSAPP</a>
       <a class="btn top-cta" href="#precos">BOOK A CUT</a>
     </div>
-    <button class="menu" id="menu" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">☰</button>
+    <button class="menu" id="menu" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false"><svg class="icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#menu"/></svg></button>
   </header>
   <nav class="mobile-nav" id="mobileNav"><a href="#inicio">HOME</a><a href="#sobre">ABOUT</a><a href="#precos">PRICES</a><a href="#galeria">GALLERY</a><a href="#faq">QUESTIONS</a><a href="#contactos">CONTACT</a><a href="#marcar">BOOK</a><a href="/" lang="pt-PT">PORTUGUÊS · PT</a><a href="tel:+351916605673">CALL · 916 605 673</a></nav>
 <section class="hero" id="inicio">
@@ -312,10 +313,10 @@
     <div class="hero-natal" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
   <div class="hero-features shell" id="servicos" data-ph-depth="close">
-    <div class="feature"><span class="feature-icon">✂</span><div><b>BARBERSHOP</b><span>PROFESSIONAL</span></div></div>
-    <div class="feature"><span class="feature-icon">♙</span><div><b>MEN’S</b><span>GROOMING</span></div></div>
-    <div class="feature"><span class="feature-icon">◇</span><div><b>QUALITY</b><span>ALWAYS</span></div></div>
-    <a class="feature" href="https://www.google.com/maps/dir/?api=1&destination=Rua+da+Constitui%C3%A7%C3%A3o+656%2C+Loja+20%2C+4200-194+Porto%2C+Portugal&destination_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" title="Directions to Pente House, Rua da Constituição 656, Loja 20, Porto"><span class="feature-icon" aria-hidden="true">⌖</span><div><b>MARQUÊS</b><span>3 MIN WALK</span></div></a>
+    <div class="feature"><svg class="icone feature-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/servicos.svg#cabelo"/></svg><div><b>BARBERSHOP</b><span>PROFESSIONAL</span></div></div>
+    <div class="feature"><svg class="icone feature-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#perfil"/></svg><div><b>MEN’S</b><span>GROOMING</span></div></div>
+    <div class="feature"><svg class="icone feature-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#qualidade"/></svg><div><b>QUALITY</b><span>ALWAYS</span></div></div>
+    <a class="feature" href="https://www.google.com/maps/dir/?api=1&destination=Rua+da+Constitui%C3%A7%C3%A3o+656%2C+Loja+20%2C+4200-194+Porto%2C+Portugal&destination_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" title="Directions to Pente House, Rua da Constituição 656, Loja 20, Porto"><svg class="icone feature-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#local"/></svg><div><b>MARQUÊS</b><span>3 MIN WALK</span></div></a>
   </div>
 </section>
 
@@ -361,8 +362,8 @@
   <div class="booking-head shell reveal">
     <div><p class="kicker">THE TEAM</p><h2 class="title" data-ph-depth="mid">CHOOSE YOUR BARBER</h2><p class="booking-direct">Choose who cuts your hair, then your service. Your request is sent by WhatsApp, and Pentehouse confirms availability after receiving it.</p><p class="selected-service-line" id="selectedServiceLine" aria-live="polite">YOU CHOOSE THE SERVICE NEXT</p><div class="booking-trust"><a href="https://www.google.com/maps/search/?api=1&query=Pentehouse%20Porto&query_place_id=ChIJgdPqtldlJA0RcfObBuHD4rk" target="_blank" rel="noopener noreferrer" aria-label="Google · See Pente House reviews"><b>Google</b><span>See reviews ↗</span></a><span>MARQUÊS · SINCE 2018</span></div><p class="booking-policy-inline"><b>WITH A BOOKING:</b> you pay at the shop. <b>WALK-IN:</b> service depends on availability. Afternoon bookings: cancel or reschedule up to 6 hours before. Morning bookings: let us know by 20:00 the previous day.</p></div>
     <div class="payment-rule">
-      <div><span class="pi">▣</span><span>REQUEST BY WHATSAPP<br><b>AVAILABILITY CONFIRMATION</b></span></div><i></i>
-      <div><span class="pi">▰</span><span>AT THE SHOP<br><b>PAY AT YOUR APPOINTMENT</b></span></div>
+      <div><svg class="icone pi" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#whatsapp"/></svg><span>REQUEST BY WHATSAPP<br><b>AVAILABILITY CONFIRMATION</b></span></div><i></i>
+      <div><svg class="icone pi" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#pagamento"/></svg><span>AT THE SHOP<br><b>PAY AT YOUR APPOINTMENT</b></span></div>
     </div>
   </div>
   <div class="any-barber-choice shell reveal" data-ph-depth="close">
@@ -370,9 +371,9 @@
     <button type="button" class="btn light book" data-barber="Any available barber" data-phone="+351 916 605 673" aria-label="Check availability with any barber">CHECK AVAILABILITY</button>
   </div>
   <div class="barbers shell reveal">
-    <article class="barber"><img class="profile-photo" src="/images/rascal-marcacao.webp" alt="Rascal" loading="lazy" decoding="async"><div><h3>RASCAL</h3><p>CEO · PENTE HOUSE BARBER<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @rascal_na (opens in a new tab)">Instagram · @rascal_na <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" aria-label="Choose Rascal" data-barber="Rascal" data-phone="+351 910 079 539">CHOOSE</button></div></article>
-    <article class="barber" id="grenha"><img class="profile-photo" src="/images/grenha-marcacao.webp" alt="Grenha" loading="lazy" decoding="async"><div><h3>GRENHA</h3><p>PENTE HOUSE BARBER · OFF ON TUESDAYS<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @filip3grenha (opens in a new tab)">Instagram · @filip3grenha <span aria-hidden="true">↗</span></a><button type="button" class="barber-videos" data-grenha-video="0" aria-label="Watch Grenha’s 4 videos">Videos</button><button type="button" class="btn light book" aria-label="Choose Grenha" data-barber="Grenha" data-phone="+351 919 779 208">CHOOSE</button></div></article>
-    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya" loading="lazy" decoding="async"><div><h3>BRUNO WAYA</h3><p>PENTE HOUSE BARBER<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @wayawaya_99 (opens in a new tab)">Instagram · @wayawaya_99 <span aria-hidden="true">↗</span></a><button type="button" class="btn light book" aria-label="Choose Bruno Waya" data-barber="Bruno Waya" data-phone="+351 916 605 673">CHOOSE</button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/rascal-marcacao.webp" alt="Rascal" loading="lazy" decoding="async"><div><h3>RASCAL</h3><p>CEO · PENTE HOUSE BARBER<br><a class="barber-phone" href="tel:+351910079539">+351 910 079 539</a></p><a class="barber-instagram" href="https://www.instagram.com/rascal_na/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @rascal_na (opens in a new tab)">Instagram · @rascal_na&nbsp;<span aria-hidden="true">↗</span></a><button type="button" class="btn light book" aria-label="Choose Rascal" data-barber="Rascal" data-phone="+351 910 079 539">CHOOSE</button></div></article>
+    <article class="barber" id="grenha"><img class="profile-photo" src="/images/grenha-marcacao.webp" alt="Grenha" loading="lazy" decoding="async"><div><h3>GRENHA</h3><p>PENTE HOUSE BARBER · OFF ON TUESDAYS<br><a class="barber-phone" href="tel:+351919779208">+351 919 779 208</a></p><a class="barber-instagram" href="https://www.instagram.com/filip3grenha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @filip3grenha (opens in a new tab)">Instagram · @filip3grenha&nbsp;<span aria-hidden="true">↗</span></a><button type="button" class="barber-videos" data-grenha-video="0" aria-label="Watch Grenha’s 4 videos">Videos</button><button type="button" class="btn light book" aria-label="Choose Grenha" data-barber="Grenha" data-phone="+351 919 779 208">CHOOSE</button></div></article>
+    <article class="barber"><img class="profile-photo" src="/images/bruno-waya-profile.webp" alt="Bruno Waya" loading="lazy" decoding="async"><div><h3>BRUNO WAYA</h3><p>PENTE HOUSE BARBER<br><a class="barber-phone" href="tel:+351916605673">+351 916 605 673</a></p><a class="barber-instagram" href="https://www.instagram.com/wayawaya_99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @wayawaya_99 (opens in a new tab)">Instagram · @wayawaya_99&nbsp;<span aria-hidden="true">↗</span></a><button type="button" class="btn light book" aria-label="Choose Bruno Waya" data-barber="Bruno Waya" data-phone="+351 916 605 673">CHOOSE</button></div></article>
   </div>
 </section>
 
@@ -411,7 +412,7 @@
 <section class="gallery" id="galeria">
   <div class="gallery-head shell reveal">
     <div><p class="kicker">WORK</p><h2 class="title" data-ph-depth="mid">OUR WORK</h2></div>
-    <p class="copy">Want to see more? <a class="gallery-instagram" href="https://www.instagram.com/pentehouse_barbearia/" target="_blank" rel="noopener noreferrer" aria-label="Follow Pente House on Instagram (opens in a new tab)">Follow Pente House <span aria-hidden="true">↗</span></a></p>
+    <p class="copy">Want to see more? <a class="gallery-instagram" href="https://www.instagram.com/pentehouse_barbearia/" target="_blank" rel="noopener noreferrer" aria-label="Follow Pente House on Instagram (opens in a new tab)">Follow Pente House&nbsp;<span aria-hidden="true">↗</span></a></p>
     <a class="btn neve-botao" id="allPhotos" href="/galeria/">SEE FULL GALLERY<i class="neve-acumulada" aria-hidden="true"></i></a>
   </div>
   <div class="media-preview shell reveal" data-ph-depth="close">
@@ -430,7 +431,7 @@
   <!-- Waya stays hidden until his uploaded videos are available. -->
   <div class="grenha-strip shell" id="waya" aria-label="Waya" hidden><h3>WAYA</h3><div class="grenha-video-row"></div></div>
   <div class="gallery-wrap shell reveal">
-    <button class="arrow prev" id="prev" aria-label="Previous photos">‹</button>
+    <button class="arrow prev" id="prev" aria-label="Previous photos"><svg class="icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#anterior"/></svg></button>
     <div class="gallery-track" id="track" tabindex="0" role="region" aria-label="Haircut photos">
       <figure class="gallery-card"><img src="/images/gallery-01.webp" alt="Pente House work 1" decoding="async" loading="lazy"></figure>
       <figure class="gallery-card"><img src="/images/gallery-16.webp" alt="Rascal cutting Uisma Monstro Lima’s hair — Pente House" decoding="async" loading="lazy"></figure>
@@ -439,7 +440,7 @@
       <figure class="gallery-card"><img src="/images/gallery-10.webp" alt="Pente House work 10" loading="lazy" decoding="async"></figure>
       <figure class="gallery-card"><img src="/images/gallery-14.webp" alt="Pente House work 14" loading="lazy" decoding="async"></figure>
     </div>
-    <button class="arrow next" id="next" aria-label="Next photos">›</button>
+    <button class="arrow next" id="next" aria-label="Next photos"><svg class="icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#seguinte"/></svg></button>
   </div>
   <div class="trabalho-marcar shell reveal">
     <p>Like a cut? Choose who does it for you.</p>
@@ -473,7 +474,7 @@
 
 <dialog class="video-modal" id="videoModal" aria-label="Pente House video gallery">
   <div class="video-modal-shell">
-    <div class="video-modal-top"><div><p class="kicker">16 VIDEOS</p><h2>IN THE CHAIR</h2></div><button class="video-close" id="closeVideos" type="button" aria-label="Close videos">×</button></div>
+    <div class="video-modal-top"><div><p class="kicker">16 VIDEOS</p><h2>IN THE CHAIR</h2></div><button class="video-close" id="closeVideos" type="button" aria-label="Close videos"><svg class="icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#fechar"/></svg></button></div>
     <div class="video-modal-body">
       <aside class="video-library">
         <div class="video-list" id="videoList"></div>
@@ -489,7 +490,7 @@
   <div class="grenha-modal-shell">
     <div class="grenha-modal-top">
       <div><p class="kicker">GRENHA · PENTE HOUSE</p><h2 id="grenhaVideoTitle">GRENHA</h2></div>
-      <button class="video-close" id="closeGrenhaVideos" type="button" aria-label="Close Grenha videos">×</button>
+      <button class="video-close" id="closeGrenhaVideos" type="button" aria-label="Close Grenha videos"><svg class="icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#fechar"/></svg></button>
     </div>
     <div class="grenha-modal-tabs" aria-label="Choose a Grenha video">
       <button type="button" data-grenha-switch="0" aria-label="Grenha video 01">01</button>
@@ -594,19 +595,19 @@
 
 <div class="mobile-booking-sticky" aria-label="Book a haircut at Pente House">
   <span><b>PENTE HOUSE</b><small>Mon–Fri 10–20 · Sat 10–18</small></span>
-  <a class="instant-whatsapp-sticky" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer"><svg class="sticky-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.5C10.5 16.5 7.5 13.5 7 9c0-1.5 1-2.7 2.5-3l1 2.5L9 9.5Z" fill="currentColor"/></svg><span>ASK ON WHATSAPP</span></a>
-  <a class="instant-call-sticky" href="tel:+351916605673"><svg class="sticky-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>CALL</span></a>
-  <a href="#precos"><svg class="sticky-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>BOOK A CUT</span></a>
+  <a class="instant-whatsapp-sticky" href="https://wa.me/351916605673?text=Ol%C3%A1!%20Vi%20o%20vosso%20site%20da%20Pente%20House%20e%20queria%20saber%20se%20t%C3%AAm%20alguma%20vaga%20para%20cortar%20o%20cabelo.%20Se%20n%C3%A3o%20houver%20hoje%2C%20qual%20%C3%A9%20a%20pr%C3%B3xima%20dispon%C3%ADvel%3F%20Obrigado." target="_blank" rel="noopener noreferrer"><svg class="icone sticky-icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#whatsapp"/></svg><span>ASK ON WHATSAPP</span></a>
+  <a class="instant-call-sticky" href="tel:+351916605673"><svg class="icone sticky-icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#telefone"/></svg><span>CALL</span></a>
+  <a href="#precos"><svg class="icone sticky-icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#calendario"/></svg><span>BOOK A CUT</span></a>
 </div>
 
 <dialog class="gallery-dialog" id="galleryDialog">
-  <div class="dialog-head"><div><p class="kicker">GALLERY</p><h2 class="title">OUR WORK</h2></div><button class="close" data-close="gallery">×</button></div>
+  <div class="dialog-head"><div><p class="kicker">GALLERY</p><h2 class="title">OUR WORK</h2></div><button class="close" data-close="gallery" aria-label="Close gallery"><svg class="icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#fechar"/></svg></button></div>
   <div class="grid-all" id="allGrid"></div>
 </dialog>
 
 
 <dialog class="video-dialog" id="videoDialog">
-  <button class="close" data-close="video" aria-label="Close video">×</button>
+  <button class="close" data-close="video" aria-label="Close video"><svg class="icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#fechar"/></svg></button>
   <video id="tourFull" controls playsinline preload="none" poster="/images/pentehouse-tour-poster.webp">
     <source data-src="/media/pentehouse-tour.mp4" type="video/mp4">
   </video>
@@ -614,10 +615,10 @@
 
 <dialog class="booking-overlay" id="bookingDialog" aria-labelledby="bookingTitle">
   <div class="booking-dialog">
-    <button class="close" data-close="booking" autofocus type="button" aria-label="Close booking">×</button>
+    <button class="close" data-close="booking" autofocus type="button" aria-label="Close booking"><svg class="icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#fechar"/></svg></button>
     <p class="kicker">BOOK A TIME</p><h2 id="bookingTitle">BOOK YOUR CUT</h2>
     <p>Barber: <b id="selectedBarber">Choose</b><br><a id="selectedPhone" class="selected-phone" href="#" hidden></a></p>
-    <div class="signal"><span aria-hidden="true" style="font-size:26px">▰</span><div><b>PAYMENT AT THE SHOP</b><span>You pay when you come in for your appointment.</span></div></div>
+    <div class="signal"><svg class="icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/images/icones.svg#pagamento"/></svg><div><b>PAYMENT AT THE SHOP</b><span>You pay when you come in for your appointment.</span></div></div>
     <div class="booking-policy-box"><b>Cancellation and rescheduling</b><br>Afternoon bookings: cancel or reschedule up to 6 hours before. Morning bookings: let us know by 20:00 the previous day. Walk-ins depend on availability.</div>
     <label>Barber
       <select id="bookingBarber" required>

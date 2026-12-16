@@ -198,10 +198,10 @@ h1{max-width:780px;margin:0;font:900 clamp(54px,9vw,92px)/.80 "Barlow Condensed"
 .faq-head p{max-width:330px;margin:0;color:#aeb2b7;font-size:9px;line-height:1.55}
 .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 details{border:1px solid rgba(255,255,255,.11);border-radius:9px;background:linear-gradient(145deg,var(--panel2),var(--panel));padding:17px 18px}
-summary{cursor:pointer;list-style:none;font:800 18px/.98 "Barlow Condensed",sans-serif;letter-spacing:.015em}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font:800 18px/.98 "Barlow Condensed",sans-serif;letter-spacing:.015em}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";float:right;color:var(--red);font-size:22px;line-height:.7}
-details[open] summary:after{content:"–"}
+summary:after{content:"";flex:none;width:14px;height:14px;color:var(--red);background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
+details[open] summary:after{background-size:100% 2px,0 0}
 details p{margin:12px 0 1px;color:#c6c9cd;font-size:10px;line-height:1.65}
 details{scroll-margin-top:22px}
 .faq-subhead{grid-column:1/-1;margin:18px 0 2px;padding:18px 2px 7px;border-top:1px solid rgba(255,255,255,.12)}
@@ -223,6 +223,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 }
 </style>
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+<link rel="stylesheet" href="/styles/botoes.css">
 </head>
 <body>
 <header class="topbar shell">
