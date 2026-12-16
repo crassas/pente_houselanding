@@ -28,4 +28,19 @@
   <symbol id="contornos" viewBox="0 0.5 24 24">
     <path d="M4 3h16v4H4zM7 3v1m3-1v1m4-1v1m3-1v1M6 7l2.5 5v7a3 3 0 0 0 3 3h1a3 3 0 0 0 3-3v-7L18 7M12 13v3"/>
   </symbol>
+  <symbol id="corte-classico" viewBox="0 0 24 24">
+    <path d="M3 19 18.5 3.5a1.8 1.8 0 0 1 2.5 0 1.8 1.8 0 0 1 0 2.5L5.5 21.5M7 15l3.6 3.6M9.6 12.4l3.6 3.6M12.2 9.8l3.6 3.6M14.8 7.2l3.6 3.6M17.4 4.6 21 8.2M3 19l2.5 2.5"/>
+  </symbol>
+  <symbol id="alinhamento" viewBox="0 0 24 24">
+    <path d="M4 5h16v4H4zM7 9v2a5 5 0 0 0 10 0V9M12 16v5M6 21h12M9 5V3m3 2V3m3 2V3"/>
+  </symbol>
+  <symbol id="barba-e-alinhamento" viewBox="0 0 24 24">
+    <path d="M2.5 5v6.2c0 4.4 3.1 8 7.6 10 4.6-2 7.6-5.6 7.6-10V10l-2.6 2c-2 0-2.5-2.5-5-2.5S7 12 5 12zm5 10q2.6-2.8 5.2 0M10 17v.4M18 1.7v6.6M14.7 5h6.6"/>
+  </symbol>
+  <symbol id="limpeza-de-pele" viewBox="0 0 24 24">
+    <path d="M2 13h20a10.5 10.5 0 0 1-20 0ZM6.5 10c-3-3.1 2-4.1-.1-7M12 9c-3-3.1 2-4-.1-7M17.5 10c-3-3.1 2-4.1-.1-7"/>
+  </symbol>
+  <symbol id="cabelo-barba-limpeza" viewBox="0 0 24 24">
+    <path d="M9.8 3.5c0 5.6 2.9 8.5 8.4 8.5-5.5 0-8.4 3.2-8.4 8.5 0-5.3-2.8-8.5-8.3-8.5 5.5 0 8.3-2.9 8.3-8.5ZM18.5 2v5.6M15.7 4.8h5.6M19.2 16.8v4.4M17 19h4.4"/>
+  </symbol>
 </svg>

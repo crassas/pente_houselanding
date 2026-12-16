@@ -16,14 +16,19 @@
 
 ## Services and prices
 - Afro haircuts and fade/degradê are available; confirm the price for a specific style with the team. No braids.
-- Cabelo (haircut and finish): 13,50 €
-- Cabelo + Barba (full combo): 16 €
-- Corte de criança (kids' cut): 11 €
-- Barba (beard and finish): 6 €
+- Cabelo: 15 €
+- Cabelo + Barba: 18 €
+- Corte júnior (até 12 anos): 13,50 €
+- Corte clássico (todo à tesoura): 20 €
+- Barba: 8 €
+- Alinhamento: 7 €
+- Barba + Alinhamento: 10 €
+- Limpeza de pele a vapor: 15 €
+- Cabelo + Barba + Limpeza de pele: 25 €
+- Pera e bigode: 3 €
+- Sobrancelhas: 2,50 €
 - Relaxamento capilar: 6 €
 - Contornos: 5 €
-- Pera e bigode (goatee and moustache): 3 €
-- Sobrancelhas (eyebrows): 2,50 €
 
 ## Hours
 - Monday to Friday: 10:00–20:00

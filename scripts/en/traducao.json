@@ -44,8 +44,8 @@
 "PENTEHOUSE BARBERSHOP · MARQUÊS — PORTO"
 ],
 [
-"Corte 13,50 € · Corte e barba 16 €.",
-"Haircut €13.50 · Haircut and beard €16."
+"Corte 15 € · Corte e barba 18 €.",
+"Haircut €15 · Haircut and beard €18."
 ],
 [
 "Fazemos fade, cortes em cabelo afro e cortes de criança.",
@@ -256,8 +256,8 @@
 ">PENTE HOUSE BARBER<"
 ],
 [
-"<p class=\"kicker\">SERVIÇOS</p>",
-"<p class=\"kicker\">SERVICES</p>"
+"<p class=\"kicker\">TABELA DE PREÇOS PARA 2027</p>",
+"<p class=\"kicker\">2027 PRICE LIST</p>"
 ],
 [
 ">ESCOLHE O TEU CORTE<",
@@ -288,56 +288,96 @@
 "aria-label=\"Choose a service at Pente House\""
 ],
 [
-"Cabelo + Barba — 16 €",
-"Haircut + Beard — 16 €"
+"Cabelo + Barba + Limpeza de pele — 25 €",
+"Haircut + Beard + Facial — 25 €"
 ],
 [
-"Cabelo — 13,50 €",
-"Haircut — 13,50 €"
+"Corte júnior (até 12 anos) — 13,50 €",
+"Junior haircut (ages 12 and under) — 13,50 €"
 ],
 [
-"Corte de criança — 11 €",
-"Kids Haircut — 11 €"
+"Limpeza de pele a vapor — 15 €",
+"Steam facial — 15 €"
 ],
 [
-"Barba — 6 €",
-"Beard — 6 €"
-],
-[
-"Pera e bigode — 3 €",
-"Goatee + Moustache — 3 €"
-],
-[
-"Sobrancelhas — 2,50 €",
-"Eyebrows — 2,50 €"
+"Barba + Alinhamento — 10 €",
+"Beard + Line-up — 10 €"
 ],
 [
 "Relaxamento capilar — 6 €",
 "Hair Relaxing — 6 €"
 ],
 [
+"Cabelo + Barba — 18 €",
+"Haircut + Beard — 18 €"
+],
+[
+"Corte clássico — 20 €",
+"Classic haircut — 20 €"
+],
+[
+"Sobrancelhas — 2,50 €",
+"Eyebrows — 2,50 €"
+],
+[
+"Pera e bigode — 3 €",
+"Goatee + Moustache — 3 €"
+],
+[
+"Alinhamento — 7 €",
+"Line-up — 7 €"
+],
+[
 "Contornos — 5 €",
-"Line-up — 5 €"
+"Edge trim — 5 €"
 ],
 [
-"<strong>Cabelo + Barba</strong><small>poupas 3,50 €</small>",
-"<strong>Haircut + Beard</strong><small>save €3.50</small>"
+"Cabelo — 15 €",
+"Haircut — 15 €"
 ],
 [
-"<strong>Cabelo</strong><small>corte e acabamento</small>",
-"<strong>Haircut</strong><small>cut and finish</small>"
+"Barba — 8 €",
+"Beard — 8 €"
 ],
 [
 ">MAIS PEDIDO<",
 ">MOST BOOKED<"
 ],
 [
-"<strong>Corte de criança</strong><small>serviço infantil</small>",
-"<strong>Kids Haircut</strong><small>kids service</small>"
+"<strong>Cabelo</strong><small>corte e acabamento</small>",
+"<strong>Haircut</strong><small>cut and finish</small>"
+],
+[
+"<strong>Cabelo + Barba</strong><small>poupas 5 €</small>",
+"<strong>Haircut + Beard</strong><small>save €5</small>"
+],
+[
+"<strong>Corte júnior (até 12 anos)</strong><small>a partir dos 13, preço normal</small>",
+"<strong>Junior haircut (ages 12 and under)</strong><small>standard price from age 13</small>"
+],
+[
+"<strong>Corte clássico</strong><small>todo à tesoura</small>",
+"<strong>Classic haircut</strong><small>scissors only</small>"
 ],
 [
 "<strong>Barba</strong><small>barba e acabamento</small>",
 "<strong>Beard</strong><small>beard and finish</small>"
+],
+[
+"<strong>Alinhamento</strong><small>definição das linhas</small>",
+"<strong>Line-up</strong><small>line definition</small>"
+],
+[
+"<strong>Barba + Alinhamento</strong><small>barba e definição das linhas</small>",
+"<strong>Beard + Line-up</strong><small>beard trim and line definition</small>"
+],
+[
+"<strong>Limpeza de pele a vapor</strong><small>limpeza facial</small>",
+"<strong>Steam facial</strong><small>facial cleansing</small>"
+],
+[
+"<strong>Cabelo + Barba + Limpeza de pele</strong><small>serviço completo</small>",
+"<strong>Haircut + Beard + Facial</strong><small>full service</small>"
 ],
 [
 "<strong>Pera e bigode</strong><small>definição e acabamento</small>",
@@ -353,7 +393,7 @@
 ],
 [
 "<strong>Contornos</strong><small>linha e acabamento</small>",
-"<strong>Line-up</strong><small>line and finish</small>"
+"<strong>Edge trim</strong><small>line and finish</small>"
 ],
 [
 "aria-label=\"Reservar corte ou perguntar por vagas\"",
