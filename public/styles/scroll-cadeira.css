@@ -326,7 +326,7 @@ html.entrar-a-correr{scroll-behavior:auto!important}
     background:linear-gradient(270deg,rgba(255,255,255,.16),transparent);
   }
   /* Cada tecla recebe a largura do seu conteúdo e uma parte igual
-     do espaço livre. O texto curto de Ligar deixa espaço às outras. */
+     do espaço livre. */
   .mobile-booking-sticky>a{
     flex:1 1 auto;
     min-width:0;
