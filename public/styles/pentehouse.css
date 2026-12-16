@@ -1501,7 +1501,7 @@ html{scroll-padding-top:var(--header-gap)}
 .any-barber-choice .btn.book{flex:0 0 auto;width:auto;min-width:0;min-height:44px;height:44px;padding:0 16px;font-size:13px!important}
 @media (min-width:900px){
   .barber{flex-direction:row;text-align:left;align-items:center;padding:14px;gap:14px}
-  .barber>div{align-items:flex-start}
+  .barber>div{align-items:flex-start;align-self:stretch}
   .barber img.profile-photo,.barber img{width:84px;height:84px;flex:0 0 auto}
 }
 /* Telemóvel: três retângulos iguais, um por baixo do outro —
