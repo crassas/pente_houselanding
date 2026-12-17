@@ -6,7 +6,8 @@ const galleryImages=["/images/gallery-01.webp","/images/gallery-02.webp","/image
 
 const intro=document.getElementById("intro");
 let entered=false;
-const reduceMotion=!window.gsap||window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motionPreference=window.matchMedia("(prefers-reduced-motion: reduce)");
+const reduceMotion=!window.gsap||motionPreference.matches;
 const mobileEntry=window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
 document.documentElement.classList.add("lock");
 /* Antes desfocava-se a página inteira (filter: blur no <main>) durante a
@@ -375,21 +376,52 @@ function startHeroTitleCycle(){
     });
   },2400);
 }
-const heroFeatureItems=[...document.querySelectorAll(".hero-features .feature")];
-if(!reduceMotion){
-  function rotateHighlight(items,className,delay){
+{
+  function rotateHighlight(items,className,delay,index=0){
     if(!items.length)return;
-    let index=0;
     items[index].classList.add(className);
-    if(items.length===1)return;
-    setInterval(()=>{
+    const timer=items.length>1 ? setInterval(()=>{
       items[index].classList.remove(className);
       index=(index+1)%items.length;
       items[index].classList.add(className);
-    },delay);
+    },delay) : null;
+    return ()=>{
+      clearInterval(timer);
+      items[index].classList.remove(className);
+      return index;
+    };
   }
-  rotateHighlight(heroFeatureItems,"arcade-focus",1450);
-  rotateHighlight(document.querySelectorAll(".gallery-card"),"motion-active",2100);
+  if(!reduceMotion){
+    rotateHighlight(document.querySelectorAll(".hero-features .feature"),"arcade-focus",1450);
+    rotateHighlight(document.querySelectorAll(".gallery-card"),"motion-active",2100);
+  }
+
+  // Follow the open category only. A customer's choice takes priority over the light.
+  const prices=document.querySelector(".price-grid");
+  if(prices && "IntersectionObserver" in window){
+    const positions=new WeakMap();
+    let visible=false, stopLight;
+    function syncLight(){
+      stopLight?.();
+      stopLight=null;
+      const group=prices.querySelector(".service-group[open]");
+      if(!visible || document.hidden || motionPreference.matches || !group ||
+         group.querySelector('.price-item[aria-pressed="true"]'))return;
+      const stop=rotateHighlight(group.querySelectorAll(".price-item"),"motion-active",2600,positions.get(group));
+      stopLight=()=>positions.set(group,stop?.());
+    }
+    prices.addEventListener("toggle",syncLight,true);
+    prices.addEventListener("click",event=>{
+      if(event.target.closest(".price-item"))syncLight();
+    });
+    document.getElementById("bookingService")?.addEventListener("change",syncLight);
+    document.addEventListener("visibilitychange",syncLight);
+    motionPreference.addEventListener?.("change",syncLight);
+    new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      syncLight();
+    }).observe(prices);
+  }
 }
 
 let galleryAutoTimer=null, galleryVisible=false;
