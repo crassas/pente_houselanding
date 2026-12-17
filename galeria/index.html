@@ -44,6 +44,16 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
 #grenha .video-layout,#grenha .video-list,#grenha .video-stage{min-width:0}
 #grenhaList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;overflow:visible}
 #grenhaList .video-item{min-width:0;text-align:center}
+
+/* Category controls use the same satin finish as the site buttons. */
+.photo-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:5px;border:1px solid #363b45;border-radius:14px;background:linear-gradient(115deg,#431821,#101318 40%,#142c51);box-shadow:inset 0 1px 3px #000b,0 6px 16px #0005;margin:0 0 15px}
+.photo-filters .photo-filter{min-width:0;min-height:48px;padding:7px 5px;border-radius:9px;font:800 16px/1.05 "Barlow Condensed",Arial,sans-serif;letter-spacing:.025em;white-space:normal}
+.photo-filters .photo-filter[aria-pressed="true"]{--aro:#e46070;--metal:linear-gradient(145deg,#8b172a,#b82339 55%,#681523);box-shadow:inset 0 1px 0 #ffffff35,inset 0 -2px 3px #0005,0 0 9px #dc364e55}
+.photo-status{font-size:12px;color:#c1c5cb;margin:0 0 12px}.photo-category h3{margin:0 0 12px;font:800 24px/1 "Barlow Condensed",sans-serif}.photo-filters:not([hidden])~.photo-category h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.photo-category+.photo-category{margin-top:24px}.photo-category[hidden]+.photo-category{margin-top:0}.photo-filters:not([hidden])~.photo-category{margin-top:0}
+.photo-open{display:block;cursor:zoom-in}.photo-open:focus-visible{outline:2px solid #fff;outline-offset:-4px}.photo-grid figure:focus-within{border-color:#f4f4f2}
+.photo-viewer{padding:10px;margin:auto;width:min(94vw,900px);max-width:94vw;max-height:92dvh;border:1px solid #343943;border-radius:14px;background:#0a0c10;color:#fff;overflow:auto;box-shadow:-8px 0 32px #d6293e25,8px 0 32px #3389ff25}.photo-viewer::backdrop{background:#000d}.photo-viewer-top,.photo-viewer-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}.photo-viewer-top p{font-size:13px;margin:0}.photo-viewer-media{display:grid;place-items:center;margin:8px 0;touch-action:pan-y}.photo-viewer-media img{width:auto;height:auto;max-width:100%;max-height:calc(90dvh - 135px);object-fit:contain;display:block}.photo-viewer .btn{min-height:44px;min-width:48px;border-radius:9px;font-size:15px}.photo-viewer-controls .btn{font-size:24px;min-width:64px}.photo-viewer-controls .btn:disabled{opacity:.42;cursor:default}html:has(.photo-viewer[open]){overflow:hidden}
+@media(max-width:600px){.photo-filters{grid-template-columns:repeat(6,minmax(0,1fr))}.photo-filters .photo-filter{grid-column:span 2;font-size:15px}.photo-filters .photo-filter:nth-last-child(-n+2){grid-column:span 3}.photo-viewer{padding:8px}} 
+@media(prefers-reduced-motion:reduce){.photo-grid img{transition:none}.photo-grid figure:hover img{transform:none}}
 </style>
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 <link rel="stylesheet" href="/styles/botoes.css">
@@ -70,33 +80,69 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
 
 <section class="section" id="fotos">
   <div class="shell">
-    <div class="section-head"><div><p class="kicker">FOTOS</p><h2>24 FOTOGRAFIAS DA CASA</h2></div><p>Cortes, acabamento e trabalho real da Pente House. Explora os cortes e os momentos da casa.</p></div>
-    <div class="photo-grid">
-      <figure><img src="/images/gallery-01.webp" alt="Cabelo encaracolado no topo e duas linhas curvas desenhadas no degradê lateral." decoding="async"></figure>
-      <figure><img src="/images/gallery-02.webp" alt="Caracóis com pontas louras, contorno frontal reto e degradê nas laterais." decoding="async"></figure>
-      <figure><img src="/images/gallery-03.webp" alt="Cabelo escuro penteado para trás, laterais curtas e barba cheia bem delineada." decoding="async"></figure>
-      <figure><img src="/images/gallery-04.webp" alt="Caracóis curtos com degradê lateral e dois riscos finos acima da orelha." decoding="async"></figure>
-      <figure><img src="/images/gallery-05.webp" alt="Cabelo platinado com volume à frente e uma linha fina na lateral." loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-06.webp" alt="Cabelo penteado para trás com degradê na têmpora e barba de contornos definidos." loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-07.webp" alt="Tranças junto ao couro cabeludo, degradê nas têmporas e barba curta." loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-08.webp" alt="Caracóis castanhos com volume à frente e laterais em degradê." loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-09.webp" alt="Corte curto platinado com linha frontal reta e laterais muito curtas." loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-10.webp" alt="Corte de criança com franja curta texturada e degradê acima da orelha." loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-11.webp" alt="Franja curta penteada para a frente, degradê lateral e barba aparada." loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-12.webp" alt="Cabelo rapado curto com degradê nas laterais e barba cheia." loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-13.webp" alt="Cabelo curto com contorno frontal marcado, laterais em degradê e barba comprida." loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-14.webp" alt="Cabelo crespo curto com contorno frontal definido e degradê suave na têmpora." loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-16.webp" alt="Rascal a cortar o cabelo a Uisma Monstro Lima — Pente House" loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-17.webp" alt="Fade com acabamento lateral" loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-18.webp" alt="Corte e barba na Pente House" loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-19.webp" alt="Fachada da Pente House" loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-20.webp" alt="Equipa na barbearia Pente House" loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-21.webp" alt="Corte curto com acabamento" loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-22.webp" alt="Corte e barba com contornos definidos" loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-23.webp" alt="Corte infantil na Pente House" loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-24.webp" alt="Corte e barba antes da transformação" loading="lazy" decoding="async"></figure>
-      <figure><img src="/images/gallery-25.webp" alt="Resultado do corte e barba" loading="lazy" decoding="async"></figure>
+    <div class="section-head"><div><p class="kicker">FOTOS</p><h2>EXPLORA OS CORTES</h2></div></div>
+    <div class="photo-filters" role="group" aria-label="Categorias de fotografias" hidden>
+      <button type="button" class="btn photo-filter" aria-pressed="true" aria-controls="fotos-cabelo" data-category="cabelo">Corte de cabelo</button>
+      <button type="button" class="btn photo-filter" aria-pressed="false" aria-controls="fotos-barba" data-category="barba">Cabelo e barba</button>
+      <button type="button" class="btn photo-filter" aria-pressed="false" aria-controls="fotos-cor" data-category="cor">Cor e descoloração</button>
+      <button type="button" class="btn photo-filter" aria-pressed="false" aria-controls="fotos-infantil" data-category="infantil">Corte infantil</button>
+      <button type="button" class="btn photo-filter" aria-pressed="false" aria-controls="fotos-casa" data-category="casa">A casa</button>
     </div>
+    <p class="photo-status" role="status" aria-live="polite" hidden></p>
+    <section class="photo-category" id="fotos-cabelo" data-category="cabelo" aria-labelledby="titulo-cabelo">
+      <h3 id="titulo-cabelo">Corte de cabelo</h3>
+      <div class="photo-grid">
+        <figure><a class="photo-open" href="/images/gallery-01.webp"><img src="/images/gallery-01.webp" alt="Cabelo encaracolado no topo e duas linhas curvas desenhadas no degradê lateral." decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-04.webp"><img src="/images/gallery-04.webp" alt="Caracóis curtos com degradê lateral e dois riscos finos acima da orelha." decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-08.webp"><img src="/images/gallery-08.webp" alt="Caracóis castanhos com volume à frente e laterais em degradê." loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-14.webp"><img src="/images/gallery-14.webp" alt="Cabelo crespo curto com contorno frontal definido e degradê suave na têmpora." loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-16.webp"><img src="/images/gallery-16.webp" alt="Rascal a cortar o cabelo a Uisma Monstro Lima — Pente House" loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-17.webp"><img src="/images/gallery-17.webp" alt="Fade com acabamento lateral" loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-21.webp"><img src="/images/gallery-21.webp" alt="Corte curto com acabamento" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+    <section class="photo-category" id="fotos-barba" data-category="barba" aria-labelledby="titulo-barba">
+      <h3 id="titulo-barba">Cabelo e barba</h3>
+      <div class="photo-grid">
+        <figure><a class="photo-open" href="/images/gallery-03.webp"><img src="/images/gallery-03.webp" alt="Cabelo escuro penteado para trás, laterais curtas e barba cheia bem delineada." loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-06.webp"><img src="/images/gallery-06.webp" alt="Cabelo penteado para trás com degradê na têmpora e barba de contornos definidos." loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-07.webp"><img src="/images/gallery-07.webp" alt="Tranças junto ao couro cabeludo, degradê nas têmporas e barba curta." loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-11.webp"><img src="/images/gallery-11.webp" alt="Franja curta penteada para a frente, degradê lateral e barba aparada." loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-12.webp"><img src="/images/gallery-12.webp" alt="Cabelo rapado curto com degradê nas laterais e barba cheia." loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-13.webp"><img src="/images/gallery-13.webp" alt="Cabelo curto com contorno frontal marcado, laterais em degradê e barba comprida." loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-18.webp"><img src="/images/gallery-18.webp" alt="Corte e barba na Pente House" loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-22.webp"><img src="/images/gallery-22.webp" alt="Corte e barba com contornos definidos" loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-24.webp"><img src="/images/gallery-24.webp" alt="Corte e barba antes da transformação" loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-25.webp"><img src="/images/gallery-25.webp" alt="Resultado do corte e barba" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+    <section class="photo-category" id="fotos-cor" data-category="cor" aria-labelledby="titulo-cor">
+      <h3 id="titulo-cor">Cor e descoloração</h3>
+      <div class="photo-grid">
+        <figure><a class="photo-open" href="/images/gallery-02.webp"><img src="/images/gallery-02.webp" alt="Caracóis com pontas louras, contorno frontal reto e degradê nas laterais." loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-05.webp"><img src="/images/gallery-05.webp" alt="Cabelo platinado com volume à frente e uma linha fina na lateral." loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-09.webp"><img src="/images/gallery-09.webp" alt="Corte curto platinado com linha frontal reta e laterais muito curtas." loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+    <section class="photo-category" id="fotos-infantil" data-category="infantil" aria-labelledby="titulo-infantil">
+      <h3 id="titulo-infantil">Corte infantil</h3>
+      <div class="photo-grid">
+        <figure><a class="photo-open" href="/images/gallery-10.webp"><img src="/images/gallery-10.webp" alt="Corte de criança com franja curta texturada e degradê acima da orelha." loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-23.webp"><img src="/images/gallery-23.webp" alt="Corte infantil na Pente House" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+    <section class="photo-category" id="fotos-casa" data-category="casa" aria-labelledby="titulo-casa">
+      <h3 id="titulo-casa">A casa</h3>
+      <div class="photo-grid">
+        <figure><a class="photo-open" href="/images/gallery-19.webp"><img src="/images/gallery-19.webp" alt="Fachada da Pente House" loading="lazy" decoding="async"></a></figure>
+        <figure><a class="photo-open" href="/images/gallery-20.webp"><img src="/images/gallery-20.webp" alt="Equipa na barbearia Pente House" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+    <dialog class="photo-viewer" aria-label="Fotografia ampliada">
+      <div class="photo-viewer-top"><p id="photo-counter"></p><button class="btn photo-dismiss" type="button" aria-label="Fechar fotografia">Fechar ×</button></div>
+      <div class="photo-viewer-media"><img alt=""></div>
+      <div class="photo-viewer-controls"><button class="btn photo-prev" type="button" aria-label="Fotografia anterior">←</button><button class="btn photo-next" type="button" aria-label="Fotografia seguinte">→</button></div>
+    </dialog>
   </div>
 </section>
 
@@ -133,6 +179,52 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
 </main>
 <footer class="shell"><span>PENTE HOUSE · RUA DA CONSTITUIÇÃO · LOJA 20 · MARQUÊS · PORTO</span><a href="/todos-os-caminhos-pente-house/">COMO CHEGAR ›</a></footer>
 <script>
+
+// Enhance the static category sections; photos remain accessible without JS.
+const filterGroup=document.querySelector('.photo-filters');
+const filters=[...filterGroup.querySelectorAll('button')];
+const sections=[...document.querySelectorAll('.photo-category')];
+const status=document.querySelector('.photo-status');
+const viewer=document.querySelector('.photo-viewer');
+const viewerImg=viewer.querySelector('img');
+const counter=viewer.querySelector('#photo-counter');
+const prev=viewer.querySelector('.photo-prev'),next=viewer.querySelector('.photo-next');
+let activeCategory=sections[0],activePhotos=[],photoIndex=0,opener=null;
+function chooseCategory(id){
+  activeCategory=sections.find(el=>el.dataset.category===id)||sections[0];
+  sections.forEach(el=>{el.hidden=el!==activeCategory});
+  filters.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.category===activeCategory.dataset.category)));
+  activePhotos=[...activeCategory.querySelectorAll('.photo-open')];
+  status.textContent=activePhotos.length+(activePhotos.length===1?' fotografia':' fotografias');
+}
+filters.forEach(button=>button.addEventListener('click',()=>chooseCategory(button.dataset.category)));
+chooseCategory(sections[0].dataset.category);filterGroup.hidden=false;status.hidden=false;
+function showPhoto(i){
+  photoIndex=Math.max(0,Math.min(activePhotos.length-1,i));
+  const a=activePhotos[photoIndex];viewerImg.src=a.href;viewerImg.alt=a.querySelector('img').alt;
+  counter.textContent=(photoIndex+1)+' / '+activePhotos.length;
+  const focused=document.activeElement;
+  prev.disabled=photoIndex===0;next.disabled=photoIndex===activePhotos.length-1;
+  // Keep keyboard focus inside the modal when navigation reaches an end.
+  if(focused===prev&&prev.disabled)next.focus();
+  if(focused===next&&next.disabled)prev.focus();
+}
+if(typeof viewer.showModal==='function'){
+  sections.forEach(section=>section.addEventListener('click',e=>{
+    const a=e.target.closest('.photo-open');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();opener=a;showPhoto(activePhotos.indexOf(a));viewer.showModal();viewer.querySelector('.photo-dismiss').focus();
+  }));
+  viewer.querySelector('.photo-dismiss').addEventListener('click',()=>viewer.close());
+  prev.addEventListener('click',()=>showPhoto(photoIndex-1));next.addEventListener('click',()=>showPhoto(photoIndex+1));
+  viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(photoIndex+(e.key==='ArrowLeft'?-1:1))}});
+  viewer.addEventListener('click',e=>{if(e.target===viewer){const r=viewer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close()}});
+  let touchStart=null;const media=viewer.querySelector('.photo-viewer-media');
+  media.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touchStart=[e.clientX,e.clientY]});
+  media.addEventListener('pointerup',e=>{if(touchStart){const dx=e.clientX-touchStart[0],dy=e.clientY-touchStart[1];if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)showPhoto(photoIndex+(dx<0?1:-1));touchStart=null}});
+  media.addEventListener('pointercancel',()=>touchStart=null);
+  viewer.addEventListener('close',()=>{viewerImg.removeAttribute('src');opener?.focus();opener=null});
+}
+
 const videos=[
   ["Da_PDJnqJ7p","Fade"],["Da_OkRyq9kg","Corte clássico"],
   ["DOQ9OXLiKMI","Taper"],["DOQ9FCxiOKR","Buzz fade"],["DOQ8-6SCMwX","Caracóis"],
