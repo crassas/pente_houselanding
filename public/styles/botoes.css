@@ -44,7 +44,10 @@
   --tinta:#fff;
   --aro:rgba(140,238,183,.48);
 }
-.hero-copy .btn.proximo-casa{--metal:linear-gradient(112deg,#0d1b32,#233d60 34%,#132744 70%,#0b172a)}
+.hero-copy .btn.proximo-casa{
+  --metal:linear-gradient(145deg,#79baff,#245ba6 28%,#132d5b 63%,#458be8);
+  --aro:rgba(121,179,255,.68);
+}
 :is(.btn:not(.media-page-link),.pill-btn,.instant-contact-link,.mobile-booking-sticky>a,
     .menu,.arrow,.close,.video-close),.hero-copy .btn.proximo-casa,.proximo-seta::before{
   color:var(--tinta);
@@ -56,6 +59,10 @@
   box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 2px rgba(0,0,0,.14),0 2px 5px rgba(0,0,0,.24);
   text-shadow:var(--gravura);
   text-align:center;
+}
+.proximo-seta::before{
+  box-shadow:inset 0 2px 2px #ffffff42,inset 0 -3px 4px #63061999,
+    0 1px 3px 1px #030c20c9,0 0 0 1px #071a37;
 }
 .pill-btn,.actions .btn,.cta .btn,.bottom-cta .btn{
   min-height:44px;

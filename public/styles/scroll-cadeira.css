@@ -43,44 +43,26 @@ html.scroll-cadeira-on .topbar:focus-within{
   html.scroll-cadeira-on .topbar{transition:none}
 }
 
-/* Botão «PRÓXIMO» com presença premium da marca: pílula
-   azul-marinho com relevo, seta centrada em círculo vermelho
-   contido, toque confortável. Só este botão. */
-/* Especificidade acima de .btn/.btn.light e de .hero-copy .btn:
-   sem isto o fundo branco da classe clara vencia e o texto
-   branco desaparecia sobre branco, numa pílula enorme. */
-.hero-copy .btn.proximo-casa{
-  display:inline-flex;
+/* A mão, a seta e o aro partilham o mesmo eixo. */
+.hero-entrada{
+  display:grid;
+  grid-template-columns:minmax(0,max-content) minmax(48px,1fr);
   align-items:center;
-  justify-content:center;
-  width:fit-content;
-  min-width:126px;
-  height:auto;
-  margin:30px 0 3px;
+  max-width:294px;
+  padding-top:24px;
+}
+.hero-copy .btn.proximo-casa{
+  justify-self:center;
+  width:48px;
+  height:48px;
+  min-width:0;
+  padding:0;
+  border-radius:50%;
   overflow:visible;
-  font-weight:800;
-  border:1px solid rgba(244,244,241,.28);
-  border-radius:999px;
-  color:#f4f4f1!important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.28),
-    inset 0 -10px 18px -10px rgba(0,0,0,.85),
-    0 16px 34px rgba(0,0,0,.45);
-  letter-spacing:.14em;
-  text-decoration:none;
-  -webkit-tap-highlight-color:transparent;
-  transition:transform .35s cubic-bezier(.4,0,.2,1),box-shadow .35s cubic-bezier(.4,0,.2,1),border-color .35s cubic-bezier(.4,0,.2,1);
-  min-height:44px;
-  padding:5px 6px 5px 15px;
-  gap:8px;
-  font-size:12px!important;
-  animation:none!important;
   transform:none;
 }
-.hero-copy .btn.proximo-casa:lang(en){min-width:106px}
-.proximo-casa .proximo-texto{flex:1;color:#f4f4f1;line-height:1;transform:translateY(.5px)}
 .proximo-gesto{
-  position:absolute;bottom:calc(100% + 4px);right:12px;
+  position:absolute;bottom:calc(100% + 5px);right:calc(50% - 9px);
   display:flex;align-items:center;gap:5px;
   font:600 11px/1.2 Inter,Arial,sans-serif;letter-spacing:.01em;
   white-space:nowrap;color:#f5e6da;text-shadow:0 1px 4px #000;
@@ -88,8 +70,6 @@ html.scroll-cadeira-on .topbar:focus-within{
 .proximo-gesto svg{opacity:.74;color:#ffbd8b;transform:rotate(180deg)}
 .proximo-gesto .gesto-rato{display:none}
 @media (hover:hover) and (pointer:fine){
-  .hero-copy .btn.proximo-casa{min-width:134px}
-  .hero-copy .btn.proximo-casa:lang(en){min-width:114px}
   .proximo-gesto .gesto-rato{display:inline}
   .proximo-gesto .gesto-toque{display:none}
 }
@@ -100,8 +80,8 @@ html.scroll-cadeira-on .topbar:focus-within{
   justify-content:center;
   border-radius:50%;
   color:#fff;
-  width:30px;
-  height:30px;
+  width:40px;
+  height:40px;
   position:relative;
   isolation:isolate;
 }
@@ -139,7 +119,6 @@ html.scroll-cadeira-on .topbar:focus-within{
     box-shadow:inset 0 3px 6px rgba(90,0,14,.8),inset 0 -1px 0 rgba(255,185,190,.4),0 1px 2px rgba(90,0,14,.4);
   }
 }
-.proximo-casa:hover{border-color:rgba(244,244,241,.5)}
 .proximo-casa:focus-visible{outline:2px solid #f4f4f1;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.proximo-casa{transition:none}}
 html.entrar-a-correr{scroll-behavior:auto!important}
