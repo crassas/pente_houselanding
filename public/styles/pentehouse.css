@@ -829,7 +829,7 @@ video{max-width:100%}
 .booking-dialog:focus-within select{animation-play-state:paused}
 #bookingSubmit{position:relative;overflow:hidden}
 #bookingSubmit span{display:inline-block;animation:arrowNudge 1.15s ease-in-out infinite}
-.btn:where(:not(.proximo-casa)) span{display:inline-block;animation:arrowNudge 1.55s ease-in-out infinite}
+.btn span{display:inline-block;animation:arrowNudge 1.55s ease-in-out infinite}
 .tour-play{animation:playIdle 2.2s ease-in-out infinite}
 .feature-icon{animation:iconIdle 3.8s ease-in-out infinite}
 .feature:nth-child(2) .feature-icon{animation-delay:.45s}

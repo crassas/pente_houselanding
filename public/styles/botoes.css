@@ -34,7 +34,7 @@
   --aro:rgba(239,243,250,.72);
   --gravura:0 1px 0 rgba(255,255,255,.55);
 }
-.btn.red,.pill-btn.red,.instant-contact-link,.mobile-booking-sticky>a:last-child,.proximo-seta::before{
+.btn.red,.pill-btn.red,.instant-contact-link,.mobile-booking-sticky>a:last-child{
   --metal:var(--aco-vermelho);
   --tinta:#fff;
   --aro:rgba(255,159,168,.48);
@@ -44,12 +44,8 @@
   --tinta:#fff;
   --aro:rgba(140,238,183,.48);
 }
-.hero-copy .btn.proximo-casa{
-  --metal:linear-gradient(145deg,#79baff,#245ba6 28%,#132d5b 63%,#458be8);
-  --aro:rgba(121,179,255,.68);
-}
 :is(.btn:not(.media-page-link),.pill-btn,.instant-contact-link,.mobile-booking-sticky>a,
-    .menu,.arrow,.close,.video-close),.hero-copy .btn.proximo-casa,.proximo-seta::before{
+    .menu,.arrow,.close,.video-close){
   color:var(--tinta);
   border:1px solid var(--aro);
   background:
@@ -59,10 +55,6 @@
   box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 2px rgba(0,0,0,.14),0 2px 5px rgba(0,0,0,.24);
   text-shadow:var(--gravura);
   text-align:center;
-}
-.proximo-seta::before{
-  box-shadow:inset 0 2px 2px #ffffff42,inset 0 -3px 4px #63061999,
-    0 1px 3px 1px #030c20c9,0 0 0 1px #071a37;
 }
 .pill-btn,.actions .btn,.cta .btn,.bottom-cta .btn{
   min-height:44px;
@@ -74,15 +66,15 @@
 }
 .pill-btn:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (hover:hover){
-  .btn:not(.media-page-link):hover,.pill-btn:hover,.instant-contact-link:hover{filter:brightness(1.05)}
+  .btn:where(:not(.media-page-link)):hover,.pill-btn:hover,.instant-contact-link:hover{filter:brightness(1.05)}
 }
 @media (prefers-reduced-motion:no-preference){
-  .btn:not(.proximo-casa):active,.pill-btn:active,.instant-contact-link:active,.mobile-booking-sticky>a:active{
+  .btn:active,.pill-btn:active,.instant-contact-link:active,.mobile-booking-sticky>a:active{
     transform:translateY(1px);
   }
 }
-.btn:not(.proximo-casa):active,.pill-btn:active,.instant-contact-link:active,.mobile-booking-sticky>a:active,
-.proximo-casa:active .proximo-seta::before,.menu:active,.arrow:active,.close:active,.video-close:active{
+.btn:active,.pill-btn:active,.instant-contact-link:active,.mobile-booking-sticky>a:active,
+.menu:active,.arrow:active,.close:active,.video-close:active{
   transition-duration:.08s;
   box-shadow:inset 0 2px 4px rgba(0,0,0,.34),inset 0 1px 1px rgba(0,0,0,.16);
   filter:brightness(.95);

@@ -34,10 +34,8 @@
   var mqTelemovel = window.matchMedia("(max-width: 899px)");
   var reduzido = mqReduzido.matches;
 
-  /* A ordem de leitura, o foco e o destino de «Próximo» acompanham
-     a mudança da grelha da equipa para uma coluna. */
+  /* A ordem de leitura acompanha a grelha da equipa. */
   var mqUmaColuna = window.matchMedia("(max-width: 760px)");
-  var entrar = document.querySelector("[data-entrar-casa]");
   var equipa = document.getElementById("sobre");
   var precos = document.getElementById("precos");
   var tituloMarcacao = document.querySelector(".booking-head .title");
@@ -52,7 +50,6 @@
       else anterior.after(equipa);
     }
     depois = seccao.nextElementSibling;
-    if (entrar && depois) entrar.setAttribute("href", "#" + depois.id);
   }
   ordenarEquipa();
 
@@ -153,18 +150,11 @@
     var pasta = tele ? "/videos/frames-mobile/frame-" : "/videos/frames-desktop/frame-";
     var total = 48;
     if (seq.reduzido === reduzido && seq.total === total && seq.urls[0] && seq.urls[0].indexOf(pasta) === 0) return;
-    seq = { reduzido: reduzido, total: total, urls: [], imgs: new Array(total).fill(null), falhas: [], posicao: 0 };
+    seq = { reduzido: reduzido, total: total, urls: [], imgs: new Array(total).fill(null), posicao: 0 };
     desenhado = "";
     for (var n = 1; n <= total; n++) seq.urls.push(pasta + (n < 10 ? "0" : "") + n + ".webp");
     var lote = seq;
     lote.iniciar = iniciar;
-    /* O botão tem um ritmo próprio. Prepara mais imagens em paralelo
-       só após esse pedido, mantendo a carga habitual do gesto manual. */
-    lote.antecipar = function () {
-      if (reduzido || lote.antecipada || (navigator.connection && navigator.connection.saveData)) return;
-      lote.antecipada = true;
-      for (var n = 0; n < 4; n++) carregar();
-    };
     function iniciar() {
       if (lote.iniciada) return;
       lote.iniciada = true;
@@ -183,19 +173,19 @@
         (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () {
           if (lote !== seq) return;
           lote.imgs[idx] = img;
-          if (!aEntrar || idx <= lote.posicao + 2) prontoParaTela(idx);
+          prontoParaTela(idx);
           carregar();
           acordar();
         });
       };
-      img.onerror = function () { lote.falhas[idx] = true; carregar(); };
+      img.onerror = carregar;
       img.src = lote.urls[idx];
     }
     if (cargaPedida) iniciar();
   }
 
   /* A capa serve o primeiro ecrã. Carrega a sequência ao aproximar-se
-     da cadeira ou ao carregar em «Próximo», sem um temporizador. */
+     da cadeira, sem um temporizador. */
   var cargaPedida = false;
   function pedirCarga() {
     if (cargaPedida) return;
@@ -268,14 +258,6 @@
     var total = seq.total;
     if (!total || !tela.width) return;
     var pos = p * (total - 1);
-    /* Numa ligação lenta o último fotograma pode chegar antes dos
-       intermédios. Só no percurso automático, limita a recuperação
-       ao que se pode mostrar sem saltar a sequência. */
-    if (aEntrar) {
-      var limite = seq.posicao + 1.25;
-      while (seq.falhas[Math.floor(limite)]) limite++;
-      pos = Math.min(pos, limite);
-    }
     var i = Math.min(total - 2, Math.floor(pos));
     var frac = Math.min(1, Math.max(0, pos - i));
     if (pos >= total - 1) { i = total - 1; frac = 0; }
@@ -289,9 +271,6 @@
     var chave = b + ":" + mistura.toFixed(3) + ":" + tela.width;
     if (chave === desenhado) return;
     desenhado = chave;
-    /* Durante a entrada, distribuir o redimensionamento pelo percurso
-       em vez de disputar os primeiros instantes com os 48 fotogramas. */
-    if (aEntrar && b + 2 < total) prontoParaTela(b + 2);
     ctx.clearRect(0, 0, tela.width, tela.height);
     pintar(b, 1);
     if (mistura > 0.004) pintar(j, mistura);
@@ -447,7 +426,6 @@
   if ("ResizeObserver" in window) new ResizeObserver(remedir).observe(document.body);
   var aoMudarEcra = function () { prepararFotogramas(); remedir(); };
   if (mqUmaColuna.addEventListener) mqUmaColuna.addEventListener("change", function () {
-    pararEntrada();
     ordenarEquipa();
     remedir();
   });
@@ -506,79 +484,4 @@
       new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; andar(); }, { threshold: 0.3 }).observe(palco);
     } else { visivel = true; andar(); }
   })();
-
-  /* «PRÓXIMO»: percorre a animação até à secção seguinte.
-     Para ao primeiro toque, scroll, roda ou tecla. */
-  var aEntrar = false;
-  var entrarRaf = 0;
-
-  function destinoEntrada() {
-    if (!depois) return m.cadTopo + m.cadPercurso;
-    return depois.getBoundingClientRect().top + window.scrollY - 76;
-  }
-
-  /* A seta começa já com algum impulso. Descontar a distância inicial
-     evita um salto no toque e conserva a travagem na chegada. */
-  var rampa = 0.15;
-  var impulso = rampa * 0.3;
-  var partida = percursoEntrada(impulso);
-  function percursoEntrada(t) {
-    var x = Math.min(t, 1 - t);
-    var u = x / rampa;
-    var d = x < rampa ? rampa * u * u * u * (1 - u / 2) : x - rampa / 2;
-    d /= 1 - rampa;
-    return t < 0.5 ? d : 1 - d;
-  }
-
-  function pararEntrada() {
-    if (!aEntrar) return;
-    aEntrar = false;
-    cancelAnimationFrame(entrarRaf);
-    raiz.classList.remove("entrar-a-correr");
-    ["wheel", "touchstart", "touchmove", "pointerdown", "keydown"].forEach(function (ev) {
-      window.removeEventListener(ev, pararEntrada);
-    });
-  }
-
-  if (entrar && temCadeira) {
-    entrar.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      if (aEntrar) return;
-      pedirCarga();
-      var destino = destinoEntrada();
-      if (reduzido) {
-        window.scrollTo(0, destino);
-        if (depois) depois.focus({ preventScroll: true });
-        return;
-      }
-      var inicio = window.scrollY;
-      var distancia = destino - inicio;
-      if (Math.abs(distancia) < 4) return;
-      seq.antecipar();
-      var duracao = Math.max(1100, Math.min(5700, 5300 * Math.abs(distancia) / Math.max(1, seccao.offsetHeight)));
-      var anterior = performance.now(), decorrido = 0;
-      aEntrar = true;
-      raiz.classList.add("entrar-a-correr");
-      ["wheel", "touchstart", "touchmove", "pointerdown"].forEach(function (ev) {
-        window.addEventListener(ev, pararEntrada, { passive: true });
-      });
-      window.addEventListener("keydown", pararEntrada);
-      function passoEntrada(agora) {
-        if (!aEntrar) return;
-        /* Não compensar uma pausa do navegador com um salto de posição. */
-        decorrido += Math.max(0, Math.min(50, agora - anterior));
-        anterior = agora;
-        var t = Math.min(1, impulso + decorrido / duracao);
-        var progresso = (percursoEntrada(t) - partida) / (1 - partida);
-        window.scrollTo({ top: inicio + distancia * progresso, behavior: "instant" });
-        if (t < 1) {
-          entrarRaf = requestAnimationFrame(passoEntrada);
-        } else {
-          pararEntrada();
-          if (depois) depois.focus({ preventScroll: true });
-        }
-      }
-      entrarRaf = requestAnimationFrame(passoEntrada);
-    });
-  }
 })();

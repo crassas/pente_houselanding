@@ -36,12 +36,8 @@
 "alt=\"Interior of Pente House barbershop\""
 ],
 [
-">Tap ou faz scroll<",
-">Tap or scroll<"
-],
-[
-">Clica ou faz scroll<",
-">Click or scroll<"
+">Faz scroll<",
+">Scroll down<"
 ],
 [
 "PENTEHOUSE BARBEARIA · MARQUÊS — PORTO",
@@ -58,10 +54,6 @@
 [
 "aria-label=\"Pente House no Marquês, Porto\"",
 "aria-label=\"Pente House in Marquês, Porto\""
-],
-[
-"aria-label=\"Avançar para a equipa\"",
-"aria-label=\"Meet the team\""
 ],
 [
 "aria-label=\"Horário e avaliações da Pente House\"",

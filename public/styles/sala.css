@@ -292,7 +292,7 @@ html.scroll-cadeira-on .final{
 .btn{min-height:46px}
 .instant-contact-link{position:relative;border-radius:999px}
 @media (hover:hover){
-  .btn:where(:not(.proximo-casa)):hover,.instant-contact-link:hover{transform:translateY(-1px)}
+  .btn:hover,.instant-contact-link:hover{transform:translateY(-1px)}
 }
 
 /* Computador: barra de cima sem desfoque ao vivo (pesava no scroll) */
@@ -489,10 +489,6 @@ html.scroll-cadeira-on .final{
   color:#e6e8ec;
   text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.14);
 }
-.proximo-casa .proximo-seta{
-  color:#fff1f3;
-  text-shadow:0 -1px 0 rgba(105,0,18,.7),0 1px 0 rgba(255,196,204,.5);
-}
 /* Nos serviços, a luz entra pela aresta inferior das letras. */
 .price-item .price-copy{
   text-shadow:0 -1px 0 rgba(0,0,0,.8),0 .5px 0 rgba(255,255,255,.09);
@@ -528,12 +524,8 @@ html.scroll-cadeira-on .final{
 /* =====================================================================
    Pressão curta e regresso suave. A barra mantém a sua altura.
    ===================================================================== */
-.btn,.instant-contact-link,.mobile-booking-sticky>a,.proximo-seta::before{
+.btn,.instant-contact-link,.mobile-booking-sticky>a{
   transition:transform .22s cubic-bezier(.23,1,.32,1),box-shadow .22s ease,filter .22s ease;
-}
-@media (prefers-reduced-motion:no-preference){
-  /* A pressão real prevalece sobre a breve demonstração inicial. */
-  .proximo-casa:active .proximo-seta::before{transform:scale(.92)!important}
 }
 
 /* Cartões e miniaturas também se mexem ao toque: afundam um nadinha. */
