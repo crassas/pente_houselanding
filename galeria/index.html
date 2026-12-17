@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#06080a">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <title>Galeria Pente House — Cortes Reais no Marquês, Porto</title>
-<meta name="description" content="24 fotografias e 20 vídeos reais de cortes, fades e barba na Pente House, Rua da Constituição 656, Marquês, Porto. Marque pelo WhatsApp 916 605 673.">
+<meta name="description" content="24 fotografias e 22 vídeos reais de cortes, fades e barba na Pente House, Rua da Constituição 656, Marquês, Porto. Marque pelo WhatsApp 916 605 673.">
 <link rel="canonical" href="https://pentehouse.pt/galeria/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pentehouse">
 <meta property="og:url" content="https://pentehouse.pt/galeria/">
 <meta property="og:title" content="Galeria · Pentehouse Barbearia Porto">
-<meta property="og:description" content="24 fotografias e 20 vídeos reais da Pentehouse no Marquês, Porto.">
+<meta property="og:description" content="24 fotografias e 22 vídeos reais da Pentehouse no Marquês, Porto.">
 <meta property="og:image" content="https://pentehouse.pt/images/gallery-01.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +44,17 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
 #grenha .video-layout,#grenha .video-list,#grenha .video-stage{min-width:0}
 #grenhaList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;overflow:visible}
 #grenhaList .video-item{min-width:0;text-align:center}
+.barber-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px}
+.barber-head .section-head{margin-bottom:0}
+.ver-mais{min-height:42px;border:1px solid rgba(255,255,255,.62);border-radius:999px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;letter-spacing:.10em;background:transparent;cursor:pointer}
+.ver-mais:hover{background:#f4f4f2;color:#111315}
+.barber-panel{margin-top:16px;animation:barberIn .45s ease both}
+@keyframes barberIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.barber-panel .video-layout{grid-template-columns:1fr}
+.barber-panel .video-list{display:flex;flex-wrap:wrap;max-height:none;overflow:visible;padding:0}
+.barber-panel .video-item{flex:1 1 120px;text-align:center}
+.barber-panel .video-stage{position:relative;top:auto}
+@media(max-width:820px){.barber-panel .video-list{flex-wrap:nowrap;overflow-x:auto}.barber-panel .video-item{flex:0 0 130px}}
 </style>
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 </head>
@@ -62,7 +73,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
   <div class="shell">
     <p class="kicker">TRABALHOS REAIS · PENTE HOUSE</p>
     <h1>O NOSSO TRABALHO</h1>
-    <p class="lead">A página principal mostra apenas uma amostra. Descobre <strong>24 fotografias</strong> e <strong>20 vídeos reais</strong> de cortes, barbas e momentos na Pente House.</p>
+    <p class="lead">A página principal mostra apenas uma amostra. Descobre <strong>24 fotografias</strong> e <strong>22 vídeos reais</strong> de cortes, barbas e momentos na Pente House.</p>
     <div class="actions"><a class="btn light" href="/#precos">MARCAR HORÁRIO ›</a><a class="btn" href="/">VOLTAR À PÁGINA PRINCIPAL</a></div>
   </div>
 </section>
@@ -101,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
 
 <section class="section" id="videos">
   <div class="shell">
-    <div class="section-head"><div><p class="kicker">AQUI POMOS TUDO NA LINHA</p><h2>PENTE HOUSE</h2></div><p>16 vídeos reais da Pente House, numa sequência aleatória. Podes escolher qualquer vídeo na lista, pausar ou ativar o som no leitor.</p></div>
+    <div class="section-head"><div><p class="kicker">AQUI POMOS TUDO NA LINHA</p><h2>PENTE HOUSE</h2></div><p>12 vídeos reais da Pente House, numa sequência aleatória. Podes escolher qualquer vídeo na lista, pausar ou ativar o som no leitor.</p></div>
     <div class="video-layout">
       <div class="video-list" id="videoList" aria-label="Vídeos Pente House"></div>
       <div class="video-stage" id="videoStage"><div class="video-empty">ESCOLHE UM VÍDEO<br>PARA VER O TRABALHO</div></div>
@@ -109,12 +120,32 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
   </div>
 </section>
 
+<section class="section" id="rascal">
+  <div class="shell">
+    <div class="barber-head">
+      <div class="section-head"><div><p class="kicker">06 TRABALHOS</p><h2>RASCAL</h2></div><p>CEO · Barbeiro Pente House. Cortes clássicos e seletos, trabalho real da casa.</p></div>
+      <button type="button" class="ver-mais" id="rascalToggle" aria-expanded="false" aria-controls="rascalPanel">VER MAIS ›</button>
+    </div>
+    <div class="barber-panel" id="rascalPanel" hidden>
+      <div class="video-layout">
+        <div class="video-list" id="rascalList" aria-label="Vídeos do Rascal"></div>
+        <div class="video-stage" id="rascalStage"><div class="video-empty">ESCOLHE UM VÍDEO</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="grenha">
   <div class="shell">
-    <div class="section-head"><div><p class="kicker">04 TRABALHOS</p><h2>GRENHA</h2></div></div>
-    <div class="video-layout">
-      <div class="video-list" id="grenhaList" aria-label="Grenha"></div>
-      <div class="video-stage" id="grenhaStage"><div class="video-empty">ESCOLHE UM VÍDEO</div></div>
+    <div class="barber-head">
+      <div class="section-head"><div><p class="kicker">04 TRABALHOS</p><h2>GRENHA</h2></div></div>
+      <button type="button" class="ver-mais" id="grenhaToggle" aria-expanded="false" aria-controls="grenhaPanel">VER MAIS ›</button>
+    </div>
+    <div class="barber-panel" id="grenhaPanel" hidden>
+      <div class="video-layout">
+        <div class="video-list" id="grenhaList" aria-label="Vídeos do Grenha"></div>
+        <div class="video-stage" id="grenhaStage"><div class="video-empty">ESCOLHE UM VÍDEO</div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -133,9 +164,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
 <footer class="shell"><span>PENTE HOUSE · RUA DA CONSTITUIÇÃO · LOJA 20 · MARQUÊS · PORTO</span><a href="/todos-os-caminhos-pente-house/">COMO CHEGAR ›</a></footer>
 <script>
 const videos=[
-  ["Da_PDJnqJ7p","Fade"],["Da_OkRyq9kg","Corte clássico"],
-  ["DOQ9OXLiKMI","Taper"],["DOQ9FCxiOKR","Buzz fade"],["DOQ8-6SCMwX","Caracóis"],
-  ["DC_hZmyIBgN","Transformação"],["CpaSldAD3gy","Corte em processo"],["CmgYhhSDf8e","Caracóis + acabamento"],["CaqKp2voJmB","Textura + fade"],
+  ["DOQ9FCxiOKR","Buzz fade"],["DOQ8-6SCMwX","Caracóis"],
+  ["DC_hZmyIBgN","Transformação"],["CpaSldAD3gy","Corte em processo"],["CmgYhhSDf8e","Caracóis + acabamento"],
   ["CYeKZgDMO_m","Transformação"],["CViDkCvoowF","Fade"],["CTPyHeNokiS","Barba + corte"],["CS0EoMPIq-i","Transformação"],["CSKPYzJILXw","Fade + textura"],["Cvr77PLo5kW_01","Corte e barba · antes"],["Cvr77PLo5kW_02","Corte e barba · resultado"]
 ];
 const list=document.getElementById("videoList"),stage=document.getElementById("videoStage");
@@ -155,7 +185,7 @@ function playVideo(index,{muted=false,automatic=false}={}){
   currentVideoIndex=index;
   videoQueue=videoQueue.filter(i=>i!==index);
   const [code,label]=videos[index];
-  document.querySelector("#grenhaStage video")?.pause();
+  document.querySelector("#grenhaStage video")?.pause();document.querySelector("#rascalStage video")?.pause();
   stage.querySelector("video")?.pause();
   [...list.children].forEach((el,i)=>{
     el.classList.toggle("active",i===index);
@@ -190,7 +220,7 @@ videos.forEach(([code,label],index)=>{
 });
 // Start silently once the player enters view; native pause and sound controls stay available.
 const videoObserver=new IntersectionObserver(entries=>{
-  if(entries.some(entry=>entry.isIntersecting)&&currentVideoIndex===-1){
+  if(entries.some(entry=>entry.isIntersecting)&&currentVideoIndex===-1&&document.getElementById("rascalPanel").hidden&&document.getElementById("grenhaPanel").hidden){
     playVideo(nextRandomVideo(),{muted:true,automatic:true});
     videoObserver.disconnect();
   }
@@ -202,7 +232,7 @@ const grenhaList=document.getElementById("grenhaList"),grenhaStage=document.getE
 let grenhaQueue=[],grenhaStarted=false;
 function playGrenha(index,{muted=false,automatic=false}={}){
   grenhaStarted=true;grenhaQueue=grenhaQueue.filter(i=>i!==index);
-  stage.querySelector("video")?.pause();grenhaStage.querySelector("video")?.pause();
+  stage.querySelector("video")?.pause();grenhaStage.querySelector("video")?.pause();document.querySelector("#rascalStage video")?.pause();
   const [code,label]=grenhaClips[index];
   [...grenhaList.children].forEach((button,i)=>{button.classList.toggle("active",i===index);button.setAttribute("aria-pressed",String(i===index))});
   const player=document.createElement("video");
@@ -230,12 +260,63 @@ grenhaClips.forEach(([,label],index)=>{
   button.setAttribute("aria-label","Vídeo "+String(index+1).padStart(2,"0")+" do Grenha");
   button.addEventListener("click",()=>playGrenha(index));grenhaList.appendChild(button);
 });
-const grenhaObserver=new IntersectionObserver(entries=>{
-  if(entries.some(entry=>entry.isIntersecting)&&!grenhaStarted){
-    playGrenha(Math.floor(Math.random()*grenhaClips.length),{muted:true,automatic:true});grenhaObserver.disconnect();
-  }
-},{threshold:.25});
-grenhaObserver.observe(grenhaStage);
+// «Ver mais» por barbeiro: fechado sem quadrados; ao abrir, os vídeos tocam ali mesmo, suaves.
+function barberToggle(buttonId,panelId,stageEl,onOpen){
+  const button=document.getElementById(buttonId),panel=document.getElementById(panelId);
+  button.addEventListener("click",()=>{
+    const open=panel.hidden;
+    panel.hidden=!open;
+    button.setAttribute("aria-expanded",String(open));
+    button.textContent=open?"VER MENOS ‹":"VER MAIS ›";
+    if(open){onOpen();}
+    else{stageEl.querySelector("video")?.pause();}
+  });
+}
+barberToggle("grenhaToggle","grenhaPanel",grenhaStage,()=>{
+  if(!grenhaStarted)playGrenha(0,{muted:true,automatic:true});
+  else grenhaStage.querySelector("video")?.play().catch(()=>{});
+});
+
+const rascalClips=[
+  ["DeOmPnZqLbL","Corte clássico"],["DdrkGS0xEf5","Trabalho da casa"],
+  ["Da_OkRyq9kg","Corte clássico"],["Da_PDJnqJ7p","Fade"],
+  ["DOQ9OXLiKMI","Taper"],["CaqKp2voJmB","Textura + fade"]
+];
+const rascalList=document.getElementById("rascalList"),rascalStage=document.getElementById("rascalStage");
+let rascalQueue=[],rascalStarted=false;
+function playRascal(index,{muted=false,automatic=false}={}){
+  rascalStarted=true;rascalQueue=rascalQueue.filter(i=>i!==index);
+  stage.querySelector("video")?.pause();grenhaStage.querySelector("video")?.pause();rascalStage.querySelector("video")?.pause();
+  const [code,label]=rascalClips[index];
+  [...rascalList.children].forEach((button,i)=>{button.classList.toggle("active",i===index);button.setAttribute("aria-pressed",String(i===index))});
+  const player=document.createElement("video");
+  player.controls=true;player.playsInline=true;player.muted=muted;player.preload="metadata";
+  player.src="/media/rascal/"+code+".mp4";player.poster="/media/rascal/"+code+".jpg";
+  player.setAttribute("aria-label",label+" — Rascal");
+  player.addEventListener("error",()=>{
+    if(!player.isConnected)return;
+    const message=document.createElement("p");message.className="video-empty";
+    message.textContent="Não foi possível carregar o vídeo. Seleciona-o novamente para tentar outra vez.";
+    rascalStage.replaceChildren(message);
+  },{once:true});
+  player.addEventListener("ended",()=>{
+    if(!player.isConnected)return;
+    if(!rascalQueue.length)rascalQueue=rascalClips.map((_,i)=>i).filter(i=>i!==index);
+    const next=rascalQueue.splice(Math.floor(Math.random()*rascalQueue.length),1)[0];
+    playRascal(next,{muted:player.muted,automatic:true});
+  },{once:true});
+  rascalStage.replaceChildren(player);player.play().catch(()=>{});
+}
+rascalClips.forEach(([,label],index)=>{
+  const button=document.createElement("button");button.type="button";button.className="video-item";button.setAttribute("aria-pressed","false");
+  button.innerHTML="<b>"+String(index+1).padStart(2,"0")+"</b><span>"+label.toUpperCase()+"</span>";
+  button.setAttribute("aria-label","Vídeo "+String(index+1).padStart(2,"0")+" do Rascal — "+label);
+  button.addEventListener("click",()=>playRascal(index));rascalList.appendChild(button);
+});
+barberToggle("rascalToggle","rascalPanel",rascalStage,()=>{
+  if(!rascalStarted)playRascal(0,{muted:true,automatic:true});
+  else rascalStage.querySelector("video")?.play().catch(()=>{});
+});
 </script>
 </body>
 </html>
