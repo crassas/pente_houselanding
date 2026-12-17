@@ -3,6 +3,7 @@
 // só o texto é traduzido (scripts/en/traducao.json). Ficam em inglês à parte:
 //   - scripts/en/cabeca.html     → <head> com título, descrição, SEO e dados estruturados
 //   - scripts/en/perguntas.html  → as perguntas frequentes completas em inglês
+//   - scripts/en/avaliacoes.html → excertos de avaliações originalmente em inglês
 // Corre sozinho no build. Se aparecer texto português por traduzir, avisa.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -14,6 +15,7 @@ const ler = (f) => readFileSync(join(raiz, f), "utf8");
 const pt = ler("index.html");
 const cabecaEn = ler("scripts/en/cabeca.html");
 const perguntasEn = ler("scripts/en/perguntas.html");
+const avaliacoesEn = ler("scripts/en/avaliacoes.html").trim();
 const pares = JSON.parse(ler("scripts/en/traducao.json"));
 
 // 1) <head>: SEO inglês + as mesmas folhas de estilo e o mesmo arranque da PT
@@ -32,6 +34,12 @@ for (const [de, para] of pares) {
 }
 // perguntas frequentes completas em inglês no lugar das da PT
 corpo = corpo.replace(/<section class="local-faq"[\s\S]*?<\/section>/, perguntasEn);
+// Avaliações reais por idioma, mantendo a estrutura e animações partilhadas.
+const palcoAvaliacoes = /<div class="avaliacoes-palco" aria-live="off">[\s\S]*?<\/div>(?=\s*<div class="avaliacoes-links">)/g;
+if ([...corpo.matchAll(palcoAvaliacoes)].length !== 1) {
+  throw new Error("Não foi possível identificar o palco de avaliações da página inglesa.");
+}
+corpo = corpo.replace(palcoAvaliacoes, () => avaliacoesEn);
 // scripts: o mesmo script lê a língua; e lembra a escolha de língua
 corpo = corpo.replace(
   '<script src="/scripts/pentehouse.js" defer></script>',
