@@ -256,7 +256,11 @@
   <div class="scroll-cadeira-palco">
     <div class="scroll-cadeira-palco-dentro">
     <div class="scroll-cadeira-fundo" aria-hidden="true"></div>
-    <img class="scroll-cadeira-frame" src="/videos/poster-cadeira.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <picture aria-hidden="true">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/videos/poster-cadeira.webp">
+      <source media="(max-width: 899px)" srcset="/videos/frames-mobile/frame-01.webp">
+      <img class="scroll-cadeira-frame" src="/videos/frames-desktop/frame-01.webp" alt="" loading="lazy" decoding="async">
+    </picture>
     <canvas class="scroll-cadeira-frame scroll-cadeira-tela" aria-hidden="true"></canvas>
     <div class="scroll-cadeira-veu" aria-hidden="true"></div>
     <p class="scroll-cadeira-letras" aria-hidden="true"><span>Bem-vindo</span></p>

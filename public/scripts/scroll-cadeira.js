@@ -113,11 +113,18 @@
     var pasta = tele ? "/videos/frames-mobile/frame-" : "/videos/frames-desktop/frame-";
     var total = 48;
     if (seq.reduzido === reduzido && seq.total === total && seq.urls[0] && seq.urls[0].indexOf(pasta) === 0) return;
-    seq = { reduzido: reduzido, total: total, urls: [], imgs: new Array(total).fill(null) };
+    seq = { reduzido: reduzido, total: total, urls: [], imgs: new Array(total).fill(null), falhas: [], posicao: 0 };
     desenhado = "";
     for (var n = 1; n <= total; n++) seq.urls.push(pasta + (n < 10 ? "0" : "") + n + ".webp");
     var lote = seq;
     lote.iniciar = iniciar;
+    /* O botão tem um ritmo próprio. Prepara mais imagens em paralelo
+       só após esse pedido, mantendo a carga habitual do gesto manual. */
+    lote.antecipar = function () {
+      if (reduzido || lote.antecipada || (navigator.connection && navigator.connection.saveData)) return;
+      lote.antecipada = true;
+      for (var n = 0; n < 4; n++) carregar();
+    };
     function iniciar() {
       if (lote.iniciada) return;
       lote.iniciada = true;
@@ -136,13 +143,12 @@
         (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () {
           if (lote !== seq) return;
           lote.imgs[idx] = img;
-          prontoParaTela(idx);
-          desenhado = "";
+          if (!aEntrar || idx <= lote.posicao + 2) prontoParaTela(idx);
           carregar();
           acordar();
         });
       };
-      img.onerror = carregar;
+      img.onerror = function () { lote.falhas[idx] = true; carregar(); };
       img.src = lote.urls[idx];
     }
     if (cargaPedida) iniciar();
@@ -203,7 +209,7 @@
     var d = capa(img), lote = seq;
     seq.bmp[idx] = { chave: chave, bmp: null };
     createImageBitmap(img, { resizeWidth: d.w, resizeHeight: d.h, resizeQuality: "high" }).then(function (bm) {
-      if (lote === seq && seq.bmp[idx] && seq.bmp[idx].chave === chave) { seq.bmp[idx].bmp = bm; desenhado = ""; acordar(); }
+      if (lote === seq && seq.bmp[idx] && seq.bmp[idx].chave === chave) { seq.bmp[idx].bmp = bm; }
       else if (bm.close) bm.close();
     }).catch(function () {});
     return null;
@@ -222,18 +228,30 @@
     var total = seq.total;
     if (!total || !tela.width) return;
     var pos = p * (total - 1);
+    /* Numa ligação lenta o último fotograma pode chegar antes dos
+       intermédios. Só no percurso automático, limita a recuperação
+       ao que se pode mostrar sem saltar a sequência. */
+    if (aEntrar) {
+      var limite = seq.posicao + 1.25;
+      while (seq.falhas[Math.floor(limite)]) limite++;
+      pos = Math.min(pos, limite);
+    }
     var i = Math.min(total - 2, Math.floor(pos));
     var frac = Math.min(1, Math.max(0, pos - i));
-    if (p >= 1) { i = total - 1; frac = 0; }
+    if (pos >= total - 1) { i = total - 1; frac = 0; }
     /* Se o fotograma certo ainda não chegou, o carregado mais perto abaixo. */
     var b = i;
     while (b > 0 && !seq.imgs[b]) b--;
     if (!seq.imgs[b]) return;
     var j = Math.min(total - 1, i + 1);
     var mistura = (b === i && frac > 0 && seq.imgs[j]) ? frac : 0;
+    seq.posicao = b + mistura;
     var chave = b + ":" + mistura.toFixed(3) + ":" + tela.width;
     if (chave === desenhado) return;
     desenhado = chave;
+    /* Durante a entrada, distribuir o redimensionamento pelo percurso
+       em vez de disputar os primeiros instantes com os 48 fotogramas. */
+    if (aEntrar && b + 2 < total) prontoParaTela(b + 2);
     ctx.clearRect(0, 0, tela.width, tela.height);
     pintar(b, 1);
     if (mistura > 0.004) pintar(j, mistura);
@@ -437,6 +455,17 @@
     return depois.getBoundingClientRect().top + window.scrollY - 76;
   }
 
+  /* Aceleração e travagem suaves, com velocidade constante a meio.
+     A curva e a sua velocidade são contínuas nas duas junções. */
+  function percursoEntrada(t) {
+    var rampa = 0.15;
+    var x = Math.min(t, 1 - t);
+    var u = x / rampa;
+    var d = x < rampa ? rampa * u * u * u * (1 - u / 2) : x - rampa / 2;
+    d /= 1 - rampa;
+    return t < 0.5 ? d : 1 - d;
+  }
+
   function pararEntrada() {
     if (!aEntrar) return;
     aEntrar = false;
@@ -461,9 +490,9 @@
       var inicio = window.scrollY;
       var distancia = destino - inicio;
       if (Math.abs(distancia) < 4) return;
-      /* Mais rápido do que antes: 4,2 s desde o herói, proporcional a meio. */
-      var duracao = Math.max(1100, Math.min(4200, 4200 * Math.abs(distancia) / Math.max(1, seccao.offsetHeight)));
-      var t0 = null;
+      seq.antecipar();
+      var duracao = Math.max(1100, Math.min(5700, 5300 * Math.abs(distancia) / Math.max(1, seccao.offsetHeight)));
+      var anterior = null, decorrido = 0;
       aEntrar = true;
       raiz.classList.add("entrar-a-correr");
       ["wheel", "touchstart", "touchmove", "pointerdown"].forEach(function (ev) {
@@ -472,10 +501,11 @@
       window.addEventListener("keydown", pararEntrada);
       function passoEntrada(agora) {
         if (!aEntrar) return;
-        if (t0 === null) t0 = agora;
-        var t = Math.min(1, (agora - t0) / duracao);
-        var e = Math.sin(t * Math.PI / 2);
-        window.scrollTo(0, inicio + distancia * e);
+        /* Não compensar uma pausa do navegador com um salto de posição. */
+        if (anterior !== null) decorrido += Math.min(50, agora - anterior);
+        anterior = agora;
+        var t = Math.min(1, decorrido / duracao);
+        window.scrollTo({ top: inicio + distancia * percursoEntrada(t), behavior: "instant" });
         if (t < 1) {
           entrarRaf = requestAnimationFrame(passoEntrada);
         } else {
