@@ -42,7 +42,7 @@ html.scroll-cadeira-on .topbar:focus-within{
   html.scroll-cadeira-on .topbar{transition:none}
 }
 
-/* Um gesto breve acompanha a indicação de scroll. */
+/* Só a mão sobe e desce. O texto fica fixo. */
 .hero-entrada{
   display:flex;
   align-items:center;
@@ -67,13 +67,12 @@ html.scroll-cadeira-on .topbar:focus-within{
 .scroll-hint svg{color:#ffd7b5;opacity:.86}
 @media (prefers-reduced-motion:no-preference){
   html:not(.lock) .scroll-hint svg{
-    animation:indicar-scroll 2.1s cubic-bezier(.4,0,.2,1) .35s 2;
+    animation:indicar-scroll 1.1s ease-in-out -.55s infinite alternate;
   }
 }
 @keyframes indicar-scroll{
-  0%,100%{transform:translateY(0);opacity:.86}
-  15%{transform:translateY(-4px);opacity:.66}
-  57%,66%{transform:translateY(7px);opacity:1}
+  from{transform:translateY(8px)}
+  to{transform:translateY(-8px)}
 }
 @media (max-width:900px){
   .hero-main{min-height:0;padding-bottom:16px}
