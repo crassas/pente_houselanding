@@ -261,7 +261,6 @@ body{padding-top:67px}
 /* One price list at a time, with the same satin finish as the booking bar. */
 .prices{padding:clamp(22px,4vw,56px) 0}
 .prices-head .title{font-size:clamp(38px,10.6vw,48px);line-height:.96}
-.prices-head .kicker{margin:0 0 7px;color:#d4d7de;font-size:10px;letter-spacing:.16em}
 #serviceHint{margin:15px 0 0;font:400 12px/1.45 Inter,Arial,sans-serif;color:#c3c9d2}
 .booking-flow{display:flex;align-items:center;gap:8px;margin:12px 0 17px;max-width:350px}
 .booking-flow span{display:flex;align-items:baseline;gap:4px;color:#9da6b1;font:700 10px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.09em}
@@ -381,7 +380,6 @@ body{padding-top:67px}
     gap:0 clamp(24px,5vw,72px);align-items:start;grid-template-rows:auto 1fr;
   }
   .prices-head .title{font-size:clamp(48px,5vw,72px);text-wrap:balance}
-  .prices-head .kicker{font-size:12px;margin-bottom:12px}
   .prices-head{padding-top:12px}
   #serviceHint{margin-top:24px;font-size:15px;max-width:36ch}
   .booking-flow{margin-top:22px}
@@ -1016,8 +1014,9 @@ section{overflow-x:clip}
     padding:14px 0 18px
   }
   .hero-features .feature{padding:9px 8px;min-height:58px}
-  .feature-icon{font-size:19px;width:22px}
-  .feature b,.feature span{font-size:7.5px}
+  .hero-features .feature-icon,#sobre .natal-encaixe{display:none}
+  .hero-features .feature b{font:800 clamp(14px,3.8vw,17px)/1 "Barlow Condensed",sans-serif;letter-spacing:.015em}
+  .hero-features .feature span{font-size:clamp(10px,2.6vw,11px);letter-spacing:.04em}
 
   .about-grid{display:block}
   .about-copy{padding:32px 0 28px}
@@ -1089,8 +1088,8 @@ section{overflow-x:clip}
     gap:6px;border:1px solid rgba(255,255,255,.10);
     border-radius:7px;background:#0d1013
   }
-  .payment-rule .pi{font-size:18px}
-  .payment-rule span{font-size:6px;line-height:1.32;letter-spacing:.045em}
+  .payment-rule .pi{display:none}
+  .payment-rule span{font-size:clamp(9px,2.45vw,11px);line-height:1.32;letter-spacing:.025em}
   .payment-rule i{display:none}
 
   .local-grid{
@@ -1112,10 +1111,6 @@ section{overflow-x:clip}
   .local-card h3{font-size:25px;margin-bottom:6px}
   .local-card p{font-size:8px;line-height:1.42}
   .local-card a{margin-top:8px}
-}
-
-@media(max-width:380px){
-  .payment-rule span{font-size:5.7px}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -1386,8 +1381,7 @@ html{scroll-padding-top:var(--header-gap)}
 }
 @media(max-width:480px){
   .feature{gap:5px}
-  .feature-icon{width:18px;font-size:16px}
-  .hero-features .feature{padding-inline:3px}
+  .hero-features .feature{padding-inline:clamp(12px,4vw,20px)}
 }
 
 .booking-dialog input:not([type=checkbox]),.booking-dialog select{font-size:16px;min-width:0;width:100%}

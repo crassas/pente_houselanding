@@ -306,6 +306,8 @@ html.entrar-a-correr{scroll-behavior:auto!important}
 
 /* Sem movimento: estado final parado, filtro aplicado, sem zoom */
 @media (prefers-reduced-motion:reduce){
+  /* A posição das âncoras tem de estar certa logo no primeiro desenho. */
+  .about,.booking{transition-property:none}
   .scroll-cadeira{height:100svh}
   .scroll-cadeira-palco{position:relative}
   .scroll-cadeira-fundo{transform:none}
@@ -411,14 +413,14 @@ html.entrar-a-correr{scroll-behavior:auto!important}
   mask-image:linear-gradient(180deg,#000 68%,rgba(0,0,0,.6) 84%,transparent);
 }
 .scroll-cadeira-palco-dentro{position:absolute;inset:0;will-change:transform,opacity;transform-origin:50% 40%}
-html.scroll-cadeira-on .about{
+html.scroll-cadeira-on .scroll-cadeira + :is(.about,.booking){
   position:relative;
   z-index:2;
   margin-top:-34svh;
   padding-top:12svh;
 }
-/* Uma sombra suave por cima da equipa, como a luz do teto a cair. */
-html.scroll-cadeira-on .about::before{
+/* A sombra acompanha a primeira secção depois da cadeira. */
+html.scroll-cadeira-on .scroll-cadeira + :is(.about,.booking)::before{
   content:"";
   position:absolute;
   left:0;right:0;

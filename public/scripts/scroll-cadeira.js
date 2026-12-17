@@ -34,6 +34,26 @@
   var mqTelemovel = window.matchMedia("(max-width: 899px)");
   var reduzido = mqReduzido.matches;
 
+  /* A ordem de leitura, o foco e o destino de «Próximo» acompanham
+     a mudança da grelha da equipa para uma coluna. */
+  var mqUmaColuna = window.matchMedia("(max-width: 760px)");
+  var entrar = document.querySelector("[data-entrar-casa]");
+  var equipa = document.getElementById("sobre");
+  var precos = document.getElementById("precos");
+  var depois = equipa;
+  function ordenarEquipa() {
+    if (!seccao || !equipa || !precos) return;
+    var anterior = mqUmaColuna.matches ? precos : seccao;
+    if (anterior.nextElementSibling !== equipa) {
+      var pai = anterior.parentElement;
+      if (pai.moveBefore) pai.moveBefore(equipa, anterior.nextElementSibling);
+      else anterior.after(equipa);
+    }
+    depois = seccao.nextElementSibling;
+    if (entrar && depois) entrar.setAttribute("href", "#" + depois.id);
+  }
+  ordenarEquipa();
+
   /* Easing de assinatura: cubic-bezier(0.4,0,0.2,1), sem overshoot. */
   function assinatura(x) {
     x = Math.min(1, Math.max(0, x));
@@ -386,6 +406,11 @@
   window.addEventListener("load", remedir);
   if ("ResizeObserver" in window) new ResizeObserver(remedir).observe(document.body);
   var aoMudarEcra = function () { prepararFotogramas(); remedir(); };
+  if (mqUmaColuna.addEventListener) mqUmaColuna.addEventListener("change", function () {
+    pararEntrada();
+    ordenarEquipa();
+    remedir();
+  });
   if (mqTelemovel.addEventListener) mqTelemovel.addEventListener("change", aoMudarEcra);
   if (mqReduzido.addEventListener) mqReduzido.addEventListener("change", function () { reduzido = mqReduzido.matches; aoMudarEcra(); });
 
@@ -442,11 +467,8 @@
     } else { visivel = true; andar(); }
   })();
 
-  /* «PRÓXIMO»: auto-scroll cinemático pela animação até ao fim
-     dela, já a ver a equipa a seguir. Para ao primeiro toque,
-     scroll, roda ou tecla. */
-  var entrar = document.querySelector("[data-entrar-casa]");
-  var depois = document.querySelector(".about");
+  /* «PRÓXIMO»: percorre a animação até à secção seguinte.
+     Para ao primeiro toque, scroll, roda ou tecla. */
   var aEntrar = false;
   var entrarRaf = 0;
 
