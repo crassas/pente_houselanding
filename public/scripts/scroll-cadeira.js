@@ -41,6 +41,7 @@
   var equipa = document.getElementById("sobre");
   var precos = document.getElementById("precos");
   var tituloMarcacao = document.querySelector(".booking-head .title");
+  var legendaMarcacao = document.querySelector(".booking-caption");
   var depois = equipa;
   function ordenarEquipa() {
     if (!seccao || !equipa || !precos) return;
@@ -112,6 +113,9 @@
       /* O título pode ocupar uma ou duas linhas, conforme a largura e a língua. */
       if (mqUmaColuna.matches && tituloMarcacao && depois) {
         var meio = tituloMarcacao.offsetTop + tituloMarcacao.offsetHeight / 2;
+        if (legendaMarcacao && tituloMarcacao.offsetParent === legendaMarcacao) {
+          meio += legendaMarcacao.closest(".booking-head").offsetTop;
+        }
         if (meio !== m.meioTitulo) {
           m.meioTitulo = meio;
           depois.style.setProperty("--meio-titulo", meio + "px");
@@ -127,8 +131,12 @@
       }
     }
     camadas.forEach(function (c) {
-      c.topo = topoAbsoluto(c.el, c.atual);
       c.altura = c.el.offsetHeight;
+      /* A posição da legenda presa ao ecrã varia com o gesto. Medir a
+         posição final para a profundidade não saltar ao redimensionar. */
+      c.topo = c.el === tituloMarcacao && mqUmaColuna.matches && depois && m.meioTitulo
+        ? topoAbsoluto(depois) + m.meioTitulo - c.altura / 2
+        : topoAbsoluto(c.el, c.atual);
     });
   }
 
@@ -297,6 +305,18 @@
     }
   }
 
+  /* A aproximação termina junto do fotograma 39, antes da rotação.
+     Revelar a legenda entre os fotogramas 17 e 44, nos dois sentidos.
+     O avanço da página garante a leitura mesmo se uma imagem falhar. */
+  function revelarMarcacao(p) {
+    if (!legendaMarcacao) return;
+    var u = Math.max((seq.posicao - 16) / 27, (p - 0.64) / 0.2);
+    u = Math.min(1, Math.max(0, u));
+    var visivel = u * u * (3 - 2 * u);
+    escrever(legendaMarcacao, "opacity", visivel.toFixed(3));
+    escrever(legendaMarcacao, "transform", visivel < 1 ? "translate3d(0," + ((1 - visivel) * 28).toFixed(2) + "px,0)" : "");
+  }
+
   /* ---------- motor ---------- */
   var estado = { cad: 0, far: 0 };
   var aCorrer = false;
@@ -349,6 +369,11 @@
         var sombra = mqUmaColuna.matches ? 0.4 : 1;
         escrever(dentroEl, "opacity", (1 - sombra * assinatura(saida)).toFixed(3));
         escrever(dentroEl, "transform", saida ? "translate3d(0," + (saida * -4).toFixed(1) + "vh,0) scale(" + (1 - saida * 0.06).toFixed(4) + ")" : "");
+      }
+      if (mqUmaColuna.matches && !reduzido) revelarMarcacao(p);
+      else if (legendaMarcacao) {
+        escrever(legendaMarcacao, "opacity", "");
+        escrever(legendaMarcacao, "transform", "");
       }
     }
 

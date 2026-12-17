@@ -411,6 +411,26 @@ html.scroll-cadeira-on .scroll-cadeira + :is(.about,.booking)::before{
   mask-image:linear-gradient(180deg,#000 70%,transparent);
   z-index:-1;
 }
+.booking-intro,.booking-caption{display:contents}
+/* Só a legenda percorre o caminho com a cadeira. O espaço depois dela
+   compensa a margem, mantendo a marcação e as âncoras no mesmo sítio. */
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  .scroll-cadeira-on .scroll-cadeira + .booking .booking-head{display:flow-root}
+  .scroll-cadeira-on .scroll-cadeira + .booking .booking-intro{
+    --percurso:max(140svh,calc(105svh + 200px));
+    display:block;
+    margin-top:calc(-1 * var(--percurso));
+    pointer-events:none;
+  }
+  .scroll-cadeira-on .scroll-cadeira + .booking .booking-intro::after{content:"";display:block;height:var(--percurso)}
+  .scroll-cadeira-on .scroll-cadeira + .booking .booking-caption{
+    display:block;
+    position:sticky;
+    top:min(68svh,calc(100svh - 190px));
+    will-change:opacity,transform;
+  }
+  .booking-head .booking-caption :is(.title,.kicker){text-shadow:0 1px 3px #000b,0 2px 8px #000}
+}
 /* No telemóvel a primeira linha do título ainda está dentro da cena.
    A sombra sobe com o texto e fecha a imagem antes das instruções. */
 @media (max-width:760px){
