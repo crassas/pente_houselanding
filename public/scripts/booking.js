@@ -16,6 +16,45 @@
     bookingTerms=document.getElementById("bookingTerms"),
     bookingSubmit=document.getElementById("bookingSubmit");
 
+  // No cookies, storage, visitor identifiers or booking field contents.
+  function countAction(action){
+    if(location.hostname!=="pentehouse.pt"||navigator.globalPrivacyControl||navigator.doNotTrack==="1")return;
+    try{
+      fetch("/api/acoes",{method:"POST",body:action+":"+(english?"en":"pt"),
+        keepalive:true,credentials:"omit",referrerPolicy:"no-referrer"}).catch(()=>{});
+    }catch{} // Booking is independent of analytics.
+  }
+  let inProgress=false,forwarded=false,away=false,returnCounted=false;
+  function start(action){
+    if(!bookingDialog.open)forwarded=false;
+    inProgress=true;
+    countAction(action);
+  }
+  document.addEventListener("click",event=>{
+    const link=event.target.closest("a,button");
+    if(!link)return;
+    if(link.matches('a[href^="https://wa.me/"]'))countAction("vagas");
+    else if(link.matches('a[href^="tel:"]'))countAction("telefone");
+    else if(link.matches('a[href^="/galeria/"],a[href="#galeria"]'))countAction("galeria");
+    else if(link.matches('.start-booking,.btn[href="#marcar"],.top-cta,#depois-cadeira .btn[href="#precos"],.mobile-booking-sticky a[href="#precos"],.mobile-nav a[href="#contactos"] + a:is([href="#precos"],[href="#marcar"]),.mobile-booking-sticky a[href="#marcar"]'))start("reservar");
+  },true);
+  window.addEventListener("pagehide",()=>{
+    if(forwarded)away=true;
+    else if(inProgress){countAction("saida");inProgress=false}
+  });
+  function onReturn(){
+    if(!document.hidden&&away&&forwarded&&!returnCounted){
+      returnCounted=true;
+      away=false;
+      countAction("regresso");
+    }
+  }
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden&&forwarded)away=true;
+    else onReturn();
+  });
+  window.addEventListener("pageshow",onReturn);
+
   const barberButtons=[...document.querySelectorAll(".book")];
   const barberContacts=new Map(barberButtons.map(button=>[button.dataset.barber,button.dataset.phone]));
   const serviceChoices=[...document.querySelectorAll(".service-choice")];
@@ -258,6 +297,7 @@
     syncBarber();
     showStep("reserve");
     bookingDialog.showModal();
+    start("formulario");
     document.documentElement.classList.add("booking-open");
     panel.scrollTop=0;
     closeButton.focus({preventScroll:true});
@@ -267,6 +307,7 @@
     button.addEventListener("click",()=>{
       refreshDay();
       if(button.disabled)return;
+      start("barbeiro");
       bookingBarber.value=button.dataset.barber;
       if(bookingService.value){
         openBooking(button);
@@ -282,6 +323,7 @@
   for(const card of serviceChoices){
     card.addEventListener("click",()=>{
       refreshDay();
+      start("servico");
       bookingService.value=card.dataset.service;
       syncService();
       if(window.gsap&&!reduced.matches){
@@ -307,6 +349,8 @@
     if(event.target===bookingDialog)bookingDialog.close();
   });
   bookingDialog.addEventListener("close",()=>{
+    if(!forwarded&&inProgress)countAction("fecho");
+    inProgress=forwarded=away=false;
     document.documentElement.classList.remove("booking-open");
     showStep(etapaAtual());
     // A different service may have been picked in the booking form.
@@ -405,6 +449,8 @@
       bookingSubmit.disabled=false;
       bookingSubmit.innerHTML=previousLabel;
     },1800);
+    countAction("pedido");
+    forwarded=true;inProgress=false;away=returnCounted=false;
     window.location.href=url;
   });
 })();

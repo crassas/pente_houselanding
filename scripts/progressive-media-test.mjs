@@ -9,7 +9,9 @@ for(const page of ["index.html","en/index.html"]){
   assert.match(images.find(tag=>tag.includes('class="hero-photo"')), /fetchpriority="high"/);
   assert.ok(images.filter(tag=>!tag.includes('class="hero-photo"')).every(tag=>tag.includes('loading="lazy"')));
   const videos=[...html.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/gi)].map(m=>m[0]);
-  assert.equal(videos.filter(tag=>tag.includes("data-progressive-preview")).length,4);
+  assert.equal(videos.filter(tag=>tag.includes("data-progressive-preview")).length,1);
+  assert.equal((html.match(/class="gallery-card"/g)||[]).length,6);
+  assert.ok(!html.includes('class="video-teaser"'));
   assert.ok(videos.every(tag=>!/<source\s+src=/.test(tag)&&!/<video\b[^>]*\bautoplay\b/.test(tag)));
   assert.ok(videos.every(tag=>tag.includes('preload="none"')));
   assert.ok(html.indexOf('/scripts/progressive-media.js')<html.indexOf('/scripts/pentehouse.js'));

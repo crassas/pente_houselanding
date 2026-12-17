@@ -46,7 +46,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify
 #grenhaList .video-item{min-width:0;text-align:center}
 
 /* Category controls use the same satin finish as the site buttons. */
-.photo-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:5px;border:1px solid #363b45;border-radius:14px;background:linear-gradient(115deg,#431821,#101318 40%,#142c51);box-shadow:inset 0 1px 3px #000b,0 6px 16px #0005;margin:0 0 15px}
+.photo-filters{scroll-margin-top:16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:5px;border:1px solid #363b45;border-radius:14px;background:linear-gradient(115deg,#431821,#101318 40%,#142c51);box-shadow:inset 0 1px 3px #000b,0 6px 16px #0005;margin:0 0 15px}
 .photo-filters .photo-filter{min-width:0;min-height:48px;padding:7px 5px;border-radius:9px;font:800 16px/1.05 "Barlow Condensed",Arial,sans-serif;letter-spacing:.025em;white-space:normal}
 .photo-filters .photo-filter[aria-pressed="true"]{--aro:#e46070;--metal:linear-gradient(145deg,#8b172a,#b82339 55%,#681523);box-shadow:inset 0 1px 0 #ffffff35,inset 0 -2px 3px #0005,0 0 9px #dc364e55}
 .photo-status{font-size:12px;color:#c1c5cb;margin:0 0 12px}.photo-category h3{margin:0 0 12px;font:800 24px/1 "Barlow Condensed",sans-serif}.photo-filters:not([hidden])~.photo-category h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.photo-category+.photo-category{margin-top:24px}.photo-category[hidden]+.photo-category{margin-top:0}.photo-filters:not([hidden])~.photo-category{margin-top:0}
@@ -197,8 +197,17 @@ function chooseCategory(id){
   activePhotos=[...activeCategory.querySelectorAll('.photo-open')];
   status.textContent=activePhotos.length+(activePhotos.length===1?' fotografia':' fotografias');
 }
-filters.forEach(button=>button.addEventListener('click',()=>chooseCategory(button.dataset.category)));
+filters.forEach(button=>button.addEventListener('click',()=>{chooseCategory(button.dataset.category);history.replaceState(null,"","#"+activeCategory.id)}));
+function openLinkedCategory(){
+  const target=sections.find(el=>location.hash==='#'+el.id);
+  if(target){
+    chooseCategory(target.dataset.category);
+    filterGroup.scrollIntoView({block:'start',behavior:'instant'});
+  }else if(!location.hash||location.hash==='#fotos')chooseCategory(sections[0].dataset.category);
+}
 chooseCategory(sections[0].dataset.category);filterGroup.hidden=false;status.hidden=false;
+openLinkedCategory();
+window.addEventListener('hashchange',openLinkedCategory);
 function showPhoto(i){
   photoIndex=Math.max(0,Math.min(activePhotos.length-1,i));
   const a=activePhotos[photoIndex];viewerImg.src=a.href;viewerImg.alt=a.querySelector('img').alt;

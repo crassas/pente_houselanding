@@ -444,16 +444,8 @@
 ">ASK ABOUT AVAILABILITY<"
 ],
 [
-"<p class=\"kicker\">TRABALHOS</p>",
-"<p class=\"kicker\">WORK</p>"
-],
-[
 ">O NOSSO TRABALHO<",
 ">OUR WORK<"
-],
-[
-"Queres ver mais?",
-"Want to see more?"
 ],
 [
 "aria-label=\"Segue a Pente House no Instagram (opens in a new tab)\"",
@@ -472,56 +464,40 @@
 ">WE KEEP EVERYTHING SHARP<"
 ],
 [
-"Toca num corte para veres como fica.",
-"Tap a cut to see the result."
-],
-[
-"aria-label=\"Destaques de vídeo Pente House\"",
-"aria-label=\"Pente House video highlights\""
-],
-[
-"<small>Corte clássico</small>",
-"<small>Classic cut</small>"
-],
-[
-">Ver os 16 vídeos<",
-">See all 16 videos<"
-],
-[
 "aria-label=\"Fotos anteriores\"",
 "aria-label=\"Previous photos\""
-],
-[
-"aria-label=\"Fotografias dos cortes\"",
-"aria-label=\"Haircut photos\""
 ],
 [
 "aria-label=\"Fotos seguintes\"",
 "aria-label=\"Next photos\""
 ],
 [
-"alt=\"Rascal a cortar o cabelo a Uisma Monstro Lima — Pente House\"",
-"alt=\"Rascal cutting Uisma Monstro Lima’s hair — Pente House\""
+"aria-label=\"Categorias da galeria\"",
+"aria-label=\"Gallery categories\""
 ],
 [
-"Cabelo encaracolado no topo e duas linhas curvas desenhadas no degradê lateral.",
-"Curly hair on top with two curved lines shaved into the side fade."
+"<span>Corte de cabelo</span></a>",
+"<span>Haircuts</span></a>"
 ],
 [
-"Cabelo escuro penteado para trás, laterais curtas e barba cheia bem delineada.",
-"Dark hair brushed back with short sides and a neatly shaped full beard."
+"<span>Cabelo e barba</span></a>",
+"<span>Hair & beard</span></a>"
 ],
 [
-"Cabelo penteado para trás com degradê na têmpora e barba de contornos definidos.",
-"Hair swept back with a temple fade and a neatly lined beard."
+"<span>Cor e descoloração</span></a>",
+"<span>Colour & bleach</span></a>"
 ],
 [
-"Corte de criança com franja curta texturada e degradê acima da orelha.",
-"A child’s cut with a short textured fringe and a fade above the ear."
+"<span>Corte infantil</span></a>",
+"<span>Kids’ cuts</span></a>"
 ],
 [
-"Cabelo crespo curto com contorno frontal definido e degradê suave na têmpora.",
-"Short coily hair with a defined hairline and a soft temple fade."
+"<span>A casa</span></a>",
+"<span>The shop</span></a>"
+],
+[
+"<span>Vídeos</span></a>",
+"<span>Videos</span></a>"
 ],
 [
 "Gostaste de um corte? Escolhe quem to faz.",
