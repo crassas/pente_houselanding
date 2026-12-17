@@ -434,6 +434,8 @@ html.scroll-cadeira-on .scroll-cadeira + :is(.about,.booking)::before{
 /* No telemóvel a primeira linha do título ainda está dentro da cena.
    A sombra sobe com o texto e fecha a imagem antes das instruções. */
 @media (max-width:760px){
+  /* Aqui a saudação já aparece a vermelho sobre a cadeira, com o título. */
+  .scroll-cadeira-letras{display:none}
   html.scroll-cadeira-on .scroll-cadeira + .booking{
     margin-top:-46svh;
     padding-top:10px;

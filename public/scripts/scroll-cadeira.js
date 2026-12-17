@@ -517,10 +517,12 @@
     return depois.getBoundingClientRect().top + window.scrollY - 76;
   }
 
-  /* Aceleração e travagem suaves, com velocidade constante a meio.
-     A curva e a sua velocidade são contínuas nas duas junções. */
+  /* A seta começa já com algum impulso. Descontar a distância inicial
+     evita um salto no toque e conserva a travagem na chegada. */
+  var rampa = 0.15;
+  var impulso = rampa * 0.3;
+  var partida = percursoEntrada(impulso);
   function percursoEntrada(t) {
-    var rampa = 0.15;
     var x = Math.min(t, 1 - t);
     var u = x / rampa;
     var d = x < rampa ? rampa * u * u * u * (1 - u / 2) : x - rampa / 2;
@@ -554,7 +556,7 @@
       if (Math.abs(distancia) < 4) return;
       seq.antecipar();
       var duracao = Math.max(1100, Math.min(5700, 5300 * Math.abs(distancia) / Math.max(1, seccao.offsetHeight)));
-      var anterior = null, decorrido = 0;
+      var anterior = performance.now(), decorrido = 0;
       aEntrar = true;
       raiz.classList.add("entrar-a-correr");
       ["wheel", "touchstart", "touchmove", "pointerdown"].forEach(function (ev) {
@@ -564,10 +566,11 @@
       function passoEntrada(agora) {
         if (!aEntrar) return;
         /* Não compensar uma pausa do navegador com um salto de posição. */
-        if (anterior !== null) decorrido += Math.min(50, agora - anterior);
+        decorrido += Math.max(0, Math.min(50, agora - anterior));
         anterior = agora;
-        var t = Math.min(1, decorrido / duracao);
-        window.scrollTo({ top: inicio + distancia * percursoEntrada(t), behavior: "instant" });
+        var t = Math.min(1, impulso + decorrido / duracao);
+        var progresso = (percursoEntrada(t) - partida) / (1 - partida);
+        window.scrollTo({ top: inicio + distancia * progresso, behavior: "instant" });
         if (t < 1) {
           entrarRaf = requestAnimationFrame(passoEntrada);
         } else {
