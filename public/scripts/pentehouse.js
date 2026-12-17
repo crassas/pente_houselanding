@@ -249,132 +249,89 @@ function lisbonOpenNow(){
 }
 
 function startHeroTitleCycle(){
-  if(startHeroTitleCycle.started||reduceMotion)return;
   const title=document.querySelector(".arcade-title");
-  const lines=title?[...title.querySelectorAll(".arcade-line")]:[];
-  if(lines.length!==2)return;
+  if(!title || !window.gsap || startHeroTitleCycle.started)return;
   startHeroTitleCycle.started=true;
 
-  const brandCycle=EN?[
-    "ATTITUDE","PENTE HOUSE","STAY CLEAN","WELCOME","BOOK NOW","RASCAL","GRENHA","BRUNO WAYA"
-  ]:[
-    "ATITUDE","PENTE HOUSE","STAY CLEAN","BEM-VINDOS","WELCOME","RESERVA JÁ","BOOK NOW","RASCAL","GRENHA","BRUNO WAYA"
-  ];
+  // Use only the names, address and rated excerpts already shown on this page.
+  const team=[...document.querySelectorAll("#marcar .barber h3")].map(el=>el.textContent.trim());
+  const address=document.querySelector(".local-intro h2")?.textContent.trim().split(", ");
+  const reviews=[];
+  for(const excerpt of document.querySelectorAll(".avaliacao [data-hero-quote]")){
+    const lang=excerpt.closest("blockquote").lang || "pt";
+    const caption=excerpt.closest("figure").querySelector("figcaption");
+    const stars=caption?.querySelector(".estrelas")?.textContent.trim();
+    if(lang.startsWith("en")!==EN || stars!=="★★★★★")continue;
+    const author=caption.textContent.replace(stars,"").trim();
+    if(author)reviews.push({quote:excerpt.textContent.trim(),stars,author});
+  }
 
-  const scheduleCycle=EN?[
-    ["SUNDAY","CLOSED"],["SATURDAY","OPEN UNTIL 6 PM"],["HOLIDAYS","UNTIL 7 PM"]
-  ]:[
-    ["DOMINGO","FECHADO"],["SUNDAYS","WE'RE CLOSED"],["SÁBADO","ABERTO ATÉ 18H"],
-    ["SATURDAY","OPEN UNTIL 6 PM"],["FERIADOS","ATÉ ÀS 19H"],["HOLIDAYS","UNTIL 7 PM"]
-  ];
-
-  let lastBrandText="STAY CLEAN";
-  let lastScheduleKey="";
-  let lastWasSchedule=false;
-  let turnsSinceSchedule=3;
-
-  const pickMain=()=>{
-    const shouldShowSchedule=!lastWasSchedule&&(turnsSinceSchedule>=4||Math.random()<.32);
-
-    if(shouldShowSchedule){
-      let candidates=scheduleCycle.filter(words=>words.join("|")!==lastScheduleKey);
-      const words=candidates[Math.floor(Math.random()*candidates.length)];
-      lastScheduleKey=words.join("|");
-      lastWasSchedule=true;
-      turnsSinceSchedule=0;
-      return words;
-    }
-
-    let candidates=brandCycle.filter(text=>text!==lastBrandText);
-    const value=candidates[Math.floor(Math.random()*candidates.length)];
-    lastBrandText=value;
-    lastWasSchedule=false;
-    turnsSinceSchedule+=1;
-    return [value,""];
+  const span=(className,text)=>{
+    const el=document.createElement("span");
+    el.className=className;
+    el.textContent=text;
+    return el;
   };
-
-  const charsFor=word=>[...word].map((char,index)=>{
-    const span=document.createElement("span");
-    span.className="hero-letter";
-    span.textContent=char===" "?"\u00A0":char;
-    span.dataset.i=String(index);
-    return span;
+  const headline=text=>[span("arcade-line",text)];
+  const brand=title.textContent.trim();
+  let barber=0, review=0, turn=0;
+  const features=[];
+  if(team.length)features.push(()=>headline(team[barber++ % team.length]));
+  if(address?.length===2)features.push(()=>[
+    span("arcade-street",address[0]),span("arcade-unit",address[1])
+  ]);
+  if(reviews.length)features.push(()=>{
+    const {quote,stars,author}=reviews[review++ % reviews.length];
+    const byline=span("arcade-byline",author);
+    byline.prepend(span("arcade-stars",stars));
+    const text=span("arcade-quote",EN?"“"+quote+"”":"«"+quote+"»");
+    if(quote.length<30)text.classList.add("is-short");
+    return [text,byline];
   });
+  if(!features.length)return;
 
-  const makeLayer=(word,className)=>{
-    const layer=document.createElement("span");
-    layer.className="hero-word-layer "+className;
-    charsFor(word).forEach(char=>layer.appendChild(char));
-    return layer;
-  };
-
-  const setTitleMode=(words)=>{
-    title.classList.add("is-message");
-    title.classList.remove("is-long-message");
-    title.classList.toggle("has-second-line",Boolean(words[1]));
-    title.setAttribute("aria-label",words.filter(Boolean).join(" "));
-  };
-
-  const renderStatic=(words)=>{
-    setTitleMode(words);
-    lines.forEach((line,i)=>{
-      line.replaceChildren(makeLayer(words[i]||"","hero-word-current"));
-    });
-  };
-
-  const transitionTo=(words)=>{
-    const tl=gsap.timeline();
-
-    // Evita sobreposição de duas palavras durante a troca:
-    // primeiro desaparece totalmente a mensagem atual,
-    // depois troca o conteúdo e só então mostra a seguinte.
-    tl.to(lines,{
-      opacity:0,
-      y:4,
-      duration:.34,
-      ease:"power2.in",
-      stagger:.02
-    });
-
-    tl.call(()=>{
-      setTitleMode(words);
-      lines.forEach((line,i)=>{
-        line.replaceChildren(makeLayer(words[i]||"","hero-word-current"));
-      });
-    });
-
-    tl.set(lines,{y:-4});
-
-    tl.to(lines,{
-      opacity:1,
-      y:0,
-      duration:.46,
-      ease:"power2.out",
-      stagger:.02
-    });
-
-    tl.call(()=>gsap.set(lines,{clearProps:"opacity,transform"}));
-
-    return tl;
-  };
-
-  const runRandom=()=>{
-    transitionTo(pickMain()).eventCallback("onComplete",()=>{
-      setTimeout(runRandom,2100);
-    });
-  };
-
-  // Opening sequence: ATITUDE -> PENTE HOUSE -> STAY CLEAN.
-  renderStatic([T("ATITUDE","ATTITUDE"),""]);
-  setTimeout(()=>{
-    transitionTo(["PENTE HOUSE",""]).eventCallback("onComplete",()=>{
-      setTimeout(()=>{
-        transitionTo(["STAY CLEAN",""]).eventCallback("onComplete",()=>{
-          setTimeout(runRandom,1750);
-        });
-      },2200);
-    });
-  },2400);
+  // Stay Clean separates each barber, address and review. Let quotes stay longer.
+  let visible=false;
+  let cycle;
+  function schedule(hold){
+    cycle=gsap.timeline({paused:true,onComplete:()=>{
+      schedule(title.querySelector(".arcade-quote")?4.6:2.1);
+    }});
+    cycle.to(title,{opacity:0,y:4,duration:.34,ease:"power2.in"},hold)
+      .call(()=>{
+        const next=turn%2===0 ? headline("STAY CLEAN") : features[((turn-1)/2)%features.length]();
+        title.replaceChildren(...next);
+        turn++;
+      })
+      .fromTo(title,{y:-4,opacity:0},{y:0,opacity:1,duration:.46,ease:"power2.out",immediateRender:false});
+    if(visible && !document.hidden)cycle.play();
+  }
+  function sync(){
+    if(motionPreference.matches){
+      cycle?.kill();
+      cycle=null;
+      gsap.set(title,{clearProps:"transform,opacity"});
+      title.replaceChildren(...headline(brand));
+      turn=barber=review=0;
+    }else if(!visible || document.hidden){
+      cycle?.pause();
+    }else if(cycle){
+      cycle.play();
+    }else{
+      schedule(2.2);
+    }
+  }
+  document.addEventListener("visibilitychange",sync);
+  motionPreference.addEventListener?.("change",sync);
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      sync();
+    }).observe(title);
+  }else{
+    visible=true;
+    sync();
+  }
 }
 {
   function rotateHighlight(items,className,delay,index=0){

@@ -56,7 +56,8 @@ html.scroll-cadeira-on .topbar:focus-within{
   width:fit-content;
   min-width:0;
   height:auto;
-  margin-top:14px;
+  margin:14px 0 19px;
+  overflow:visible;
   font-weight:800;
   border:1px solid rgba(244,244,241,.28);
   border-radius:999px;
@@ -77,6 +78,18 @@ html.scroll-cadeira-on .topbar:focus-within{
   transform:none;
 }
 .proximo-casa .proximo-texto{color:#f4f4f1;line-height:1;transform:translateY(.5px)}
+.proximo-gesto{
+  position:absolute;top:calc(100% + 2px);right:10px;
+  display:flex;align-items:center;gap:4px;
+  font:500 10px/1.2 Inter,Arial,sans-serif;letter-spacing:.01em;
+  white-space:nowrap;color:#c1cbd9;text-shadow:0 1px 4px #000;
+}
+.proximo-gesto svg{opacity:.52}
+.proximo-gesto .gesto-rato{display:none}
+@media (hover:hover) and (pointer:fine){
+  .proximo-gesto .gesto-rato{display:inline}
+  .proximo-gesto .gesto-toque{display:none}
+}
 .proximo-casa .proximo-seta{
   flex:0 0 auto;
   display:inline-flex;
@@ -101,6 +114,13 @@ html.scroll-cadeira-on .topbar:focus-within{
   html:not(.lock) .proximo-seta::before{
     animation:demonstrar-toque .65s ease-in-out .4s 2;
   }
+  html:not(.lock) .proximo-gesto svg{
+    animation:indicar-toque .65s ease-in-out .4s 2;
+  }
+}
+@keyframes indicar-toque{
+  0%,75%,100%{transform:none}
+  24%,38%{transform:translateY(-8px);opacity:.84}
 }
 @keyframes demonstrar-toque{
   0%,75%,100%{transform:none}

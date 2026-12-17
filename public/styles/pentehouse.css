@@ -77,41 +77,28 @@ img{max-width:100%}
 .brand-core em{z-index:1;font-style:normal;margin-top:7px;padding:4px 17px;border-top:1px solid rgba(255,255,255,.75);border-bottom:1px solid rgba(255,255,255,.75);font-size:7px;letter-spacing:.33em}
 .mini-pole{z-index:1;width:10px;height:23px;margin-top:7px;border-radius:2px;border:1px solid #ddd;background:repeating-linear-gradient(135deg,#f3f0ea 0 4px,#d62a39 4px 8px,#f3f0ea 8px 12px,#164aa4 12px 16px)}
 
-/* HERO TITLE — smooth per-letter dissolve + subtle 3D depth */
+/* Reserve the same space for the name, address and review throughout the cycle. */
 .arcade-title{
   display:flex;flex-direction:column;align-items:flex-start;
-  min-height:1.55em;overflow:visible;
-  perspective:760px
+  height:1.55em;container-type:inline-size;
 }
-.arcade-title .arcade-line{
-  position:relative;
-  display:grid;
-  width:max-content;
-  max-width:100%;
-  transform-origin:left center;
-  transform-style:preserve-3d;
-  text-wrap:balance
+.arcade-line,.arcade-street,.arcade-unit{
+  white-space:nowrap;line-height:1;letter-spacing:-.01em;
 }
-.arcade-title .hero-word-layer{
-  grid-area:1/1;
-  display:block;
-  width:max-content;
-  max-width:100%;
-  transform-style:preserve-3d;
-  backface-visibility:hidden
+.arcade-line{font-size:.92em;font-size:min(1em,18.5cqi)}
+.arcade-street{font-size:.56em;font-size:min(.69em,11.2cqi)}
+.arcade-unit{margin-top:.18em;font-size:.48em;letter-spacing:.025em;color:#e5e9f1}
+.arcade-quote{
+  font-size:.39em;font-size:min(.47em,7cqi);font-weight:700;line-height:1.08;
+  letter-spacing:0;text-wrap:balance;text-shadow:0 2px 9px #000b;
 }
-.arcade-title .hero-letter{
-  display:inline-block;
-  transform-origin:50% 58%;
-  transform-style:preserve-3d;
-  backface-visibility:hidden;
-  will-change:transform,filter,opacity
+.arcade-quote.is-short{font-size:min(.59em,9.3cqi)}
+.arcade-byline{
+  display:flex;align-items:center;gap:9px;margin-top:8px;
+  font:600 12px/1.2 Inter,Arial,sans-serif;font-size:clamp(11px,3cqi,14px);
+  letter-spacing:.02em;color:#f2f4f8;text-shadow:0 1px 5px #000;
 }
-.arcade-title.is-message .arcade-line{letter-spacing:-.01em}
-.arcade-title.is-message .arcade-line:nth-child(2){min-height:0}
-.arcade-title.has-second-line .arcade-line:nth-child(2){
-  margin-top:.18em;font-size:.52em;line-height:1;letter-spacing:.01em
-}
+.arcade-stars{font:normal 1.16em/1 Arial,sans-serif;letter-spacing:.09em;color:#ffd367}
 .arcade-status{
   display:inline-flex;align-items:center;gap:7px;
   padding:5px 8px;border:1px solid rgba(255,255,255,.14);border-radius:999px;
