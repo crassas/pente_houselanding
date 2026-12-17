@@ -1010,10 +1010,12 @@ section{overflow-x:clip}
   }
   .hero-features{
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:8px 8px;
-    padding:14px 0 18px
+    gap:4px 8px;
+    padding:6px 0 10px
   }
-  .hero-features .feature{padding:9px 8px;min-height:58px}
+  .hero-features .feature{padding:4px 8px;min-height:44px}
+  .hero-features .feature div{gap:2px}
+  .hero-features .feature.arcade-focus:after{bottom:3px}
   .hero-features .feature-icon,#sobre .natal-encaixe{display:none}
   .hero-features .feature b{font:800 clamp(14px,3.8vw,17px)/1 "Barlow Condensed",sans-serif;letter-spacing:.015em}
   .hero-features .feature span{font-size:clamp(10px,2.6vw,11px);letter-spacing:.04em}

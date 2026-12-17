@@ -40,6 +40,7 @@
   var entrar = document.querySelector("[data-entrar-casa]");
   var equipa = document.getElementById("sobre");
   var precos = document.getElementById("precos");
+  var tituloMarcacao = document.querySelector(".booking-head .title");
   var depois = equipa;
   function ordenarEquipa() {
     if (!seccao || !equipa || !precos) return;
@@ -104,7 +105,18 @@
     m.maxScroll = Math.max(1, raiz.scrollHeight - m.vh);
     if (temCadeira) {
       m.cadTopo = topoAbsoluto(seccao);
-      m.cadPercurso = Math.max(1, seccao.offsetHeight - m.vh);
+      /* No telemóvel a barra do navegador muda de altura durante o gesto.
+         A tela mantém o tamanho do palco em svh. */
+      m.cadAltura = mqUmaColuna.matches ? Math.max(1, tela.clientHeight) : m.vh;
+      m.cadPercurso = Math.max(1, seccao.offsetHeight - m.cadAltura);
+      /* O título pode ocupar uma ou duas linhas, conforme a largura e a língua. */
+      if (mqUmaColuna.matches && tituloMarcacao && depois) {
+        var meio = tituloMarcacao.offsetTop + tituloMarcacao.offsetHeight / 2;
+        if (meio !== m.meioTitulo) {
+          m.meioTitulo = meio;
+          depois.style.setProperty("--meio-titulo", meio + "px");
+        }
+      }
     }
     m.servicosTopo = servicos ? topoAbsoluto(servicos) - m.vh * 0.15 : Infinity;
     if (tela) {
@@ -329,10 +341,13 @@
         var zoom = mqTelemovel.matches ? 0.04 : 0.12;
         escrever(fundoEl, "transform", "scale(" + (1 + estado.cad * zoom).toFixed(4) + ")");
         mostrarFotograma(reduzido ? 1 : caminho(estado.cad));
-        /* Saída: depois de assentar, a cadeira recua e escurece
-           enquanto a equipa sobe por cima. */
-        var saida = reduzido ? 0 : Math.min(1, Math.max(0, (y - (m.cadTopo + m.cadPercurso) + vh * 0.45) / (vh * 0.7)));
-        escrever(dentroEl, "opacity", (1 - assinatura(saida)).toFixed(3));
+        /* No telemóvel só escurecer quando o último fotograma começa a
+           subir com o título. A equipa no computador mantém o recuo. */
+        var fim = (y - m.cadTopo - m.cadPercurso) / m.cadAltura;
+        var progressoSaida = mqUmaColuna.matches ? fim / 0.54 : (fim + 0.45) / 0.7;
+        var saida = reduzido ? 0 : Math.min(1, Math.max(0, progressoSaida));
+        var sombra = mqUmaColuna.matches ? 0.4 : 1;
+        escrever(dentroEl, "opacity", (1 - sombra * assinatura(saida)).toFixed(3));
         escrever(dentroEl, "transform", saida ? "translate3d(0," + (saida * -4).toFixed(1) + "vh,0) scale(" + (1 - saida * 0.06).toFixed(4) + ")" : "");
       }
     }
