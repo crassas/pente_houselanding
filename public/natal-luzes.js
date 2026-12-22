@@ -1,4 +1,10 @@
-/* Pente House — luzinhas de árvore de Natal a enrolar pelos lados com luz.
+/* Pente House — luz de Natal verdadeira na sala.
+   Skills Back for Back Farol: brief-da-casa (factos da sala primeiro),
+   fonte-unica-design (cores só da sala: néon azul, lâmpadas quentes do
+   espelho, vermelho do lado esquerdo), primeiro-ecra-telemovel,
+   prova-visual-dispositivos.
+   Cada luz responde: de onde sai (filamento), onde cai (parede/chão),
+   que cor tem. Sem estrela solta, sem brilho sem fonte.
    Camada reversível, ativa só entre 22/12/2026 e 06/01/2027. */
 (function () {
   var now = Date.now();
@@ -10,14 +16,16 @@
   style.textContent =
     '.natal-luzes-pente{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}' +
     '.natal-luzes-pente svg{display:block;width:100%;height:100%}' +
-    '.natal-luzes-pente .fio{fill:none;stroke:rgba(16,42,28,.75);stroke-width:1.4}' +
-    '.natal-luzes-pente .brilho{animation:natal-piscar 2.8s ease-in-out infinite alternate}' +
-    '.natal-luzes-pente .estrela{animation:natal-piscar 3.4s ease-in-out infinite alternate}' +
-    '@keyframes natal-piscar{from{opacity:.35}to{opacity:1}}' +
-    '@media(prefers-reduced-motion:reduce){.natal-luzes-pente .brilho,.natal-luzes-pente .estrela{animation:none}}';
+    '.natal-luzes-pente .fio{fill:none;stroke:rgba(10,26,18,.85);stroke-width:1.3}' +
+    '.natal-luzes-pente .queda{stroke:rgba(10,26,18,.85);stroke-width:1.1}' +
+    '.natal-luzes-pente .luz{animation:natal-respirar 3.6s ease-in-out infinite alternate}' +
+    '@keyframes natal-respirar{from{opacity:.82}to{opacity:1}}' +
+    '@media(prefers-reduced-motion:reduce){.natal-luzes-pente .luz{animation:none}}';
   document.head.appendChild(style);
 
-  var cores = ['#ff5a5a', '#ffd98a', '#7fc79a', '#7cc4ff', '#ff9ecb'];
+  /* Fonte única: cores da sala. Quente do espelho domina;
+     vermelho encosta ao néon esquerdo, azul ao néon direito, verde raro. */
+  var QUENTE = '#ffc978', VERMELHO = '#ff6a5e', AZUL = '#7cc4ff', VERDE = '#8fd0a4';
   var NS = 'http://www.w3.org/2000/svg';
   var wrap = document.createElement('div');
   wrap.className = 'natal-luzes-pente';
@@ -27,58 +35,80 @@
   wrap.appendChild(svg);
   hero.appendChild(wrap);
 
+  function el(nome, attrs) {
+    var n = document.createElementNS(NS, nome);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
   function desenhar() {
     var W = hero.clientWidth, H = hero.clientHeight;
     if (!W || !H) return;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var mobile = W < 700;
-    /* Dois fios: descem pelos lados com luz, com barriga de fio pendurado. */
-    var fios = mobile
-      ? ['M-6 ' + H * 0.02 + ' Q ' + W * 0.16 + ' ' + H * 0.20 + ' ' + W * 0.05 + ' ' + H * 0.44,
-         'M' + (W + 6) + ' ' + H * 0.02 + ' Q ' + W * 0.84 + ' ' + H * 0.20 + ' ' + W * 0.95 + ' ' + H * 0.44]
-      : ['M-6 ' + H * 0.01 + ' Q ' + W * 0.10 + ' ' + H * 0.24 + ' ' + W * 0.035 + ' ' + H * 0.58,
-         'M' + (W + 6) + ' ' + H * 0.01 + ' Q ' + W * 0.90 + ' ' + H * 0.24 + ' ' + W * 0.965 + ' ' + H * 0.58];
-    fios.forEach(function (d, fi) {
-      var path = document.createElementNS(NS, 'path');
-      path.setAttribute('d', d);
-      path.setAttribute('class', 'fio');
-      svg.appendChild(path);
-      var total = path.getTotalLength(), n = mobile ? 11 : 15;
-      for (var i = 1; i < n; i++) {
-        var p = path.getPointAtLength(total * i / n);
-        var cor = cores[(i + fi * 2) % cores.length];
-        var g = document.createElementNS(NS, 'g');
-        g.setAttribute('class', 'brilho');
-        g.style.animationDelay = ((i * 0.37 + fi * 0.9) % 2.8) + 's';
-        var halo = document.createElementNS(NS, 'circle');
-        halo.setAttribute('cx', p.x); halo.setAttribute('cy', p.y + 4);
-        halo.setAttribute('r', 7); halo.setAttribute('fill', cor); halo.setAttribute('opacity', '.20');
-        var lamp = document.createElementNS(NS, 'circle');
-        lamp.setAttribute('cx', p.x); lamp.setAttribute('cy', p.y + 4);
-        lamp.setAttribute('r', 2.3); lamp.setAttribute('fill', cor);
-        var ponto = document.createElementNS(NS, 'circle');
-        ponto.setAttribute('cx', p.x - 0.7); ponto.setAttribute('cy', p.y + 3.2);
-        ponto.setAttribute('r', 0.8); ponto.setAttribute('fill', '#fff'); ponto.setAttribute('opacity', '.9');
-        g.appendChild(halo); g.appendChild(lamp); g.appendChild(ponto);
-        svg.appendChild(g);
-      }
+
+    /* Gradientes de queda de luz: forte junto à lâmpada, some com a distância. */
+    var defs = el('defs', {});
+    [QUENTE, VERMELHO, AZUL, VERDE].forEach(function (cor) {
+      var g = el('radialGradient', { id: 'queda-' + cor.slice(1) });
+      g.appendChild(el('stop', { offset: '0%', 'stop-color': cor, 'stop-opacity': '.55' }));
+      g.appendChild(el('stop', { offset: '38%', 'stop-color': cor, 'stop-opacity': '.20' }));
+      g.appendChild(el('stop', { offset: '100%', 'stop-color': cor, 'stop-opacity': '0' }));
+      defs.appendChild(g);
     });
-    /* Estrelinhas soltas nos cantos escuros, como luz de árvore ao longe. */
-    var estrelas = mobile ? 10 : 18;
-    for (var s = 0; s < estrelas; s++) {
-      var lado = s % 2 === 0;
-      var x = lado ? W * (0.02 + Math.random() * 0.20) : W * (0.78 + Math.random() * 0.20);
-      var y = H * (0.04 + Math.random() * 0.42);
-      var cor2 = cores[s % cores.length], r = 4 + Math.random() * 4;
-      var star = document.createElementNS(NS, 'path');
-      star.setAttribute('d', 'M' + x + ' ' + (y - r) + ' Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y +
-        ' Q' + x + ' ' + y + ' ' + x + ' ' + (y + r) + ' Q' + x + ' ' + y + ' ' + (x - r) + ' ' + y +
-        ' Q' + x + ' ' + y + ' ' + x + ' ' + (y - r) + ' Z');
-      star.setAttribute('fill', cor2);
-      star.setAttribute('class', 'estrela');
-      star.style.animationDelay = (Math.random() * 3.4) + 's';
-      svg.appendChild(star);
+    svg.appendChild(defs);
+
+    /* Dois fios com peso: ancorados nos cantos, descem pelos lados com luz.
+       Pontos de ancoragem; entre eles o fio cede (barriga de gravidade). */
+    function fio(pontos, cores, escala) {
+      var d = 'M' + pontos[0][0] + ' ' + pontos[0][1];
+      for (var i = 1; i < pontos.length; i++) {
+        var a = pontos[i - 1], b = pontos[i];
+        var mx = (a[0] + b[0]) / 2, my = Math.max(a[1], b[1]) + H * 0.028;
+        d += ' Q' + mx + ' ' + my + ' ' + b[0] + ' ' + b[1];
+      }
+      svg.appendChild(el('path', { d: d, 'class': 'fio' }));
+      pontos.forEach(function (p, i) {
+        if (i === 0) return;
+        var cor = cores[i % cores.length];
+        /* profundidade: perto do canto (topo) maior, a descer afasta e encolhe */
+        var prof = escala * (1 - i / (pontos.length + 2));
+        var r = Math.max(2.1, 4.6 * prof);
+        var queda = r * 9;
+        var g = el('g', { 'class': 'luz' });
+        g.style.animationDelay = ((i * 0.53) % 3.6) + 's';
+        /* onde cai: poça de luz na parede, achatada, atrás da lâmpada */
+        g.appendChild(el('ellipse', {
+          cx: p[0], cy: p[1] + r * 3.2, rx: queda, ry: queda * 0.78,
+          fill: 'url(#queda-' + cor.slice(1) + ')'
+        }));
+        /* fio de queda da lâmpada, com peso */
+        g.appendChild(el('line', { x1: p[0], y1: p[1], x2: p[0], y2: p[1] + r * 1.5, 'class': 'queda' }));
+        /* casquilho */
+        g.appendChild(el('rect', {
+          x: p[0] - r * 0.42, y: p[1] + r * 1.4, width: r * 0.84, height: r * 0.9,
+          rx: r * 0.25, fill: '#1d2b22'
+        }));
+        /* vidro da lâmpada: gota com filamento aceso dentro */
+        var cy = p[1] + r * 2.6;
+        g.appendChild(el('ellipse', { cx: p[0], cy: cy, rx: r * 0.92, ry: r * 1.18, fill: cor, opacity: '.92' }));
+        g.appendChild(el('ellipse', { cx: p[0], cy: cy + r * 0.25, rx: r * 0.38, ry: r * 0.5, fill: '#fff6e0' }));
+        g.appendChild(el('circle', { cx: p[0] - r * 0.34, cy: cy - r * 0.52, r: r * 0.2, fill: '#ffffff', opacity: '.85' }));
+        svg.appendChild(g);
+      });
+    }
+
+    if (mobile) {
+      fio([[-4, H * 0.01], [W * 0.055, H * 0.075], [W * 0.035, H * 0.17], [W * 0.06, H * 0.27], [W * 0.04, H * 0.38]],
+          [QUENTE, VERMELHO, QUENTE, QUENTE, VERDE], 0.95);
+      fio([[W + 4, H * 0.01], [W * 0.945, H * 0.075], [W * 0.965, H * 0.17], [W * 0.94, H * 0.27], [W * 0.96, H * 0.38]],
+          [QUENTE, AZUL, QUENTE, QUENTE, VERMELHO], 0.95);
+    } else {
+      fio([[-4, H * 0.008], [W * 0.045, H * 0.07], [W * 0.028, H * 0.16], [W * 0.05, H * 0.26], [W * 0.033, H * 0.37], [W * 0.048, H * 0.48]],
+          [QUENTE, VERMELHO, QUENTE, QUENTE, VERDE, QUENTE], 1.15);
+      fio([[W + 4, H * 0.008], [W * 0.955, H * 0.07], [W * 0.972, H * 0.16], [W * 0.95, H * 0.26], [W * 0.967, H * 0.37], [W * 0.952, H * 0.48]],
+          [QUENTE, AZUL, QUENTE, QUENTE, VERMELHO, QUENTE], 1.15);
     }
   }
   desenhar();
