@@ -1,0 +1,68 @@
+/* Alinhamento e equilíbrio — 22/12/2026
+   Uma margem para tudo, grupos com espaço e letra pequena que se consegue ler. Só a página inicial (PT e EN). */
+
+/* O traço tricolor fica preso ao início do título; antes deslizava 18 px para a direita. */
+.prices .title:after,.gallery .title:after,.booking .title:after{animation:none;left:0;bottom:-10px}
+
+/* Os cartões dos barbeiros usam a mesma margem do resto. */
+.barbers,.barbers.shell{width:min(1160px,calc(100% - 48px))}
+
+/* Entrada */
+.hero-sub{font-size:12px;letter-spacing:.14em;line-height:1.4}
+#inicio .hero-main .body{font-size:15px;line-height:1.5;text-wrap:pretty}
+.hero-entrada .arcade-status,.hero-conversion-bar .hero-hours,.hero-rating{width:max-content;max-width:100%;min-height:32px;font-size:11.5px;letter-spacing:.03em}
+.hero-hours b{margin-right:4px}
+.hero-entrada{flex-wrap:nowrap;width:auto;max-width:none}
+.hero-features .feature{border-color:rgba(255,255,255,.13);background:rgba(9,11,15,.42)}
+
+/* Escolher barbeiro: título, explicação, etiquetas e condições */
+.booking .kicker{font-size:12px;letter-spacing:.2em}
+.booking-direct{margin-top:26px;max-width:62ch;font-size:15px;line-height:1.5;color:#d0d4d9;text-wrap:pretty}
+.selected-service-line,.booking-trust>a,.booking-trust>span{min-height:32px;padding-inline:12px;font-size:11.5px;letter-spacing:.05em}
+.selected-service-line{margin-top:16px}
+.booking-trust>a b,.booking-trust>a span{font-size:11.5px}
+.booking-policy-inline{margin-top:16px;max-width:66ch;font-size:13px;line-height:1.55;text-wrap:pretty}
+.payment-rule span{font-size:12px;letter-spacing:.03em;line-height:1.4}
+.any-barber-choice{margin-top:22px}
+
+/* Textos curtos que partiam mal */
+.local-intro h2,.gallery h2,.final footer span,.trabalho-marcar p{text-wrap:balance}
+.local-points{justify-content:flex-start}
+
+@media(max-width:760px){
+  #inicio .hero-main .body{font-size:14.5px}
+  .hero-sub{font-size:11px;letter-spacing:.12em}
+  .hero-features{gap:8px}
+  .booking-direct{margin-top:24px;font-size:14.5px}
+  .payment-rule{margin-top:18px;gap:8px}
+  .booking-trust{gap:8px;flex-wrap:nowrap}
+  .booking-trust>a,.booking-trust>span{padding-inline:10px;letter-spacing:.02em;white-space:nowrap}
+  .hero-entrada .arcade-status{font-size:11px;letter-spacing:.02em}
+  .avaliacoes-links{gap:2px 26px}
+  .payment-rule span{font-size:11.5px}
+  .avaliacoes-head .title{font-size:clamp(34px,11.2vw,50px)}
+}
+@media(max-width:899px){
+  .barber{column-gap:10px;padding-inline:10px}
+  .barber p{letter-spacing:0;white-space:nowrap}
+  .barber .btn,.barber .btn.light.book{width:6em}
+  .barber-instagram{margin-block:-8px;font-size:11px;white-space:nowrap}
+}
+@media(min-width:1101px){
+  .topbar,.topbar.shell{padding-inline:max(24px,calc((100% - 1160px) / 2))}
+  .hero-features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .booking-head{align-items:end}
+}
+@media(min-width:1101px){
+  #inicio .hero-copy>p.body{width:min(100%,460px)}
+}
+@media(max-width:385px){
+  .barber{grid-template-columns:52px minmax(0,1fr) auto;column-gap:8px}
+  .barber img.profile-photo,.barber img{width:52px;height:52px}
+  .barber .btn,.barber .btn.light.book{width:5.6em;font-size:12.5px!important}
+  .barber-videos{left:34px}
+  .hero-conversion-bar .hero-hours{padding-inline:9px;font-size:10.5px}
+  .booking-trust{flex-wrap:wrap}
+}
+@media(max-width:370px){.prices .shell{width:calc(100% - 48px)}}
+@media(max-width:345px){.barber p,.barber-instagram{white-space:normal}}
