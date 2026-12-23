@@ -410,3 +410,10 @@ html.scroll-cadeira-on body{padding-top:0}
 /* No telemóvel a tela ocupa o ecrã todo: a foto de fundo só faria
    fantasma por baixo do desvanecer. */
 @media (max-width:899px){.scroll-cadeira-palco-dentro:has(.scroll-cadeira-tela.pronta) .scroll-cadeira-fundo{visibility:hidden}}
+
+/* «É aqui mesmo.»: a primeira coisa a seguir ao nome, ao lado do convite para descer */
+.hero-entrada{align-items:center;justify-content:flex-start;gap:18px;margin:16px 0 4px}
+.aqui-mesmo{color:#fff;font:800 clamp(29px,8.6vw,38px)/1 "Barlow Condensed",sans-serif;letter-spacing:-.005em;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.aqui-mesmo i{color:#ff3b4c;font-style:normal}
+.hero-entrada .scroll-hint{font-size:14px}
+.booking .booking-caption .kicker{margin-bottom:9px;color:#ff5363;font:800 clamp(20px,5.6vw,25px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:.03em}
