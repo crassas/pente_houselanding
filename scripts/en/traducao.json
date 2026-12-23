@@ -88,8 +88,8 @@
 ">GROOMING<"
 ],
 [
-">QUALIDADE</b>",
-">QUALITY</b>"
+"<b>SEM MARCAÇÃO</b><span>SE HOUVER VAGA</span>",
+"<b>WALK IN</b><span>IF THERE IS A SLOT</span>"
 ],
 [
 ">SEMPRE<",
@@ -132,20 +132,20 @@
 "INSIDE THE HOUSE · PORTO"
 ],
 [
-"<b>AMBIENTE</b><span>DE CONFIANÇA</span>",
-"<b>TRUSTED</b><span>ATMOSPHERE</span>"
+"<b>CONVERSA</b><span>SÓ SE QUISERES</span>",
+"<b>SMALL TALK</b><span>ONLY IF YOU WANT</span>"
 ],
 [
-"<b>ATENDIMENTO</b><span>PERSONALIZADO</span>",
-"<b>PERSONAL</b><span>SERVICE</span>"
+"<b>TRÊS BARBEIROS</b><span>ESCOLHES TU</span>",
+"<b>THREE BARBERS</b><span>YOU CHOOSE</span>"
 ],
 [
-"<b>PRODUTOS</b><span>DE QUALIDADE</span>",
-"<b>QUALITY</b><span>PRODUCTS</span>"
+"<b>PAGAS NO DIA</b><span>DINHEIRO OU MB WAY</span>",
+"<b>PAY ON THE DAY</b><span>CASH OR MB WAY</span>"
 ],
 [
-"<b>NO CORAÇÃO</b><span>DO PORTO</span>",
-"<b>IN THE HEART</b><span>OF PORTO</span>"
+"<b>NO PORTO</b><span>DESDE 2018</span>",
+"<b>IN PORTO</b><span>SINCE 2018</span>"
 ],
 [
 ">Mais<",
@@ -644,8 +644,8 @@
 ">OPEN LOCAL GUIDE (PT)<"
 ],
 [
-">PRONTO PARA O TEU PRÓXIMO CORTE?<",
-">READY FOR YOUR NEXT CUT?<"
+">O ESPELHO JÁ&nbsp;TE&nbsp;AVISOU.<",
+">THE MIRROR ALREADY TOLD YOU.<"
 ],
 [
 ">RESERVAR AGORA<",
