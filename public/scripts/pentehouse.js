@@ -262,7 +262,7 @@ function startHeroTitleCycle(){
     const caption=excerpt.closest("figure").querySelector("figcaption");
     const stars=caption?.querySelector(".estrelas")?.textContent.trim();
     if(lang.startsWith("en")!==EN || stars!=="★★★★★")continue;
-    const author=caption.textContent.replace(stars,"").trim();
+    const author=[...caption.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim();
     if(author)reviews.push({quote:excerpt.textContent.trim(),stars,author});
   }
 

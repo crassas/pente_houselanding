@@ -607,6 +607,7 @@ html.scroll-cadeira-on .final{
   font:700 13px/1 "Barlow Condensed",Arial,sans-serif;
   letter-spacing:.16em;text-transform:uppercase;color:#b9bec7;
 }
+.avaliacao figcaption small{margin-left:9px;color:#8f96a3;font-size:12px;letter-spacing:.1em}
 .avaliacao .estrelas{color:#f5c04a;letter-spacing:.12em;margin-right:8px}
 .avaliacoes-links{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:26px}
 .avaliacoes-links a{

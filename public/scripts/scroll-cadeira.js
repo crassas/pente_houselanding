@@ -473,10 +473,10 @@
       atual = (n + itens.length) % itens.length;
       itens[atual].classList.add("ativa");
     }
-    function parar() { clearInterval(relogio); relogio = 0; }
+    function parar() { clearTimeout(relogio); relogio = 0; }
     function andar() {
       parar();
-      if (visivel && !reduzido && !document.hidden) relogio = setInterval(function () { mostrar(atual + 1); }, 5200);
+      if (visivel && !reduzido && !document.hidden) relogio = setTimeout(function () { mostrar(atual + 1); andar(); }, Math.max(5200, itens[atual].textContent.length * 46)); // tempo para ler: as compridas ficam mais
     }
     palco.addEventListener("click", function () { mostrar(atual + 1); andar(); });
     document.addEventListener("visibilitychange", andar);
