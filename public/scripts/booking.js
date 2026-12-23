@@ -93,7 +93,8 @@
   // ISO calendar dates at UTC midnight keep the fortnight stable across DST.
   function isOff(name,iso){
     if(name==="Grenha")return weekday(iso)===2;
-    if(name==="Bruno Waya")return weekday(iso)===3;
+    // Christmas week: Bruno Waya works on Wednesday, 23 December 2026.
+    if(name==="Bruno Waya")return iso!=="2026-12-23"&&weekday(iso)===3;
     if(name==="Rascal")return (Date.parse(iso)-rascalFirstSaturdayOff)%(14*dayMs)===0;
     return false;
   }
