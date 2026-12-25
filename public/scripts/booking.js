@@ -24,6 +24,34 @@
         keepalive:true,credentials:"omit",referrerPolicy:"no-referrer"}).catch(()=>{});
     }catch{} // Booking is independent of analytics.
   }
+  // Anonymous request reference: sent only in the WhatsApp message, never in analytics.
+  const linkRefs=new WeakMap();
+  let formRef="";
+  function newReference(){
+    try{
+      const data=crypto.getRandomValues(new Uint8Array(8));
+      return "PH-"+Array.from(data,x=>x.toString(16).padStart(2,"0")).join("").toUpperCase();
+    }catch{return ""}
+  }
+  function appendReference(message,ref){
+    return ref?message+"\n\n"+(english?"Request reference: ":"Referência do pedido: ")+ref:message;
+  }
+  function markWhatsAppLink(link){
+    try{
+      const url=new URL(link.href);
+      if(url.origin!=="https://wa.me")return;
+      let ref=linkRefs.get(link);
+      if(!ref){ref=newReference();if(ref)linkRefs.set(link,ref)}
+      if(!ref)return;
+      const message=(url.searchParams.get("text")||"").replace(/\n\n(?:Request reference|Referência do pedido): PH-[0-9A-F]{16}$/,"");
+      url.searchParams.set("text",appendReference(message,ref));
+      link.href=url.href;
+    }catch{} // A failed reference must not prevent contact.
+  }
+  for(const field of [bookingBarber,bookingName,bookingPhone,bookingService,bookingDate,bookingTime]){
+    field.addEventListener("input",()=>{formRef=""});
+    field.addEventListener("change",()=>{formRef=""});
+  }
   let inProgress=false,forwarded=false,away=false,returnCounted=false;
   function start(action){
     if(!bookingDialog.open)forwarded=false;
@@ -33,7 +61,7 @@
   document.addEventListener("click",event=>{
     const link=event.target.closest("a,button");
     if(!link)return;
-    if(link.matches('a[href^="https://wa.me/"]'))countAction("vagas");
+    if(link.matches('a[href^="https://wa.me/"]')){markWhatsAppLink(link);countAction("vagas");}
     else if(link.matches('a[href^="tel:"]'))countAction("telefone");
     else if(link.matches('a[href^="/galeria/"],a[href="#galeria"]'))countAction("galeria");
     else if(link.matches('.start-booking,.btn[href="#marcar"],.top-cta,#depois-cadeira .btn[href="#precos"],.mobile-booking-sticky a[href="#precos"],.mobile-nav a[href="#contactos"] + a:is([href="#precos"],[href="#marcar"]),.mobile-booking-sticky a[href="#marcar"]'))start("reservar");
@@ -352,6 +380,7 @@
   bookingDialog.addEventListener("close",()=>{
     if(!forwarded&&inProgress)countAction("fecho");
     inProgress=forwarded=away=false;
+    formRef="";
     document.documentElement.classList.remove("booking-open");
     showStep(etapaAtual());
     // A different service may have been picked in the booking form.
@@ -442,7 +471,8 @@
       "Pago na barbearia.",
       "Li e aceito as condições da marcação. Nas marcações de tarde, aviso até 6 horas antes para cancelar ou reagendar. Nas marcações de manhã, aviso até às 20h00 do dia anterior."
     ]).join("\n");
-    const url="https://wa.me/"+barberPhone+"?text="+encodeURIComponent(message);
+    if(!formRef)formRef=newReference();
+    const url="https://wa.me/"+barberPhone+"?text="+encodeURIComponent(appendReference(message,formRef));
     bookingSubmit.disabled=true;
     const previousLabel=bookingSubmit.innerHTML;
     bookingSubmit.innerHTML=english?'OPENING WHATSAPP <span>›</span>':'A ABRIR WHATSAPP <span>›</span>';
