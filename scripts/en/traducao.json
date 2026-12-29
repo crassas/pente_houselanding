@@ -688,14 +688,6 @@
 "aria-label=\"Book a haircut at Pente House\""
 ],
 [
-"Seg–Sex 10–20 · Sáb 10–18",
-"Mon–Fri 10–20 · Sat 10–18"
-],
-[
-"VAGAS? WHATSAPP",
-"ASK ON WHATSAPP"
-],
-[
 ">LIGAR<",
 ">CALL<"
 ],
@@ -806,5 +798,17 @@
 [
 "<label>Serviço\n",
 "<label>Service\n"
+],
+[
+"5,0 · 65 avaliações no Google",
+"5.0 · 65 Google reviews"
+],
+[
+">Rua da Constituição 656, Loja 20 · 4200-194 Porto<",
+">Rua da Constituição 656, Shop 20 · 4200-194 Porto<"
+],
+[
+"aria-label=\"Pagamentos aceites: MB Way, Apple Pay, Revolut, transferência bancária e dinheiro\"",
+"aria-label=\"Accepted payments: MB Way, Apple Pay, Revolut, bank transfer and cash\""
 ]
 ]

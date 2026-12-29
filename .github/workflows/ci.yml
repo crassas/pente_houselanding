@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -104,3 +106,30 @@ jobs:
             });
           }
           NODE
+
+      - name: Conversion layout regression (PR only)
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.55.1
+          npx playwright install --with-deps chromium
+          git worktree add --detach /tmp/pente-baseline "$BASE_SHA"
+          ln -s "$PWD/node_modules" /tmp/pente-baseline/node_modules
+          (cd /tmp/pente-baseline && npm run build)
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          (cd /tmp/pente-baseline && npm run preview -- --host 127.0.0.1 --port 4174 --strictPort) &
+          trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+          for port in 4173 4174; do
+            for i in {1..30}; do curl -fsS "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done
+          done
+          node scripts/conversion-layout-test.mjs
+      - name: Before and after conversion evidence
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: conversion-before-after
+          path: qa-conversion/
+          if-no-files-found: ignore
