@@ -481,6 +481,7 @@
       bookingSubmit.innerHTML=previousLabel;
     },1800);
     countAction("pedido");
+    try { window.contarResultado?.('pedido'); } catch {}
     forwarded=true;inProgress=false;away=returnCounted=false;
     window.location.href=url;
   });
