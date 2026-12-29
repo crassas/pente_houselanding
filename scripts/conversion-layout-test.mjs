@@ -17,7 +17,8 @@ try {
         await page.waitForTimeout(1400);
         const snapshot = () => page.evaluate(() => {
           const box = s => { const e=document.querySelector(s); if(!e)return null; const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom,visible:r.width>0&&r.height>0&&getComputedStyle(e).display!=='none',text:e.textContent.trim()} };
-          return { viewport:innerWidth, scrollWidth:document.documentElement.scrollWidth, logo:box('.wordmark span'),call:box('.top-call'),dock:box('.mobile-booking-sticky'),proof:box('.sticky-proof'),heroRating:box('.hero-rating'),primary:box('.mobile-booking-sticky>a:last-child'),wa:box('.instant-whatsapp-sticky'),gallery:box('.instant-gallery-sticky'),address:box('.hero-address'),scrollHint:box('.scroll-hint'),scrollY:scrollY };
+          const payments=document.querySelector('main > .shell[role="img"]');
+          return { paymentMargin:payments?getComputedStyle(payments).marginTop:null,paymentIcons:payments?.querySelectorAll('svg').length, viewport:innerWidth, scrollWidth:document.documentElement.scrollWidth, logo:box('.wordmark span'),call:box('.top-call'),dock:box('.mobile-booking-sticky'),proof:box('.sticky-proof'),heroRating:box('.hero-rating'),primary:box('.mobile-booking-sticky>a:last-child'),wa:box('.instant-whatsapp-sticky'),gallery:box('.instant-gallery-sticky'),address:box('.hero-address'),scrollHint:box('.scroll-hint'),scrollY:scrollY };
         });
         const prefix='qa-conversion/'+version+'-'+lang+'-'+width;
         await page.screenshot({path:prefix+'-top.png'});
@@ -33,6 +34,8 @@ try {
         if(version==='after') {
           try {
             assert(top.address?.visible,'address missing');
+            assert.equal(top.paymentIcons,5,'payment icons missing');
+            assert.equal(top.paymentMargin,width<761?'12px':'58px','unexpected payment strip spacing');
             assert(top.scrollWidth<=top.viewport+1,'horizontal overflow');
             if(width<761) {
               assert(top.proof?.visible&&scroll.proof?.visible,'proof not persistent');
