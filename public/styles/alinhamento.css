@@ -66,3 +66,51 @@
 }
 @media(max-width:370px){.prices .shell{width:calc(100% - 48px)}}
 @media(max-width:345px){.barber p,.barber-instagram{white-space:normal}}
+
+/* Conversão mobile — conservar aço, LED, fotografia e destinos existentes.
+   Prova fixa no mesmo plano da reserva; não depende do carrossel. */
+.hero-address{display:block;width:fit-content;max-width:100%;color:#e0e2e4;font:500 12px/1.4 Inter,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.hero-rating .conversion-stars,.sticky-proof .conversion-stars{color:#ffd367;letter-spacing:.04em}
+.hero-rating span{letter-spacing:0}
+@media (max-width:760px){
+  :root{--conversion-dock:98px}
+  body{padding-bottom:calc(var(--conversion-dock) + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-bottom:calc(var(--conversion-dock) + env(safe-area-inset-bottom,0px))}
+  .hero-conversion-bar .hero-rating{display:none}
+  .hero-photo{filter:saturate(1.08) contrast(1.06) brightness(.92)}
+  .hero-overlay{background:linear-gradient(180deg,rgba(4,6,9,.24) 0%,rgba(4,6,9,.48) 45%,rgba(4,6,9,.78) 100%),linear-gradient(90deg,rgba(4,6,9,.73),rgba(4,6,9,.12) 72%,rgba(4,6,9,.40))}
+  .mobile-booking-sticky{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.82fr) minmax(0,1.8fr);grid-template-rows:34px 44px;gap:6px;align-items:stretch;height:calc(var(--conversion-dock) + env(safe-area-inset-bottom,0px));padding:5px 10px calc(7px + env(safe-area-inset-bottom,0px))}
+  .mobile-booking-sticky>a.sticky-proof{grid-column:1/-1;min-height:0;border:0;border-radius:6px;background:none;box-shadow:none;text-shadow:none;color:#f5f6f8;font:600 12px/1.3 Inter,Arial,sans-serif;letter-spacing:0;text-box:normal;gap:7px;white-space:nowrap;transform:none}
+  .mobile-booking-sticky>a:not(.sticky-proof){min-height:44px;padding-inline:4px;gap:4px;font-size:clamp(11px,3.2vw,14px);letter-spacing:.015em}
+  .mobile-booking-sticky>a.instant-whatsapp-sticky{--metal:var(--aco-escuro);--aro:rgba(140,238,183,.36)}
+  .mobile-booking-sticky>a.instant-whatsapp-sticky .icone{color:#92eab3}
+  .mobile-booking-sticky>a:last-child{font-size:clamp(13px,3.9vw,17px);letter-spacing:.035em}
+  .mobile-booking-sticky>a:focus-visible{outline-offset:1px}
+  html.booking-open .mobile-booking-sticky{display:none}
+  .topbar.shell{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+  .topbar .wordmark{min-width:0;white-space:normal}
+  .topbar .wordmark span{white-space:normal;line-height:1.15;letter-spacing:.12em}
+}
+@media (max-width:480px){
+  /* WhatsApp continua a um toque na barra inferior. Libertar o nome no topo. */
+  .topbar .top-wa{display:none}
+  .topbar .top-call{min-width:44px}
+}
+@media (max-width:350px){
+  .mobile-booking-sticky{padding-inline:7px;gap:5px}
+  .mobile-booking-sticky>a:not(.sticky-proof){gap:3px;padding-inline:3px}
+  .mobile-booking-sticky>a:not(.sticky-proof) .sticky-icone{width:13px;height:13px}
+}
+
+/* At 320px the English scroll cue already exceeded the hero's width. */
+@media (max-width:350px){
+  html[lang="en"] .hero-entrada{gap:4px}
+  html[lang="en"] .aqui-mesmo{font-size:25px}
+  html[lang="en"] .scroll-hint{gap:4px;font-size:10px}
+  html[lang="en"] .scroll-hint svg{width:17px}
+}
+
+/* Mobile: o cabeçalho está recolhido no hero; não reservar 58px de vazio para ele. */
+@media (max-width:760px){
+  html.scroll-cadeira-on main > .shell[role="img"]{margin-top:12px!important}
+}
