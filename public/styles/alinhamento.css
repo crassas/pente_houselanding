@@ -109,3 +109,8 @@
   html[lang="en"] .scroll-hint{gap:4px;font-size:10px}
   html[lang="en"] .scroll-hint svg{width:17px}
 }
+
+/* Mobile: o cabeçalho está recolhido no hero; não reservar 58px de vazio para ele. */
+@media (max-width:760px){
+  html.scroll-cadeira-on main > .shell[role="img"]{margin-top:12px!important}
+}
