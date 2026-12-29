@@ -101,3 +101,11 @@
   .mobile-booking-sticky>a:not(.sticky-proof){gap:3px;padding-inline:3px}
   .mobile-booking-sticky>a:not(.sticky-proof) .sticky-icone{width:13px;height:13px}
 }
+
+/* At 320px the English scroll cue already exceeded the hero's width. */
+@media (max-width:350px){
+  html[lang="en"] .hero-entrada{gap:4px}
+  html[lang="en"] .aqui-mesmo{font-size:25px}
+  html[lang="en"] .scroll-hint{gap:4px;font-size:10px}
+  html[lang="en"] .scroll-hint svg{width:17px}
+}
